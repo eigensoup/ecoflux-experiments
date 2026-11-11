@@ -1,0 +1,49 @@
+# acowoo: Albers grid 9670x7625 = 74M px (range clipped to (-141.0, 24.0, -50.0, 72.0), +100 km); pick theta 0.0625, d 180; habitat amount d 11.25
+  halo for (1-q)^H/q < 1e-08: 613451 px -> solved whole
+  solved: 2439305 habitat px, 126 s
+
+  eBird: 1623 cells in 5 states; continental vs per-state pick corr(log) 0.9932
+  eBird [spatial, 10 folds]
+    continental pick + ha       +52.3   beats effort 8/10
+    per-state pick + ha         +51.2   beats effort 8/10
+    continental pick            +34.9   beats effort 7/10
+    per-state pick              +34.6   beats effort 7/10
+    EcoScape                    +17.9   beats effort 7/10
+    continental ha               +7.4   beats effort 7/10
+  eBird [states, 4 folds]
+    continental pick             +9.2   beats effort 3/4
+    continental ha               +4.9   beats effort 3/4
+    per-state pick               +1.5   beats effort 2/4
+    EcoScape                     -1.4   beats effort 2/4
+    per-state pick + ha         -20.2   beats effort 2/4
+    continental pick + ha       -28.8   beats effort 2/4
+
+  BBS 2012-2018: 211 routes with habitat within 20 km of the start (211 US, 0 Canada)
+  BBS start: detections on 65 US and 0 Canadian routes
+  BBS start [spatial, 10 folds]
+    continental pick            +20.2   beats effort 8/10
+    continental ha              +18.5   beats effort 8/10
+    continental pick + ha       +14.2   beats effort 7/10
+  BBS route: detections on 128 US and 0 Canadian routes
+  BBS route [spatial, 10 folds]
+    continental pick            +13.5   beats effort 8/10
+    continental pick + ha        +9.9   beats effort 6/10
+    continental ha               +6.1   beats effort 9/10
+
+  BBS path: 135 US routes along 1999 paths
+  BBS path [spatial, 10 folds]
+    per-state pick + ha          +8.2   beats effort 8/10
+    continental pick + ha        +8.1   beats effort 8/10
+    per-state pick               +7.5   beats effort 8/10
+    continental pick             +7.5   beats effort 8/10
+    continental ha               +1.8   beats effort 6/10
+    EcoScape                     +1.4   beats effort 7/10
+  BBS path [states, 4 folds]
+    continental pick            +16.0   beats effort 3/4
+    per-state pick              +15.0   beats effort 3/4
+    EcoScape                    +14.3   beats effort 3/4
+    continental ha              +13.0   beats effort 3/4
+    per-state pick + ha         -28.1   beats effort 2/4
+    continental pick + ha       -38.7   beats effort 2/4
+  acowoo done, 268 s
+

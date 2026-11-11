@@ -1,0 +1,14 @@
+# regions default; gains vs A_ecoscape (log)
+acowoo [spatial blocks] effort + region: -17.9  A(log), regional slopes: +0.0  B default: +10.3  B default, regional slopes: +10.3
+acowoo [states] effort + region: +1.4  A(log), regional slopes: +0.0  B default: -64.0  B default, regional slopes: -64.0
+pilwoo [spatial blocks] effort + region: -112.5  A(log), regional slopes: +88.7  B default: +36.3  B default, regional slopes: +123.8
+pilwoo [states] effort + region: -77.1  A(log), regional slopes: +87.9  B default: +60.0  B default, regional slopes: +134.6
+stejay [spatial blocks] effort + region: -43.2  A(log), regional slopes: +9.9  B default: +4.5  B default, regional slopes: +12.2
+stejay [states] effort + region: -195.3  A(log), regional slopes: -230.3  B default: +13.3  B default, regional slopes: -193.9
+# regions coast; gains vs A_ecoscape (log)
+acowoo [spatial blocks] effort + region: -13.6  A(log), regional slopes: +7.7  B default: +10.3  B default, regional slopes: +18.4
+acowoo [states] effort + region: -184.8  A(log), regional slopes: -48.5  B default: -64.0  B default, regional slopes: -173.5
+pilwoo [spatial blocks] effort + region: -112.5  A(log), regional slopes: +91.3  B default: +36.3  B default, regional slopes: +137.9
+pilwoo [states] effort + region: -48.2  A(log), regional slopes: +124.1  B default: +60.0  B default, regional slopes: +172.8
+stejay [spatial blocks] effort + region: -24.8  A(log), regional slopes: +49.2  B default: +4.5  B default, regional slopes: +56.2
+stejay [states] effort + region: -35.6  A(log), regional slopes: +30.4  B default: +13.3  B default, regional slopes: +48.5

@@ -1,0 +1,37 @@
+Hard windows (Definition def:cc), edge x -> x + (0, 1) at the grid centre.
+open p=1, h=1, r=4                 T=   38  all: rank=   38 r6=   38 r3=   38 smin=1.8e-02   hab: rank=   38 r6=   38 r3=   38 smin=1.8e-02
+open p=1, h~Bern(0.3), r=4         T=   10  all: rank=   10 r6=   10 r3=   10 smin=8.0e-02   hab: rank=   10 r6=   10 r3=   10 smin=6.7e-02
+open p=1, h=1, r=8                 T=  178  all: rank=  178 r6=  178 r3=  178 smin=3.2e-03   hab: rank=  178 r6=  178 r3=  178 smin=3.2e-03
+open p=1, h~Bern(0.3), r=8         T=   64  all: rank=   64 r6=   64 r3=   64 smin=1.4e-02   hab: rank=   64 r6=   64 r3=   64 smin=8.6e-03
+open p=1, h=1, r=12                T=  414  all: rank=  414 r6=  414 r3=  414 smin=1.2e-03   hab: rank=  414 r6=  414 r3=  414 smin=1.2e-03
+open p=1, h~Bern(0.3), r=12        T=  123  all: rank=  123 r6=  123 r3=  123 smin=6.7e-03   hab: rank=  123 r6=  123 r3=  123 smin=1.4e-03
+open p=1, h=1, r=16                T=  762  all: rank=  762 r6=  762 r3=  744 smin=5.2e-04   hab: rank=  762 r6=  762 r3=  744 smin=5.2e-04
+open p=1, h~Bern(0.3), r=16        T=  228  all: rank=  228 r6=  228 r3=  228 smin=3.3e-03   hab: rank=  228 r6=  228 r3=  226 smin=8.3e-04
+synthetic seed=1, r=8, x=(19, 19)  T=   36  all: rank=   36 r6=   36 r3=   36 smin=1.3e-02   hab: rank=   36 r6=   35 r3=   22 smin=2.5e-07
+synthetic seed=1, r=12, x=(35, 32) T=  124  all: rank=  124 r6=  124 r3=  124 smin=1.5e-03   hab: rank=  124 r6=  124 r3=  100 smin=1.4e-06
+synthetic seed=2, r=8, x=(22, 16)  T=   52  all: rank=   52 r6=   52 r3=   52 smin=7.3e-03   hab: rank=   49 r6=   47 r3=   31 smin=4.9e-17
+synthetic seed=2, r=12, x=(24, 39) T=   79  all: rank=   79 r6=   79 r3=   79 smin=8.6e-03   hab: rank=   79 r6=   79 r3=   72 smin=7.2e-06
+synthetic seed=3, r=8, x=(29, 35)  T=   42  all: rank=   42 r6=   42 r3=   42 smin=2.7e-03   hab: rank=   42 r6=   42 r3=   29 smin=1.3e-06
+synthetic seed=3, r=12, x=(53, 24) T=  100  all: rank=  100 r6=  100 r3=  100 smin=3.8e-03   hab: rank=  100 r6=  100 r3=   84 smin=6.5e-06
+
+Private-pixel hypothesis of hardCC_card_le: targets ordered by (column, row).
+Counts: T, nonzero at the east pixel (corollary), nonzero outside earlier discs (theorem).
+open p=1, h=1, r=4                 sources anywhere: T=  38 east=  38 crescent=  38   habitat only: east=  38 crescent=  38
+open p=1, h~Bern(0.3), r=4         sources anywhere: T=  10 east=  10 crescent=  10   habitat only: east=   2 crescent=   9
+open p=1, h=1, r=8                 sources anywhere: T= 178 east= 178 crescent= 178   habitat only: east= 178 crescent= 178
+open p=1, h~Bern(0.3), r=8         sources anywhere: T=  64 east=  64 crescent=  64   habitat only: east=  16 crescent=  46
+open p=1, h=1, r=12                sources anywhere: T= 414 east= 414 crescent= 414   habitat only: east= 414 crescent= 414
+open p=1, h~Bern(0.3), r=12        sources anywhere: T= 123 east= 123 crescent= 123   habitat only: east=  31 crescent=  90
+synthetic seed=1, r=8              sources anywhere: T=  36 east=  34 crescent=  36   habitat only: east=   7 crescent=  11
+synthetic seed=2, r=8              sources anywhere: T=  52 east=  46 crescent=  49   habitat only: east=   6 crescent=  11
+synthetic seed=3, r=8              sources anywhere: T=  42 east=  42 crescent=  42   habitat only: east=   5 crescent=   7
+
+Soft windows (the Lean theorem's setting), all pixels as targets, q = 1.5 / l^2.
+soft, l=4, 25x25, targets <= 4     T=   37  rank=   37 r6=   37 r3=   10 smin=7.5e-06
+soft, l=4, 25x25, targets <= 8     T=  165  rank=  165 r6=   80 r3=    6 smin=2.8e-09
+soft, l=4, 25x25, targets all      T=  548  rank=  266 r6=   68 r3=    6 smin=9.3e-15
+soft, l=8, 41x41, targets <= 8     T=  175  rank=  175 r6=  110 r3=   10 smin=4.8e-09
+soft, l=8, 41x41, targets <= 16    T=  715  rank=  321 r6=  100 r3=    6 smin=3.2e-14
+soft, l=8, 41x41, targets all      T= 1520  rank=  305 r6=   91 r3=    6 smin=7.4e-21
+
+Total time 4 s.

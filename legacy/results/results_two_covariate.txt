@@ -1,0 +1,45 @@
+acowoo: n=1623
+  [spatial blocks, 10 folds; gain over effort only (EcoScape log: +17.9)]
+    chosen by inner CV          +43.3  folds beating EcoScape 8/10
+    pick + habitat amount       +42.7  folds beating EcoScape 8/10
+    network pick                +33.6  folds beating EcoScape 7/10
+    habitat amount               -1.4  folds beating EcoScape 2/10
+    model chosen: network pick 2, habitat amount 0, pick + habitat amount 8
+  [states, 4 folds; gain over effort only (EcoScape log: -1.4)]
+    habitat amount               +0.9  folds beating EcoScape 2/4
+    network pick                -52.1  folds beating EcoScape 3/4
+    chosen by inner CV          -77.9  folds beating EcoScape 3/4
+    pick + habitat amount       -77.9  folds beating EcoScape 3/4
+    model chosen: network pick 0, habitat amount 0, pick + habitat amount 4
+  [all cells] network 't0.125 d180 visits', habitat amount d=11.25, model 'pick + habitat amount'
+
+pilwoo: n=9591
+  [spatial blocks, 10 folds; gain over effort only (EcoScape log: +229.2)]
+    chosen by inner CV         +296.9  folds beating EcoScape 10/10
+    network pick               +296.9  folds beating EcoScape 10/10
+    pick + habitat amount      +296.8  folds beating EcoScape 10/10
+    habitat amount             +292.1  folds beating EcoScape 10/10
+    model chosen: network pick 10, habitat amount 0, pick + habitat amount 0
+  [states, 35 folds; gain over effort only (EcoScape log: +175.3)]
+    network pick               +253.2  folds beating EcoScape 25/35
+    habitat amount             +240.0  folds beating EcoScape 23/35
+    pick + habitat amount      +236.0  folds beating EcoScape 24/35
+    chosen by inner CV         +235.6  folds beating EcoScape 24/35
+    model chosen: network pick 34, habitat amount 1, pick + habitat amount 0
+  [all cells] network 't1 d2.625 visits', habitat amount d=2.625, model 'network pick'
+
+stejay: n=2308
+  [spatial blocks, 10 folds; gain over effort only (EcoScape log: +57.9)]
+    pick + habitat amount       +71.0  folds beating EcoScape 6/10
+    chosen by inner CV          +68.9  folds beating EcoScape 6/10
+    network pick                +61.7  folds beating EcoScape 8/10
+    habitat amount              +55.3  folds beating EcoScape 3/10
+    model chosen: network pick 2, habitat amount 0, pick + habitat amount 8
+  [states, 11 folds; gain over effort only (EcoScape log: +56.4)]
+    pick + habitat amount       +71.8  folds beating EcoScape 7/11
+    network pick                +66.5  folds beating EcoScape 9/11
+    chosen by inner CV          +60.2  folds beating EcoScape 6/11
+    habitat amount              +26.3  folds beating EcoScape 3/11
+    model chosen: network pick 6, habitat amount 0, pick + habitat amount 5
+  [all cells] network 't0.25 d5.5 visits', habitat amount d=5.5, model 'pick + habitat amount'
+

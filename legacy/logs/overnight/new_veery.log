@@ -1,0 +1,60 @@
+terrain (7513, 7883), 0 s
+# veery: Veery, AOU 7560; grid 7513x7883 = 59M px; counts read 17 s
+  range: 1084 routes with P0 detections, +100 km; 11805643 habitat px, 17 s
+  solves at d 2.625 done, 40 s
+  solves at d 5.5 done, 70 s
+  solves at d 11.25 done, 118 s
+  solves at d 22.5 done, 197 s
+
+  P0 (2000, 2011) selection: 875 routes, detections on 522; route response, spatial blocks
+    net t2 d2.625        +116.3   beats effort 9/10
+    net t1 d5.5          +116.0   beats effort 10/10
+    net t0.5 d5.5        +115.9   beats effort 10/10
+    net t2 d5.5          +115.7   beats effort 10/10
+    net t0.25 d5.5       +115.1   beats effort 10/10
+    net t1 d2.625        +114.7   beats effort 9/10
+    net t0.25 d11.25     +112.6   beats effort 10/10
+    net t0.5 d2.625      +112.4   beats effort 9/10
+    net t0.5 d11.25      +111.2   beats effort 10/10
+    net t0.25 d2.625     +109.9   beats effort 9/10
+    net t1 d11.25        +109.5   beats effort 10/10
+    net t2 d11.25        +107.7   beats effort 10/10
+    net t0.25 d22.5      +105.6   beats effort 10/10
+    ha d2.625            +104.3   beats effort 9/10
+    ha d5.5              +104.2   beats effort 9/10
+    ha d11.25            +103.9   beats effort 9/10
+    net t0.5 d22.5       +103.3   beats effort 10/10
+    ha d22.5             +103.1   beats effort 9/10
+    net t1 d22.5         +101.1   beats effort 10/10
+    net t2 d22.5          +99.1   beats effort 10/10
+  frozen: network net t2 d2.625, habitat amount ha d2.625
+
+  P1 (2012, 2018), start response: 846 routes, detections on 283; gain over effort only (effort only: D2 0.035  rho -0.064  AUC 0.470)
+    network               +85.2   beats effort 10/10   D2 0.281  rho 0.452  AUC 0.769
+    network + ha          +85.1   beats effort 10/10   D2 0.278  rho 0.452  AUC 0.769
+    forest + network      +84.7   beats effort 10/10   D2 0.279  rho 0.452  AUC 0.769
+    forest                +81.9   beats effort 10/10   D2 0.277  rho 0.448  AUC 0.765
+    habitat amount        +81.4   beats effort 10/10   D2 0.277  rho 0.448  AUC 0.765
+
+  P1 (2012, 2018), route response: 846 routes, detections on 465; gain over effort only (effort only: D2 0.050  rho -0.155  AUC 0.489)
+    network              +106.9   beats effort 10/10   D2 0.307  rho 0.476  AUC 0.706
+    forest + network     +102.8   beats effort 10/10   D2 0.302  rho 0.475  AUC 0.706
+    network + ha         +102.8   beats effort 10/10   D2 0.302  rho 0.475  AUC 0.706
+    forest                +99.2   beats effort 9/10   D2 0.307  rho 0.473  AUC 0.701
+    habitat amount        +99.2   beats effort 9/10   D2 0.307  rho 0.473  AUC 0.701
+
+  P2 (2019, 2025), start response: 783 routes, detections on 252; gain over effort only (effort only: D2 0.017  rho -0.106  AUC 0.493)
+    network + ha          +75.2   beats effort 10/10   D2 0.228  rho 0.402  AUC 0.737
+    network               +75.1   beats effort 10/10   D2 0.232  rho 0.401  AUC 0.737
+    forest + network      +75.1   beats effort 10/10   D2 0.229  rho 0.401  AUC 0.737
+    forest                +71.8   beats effort 10/10   D2 0.231  rho 0.397  AUC 0.734
+    habitat amount        +71.7   beats effort 10/10   D2 0.231  rho 0.397  AUC 0.734
+
+  P2 (2019, 2025), route response: 783 routes, detections on 411; gain over effort only (effort only: D2 0.059  rho -0.209  AUC 0.504)
+    network               +86.5   beats effort 10/10   D2 0.303  rho 0.445  AUC 0.688
+    forest + network      +84.7   beats effort 10/10   D2 0.293  rho 0.441  AUC 0.687
+    network + ha          +84.6   beats effort 10/10   D2 0.293  rho 0.441  AUC 0.687
+    habitat amount        +79.4   beats effort 10/10   D2 0.303  rho 0.446  AUC 0.687
+    forest                +79.4   beats effort 10/10   D2 0.303  rho 0.446  AUC 0.686
+
+veery done, 202 s

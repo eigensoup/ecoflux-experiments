@@ -1,0 +1,114 @@
+acowoo:
+  [part 1] 28 configurations (visits), inner-CV score range 11.4
+    R^2 quadratic in (log theta, log d): 0.992   in (log l_hab, log l_mat): 0.977
+    R^2 quadratic in log l_mat alone: 0.827   in log l_hab alone: 0.371
+    top: theta 0.125, d 180 -> l_hab   90.0 px, l_mat  2.21 px, score +0.0
+    top: theta 0.125, d 90 -> l_hab   45.0 px, l_mat  2.21 px, score -0.4
+    top: theta 0.0625, d 180 -> l_hab   90.0 px, l_mat  3.15 px, score -0.6
+    top: theta 0.25, d 180 -> l_hab   90.0 px, l_mat  1.53 px, score -0.7
+    top: theta 0.25, d 90 -> l_hab   45.0 px, l_mat  1.53 px, score -1.0
+  [part 2] pick theta 0.0625, d 180: uniform matrix p = 0.964 (gap length 3.15 px)
+  BBS routes: 135 (reference column 'EcoScape' = habitat amount here)
+  BBS routes
+    [spatial blocks, 10 folds; held-out log-lik gain over effort only]
+      network pick + habitat amount        +8.2   folds beating effort 8/10   beating EcoScape 7/10
+      network eBird pick                   +7.5   folds beating effort 8/10   beating EcoScape 9/10
+      habitat amount                       +1.9   folds beating effort 6/10   beating EcoScape 0/10
+      EcoScape                             +1.9   folds beating effort 6/10   beating EcoScape 0/10
+      uniform gap                          -0.7   folds beating effort 6/10   beating EcoScape 2/10
+    [states, 4 folds; held-out log-lik gain over effort only]
+      network eBird pick                  +15.0   folds beating effort 3/4   beating EcoScape 3/4
+      habitat amount                      +12.2   folds beating effort 3/4   beating EcoScape 0/4
+      EcoScape                            +12.2   folds beating effort 3/4   beating EcoScape 0/4
+      uniform gap                          +6.4   folds beating effort 3/4   beating EcoScape 1/4
+      network pick + habitat amount       -28.1   folds beating effort 2/4   beating EcoScape 2/4
+  eBird cells (frozen; optimistic for the pick)
+    [spatial blocks, 10 folds; held-out log-lik gain over effort only]
+      network pick + habitat amount       +51.2   folds beating effort 8/10   beating EcoScape 8/10
+      network eBird pick                  +34.6   folds beating effort 7/10   beating EcoScape 9/10
+      uniform gap                          +8.4   folds beating effort 7/10   beating EcoScape 5/10
+      habitat amount                       +7.5   folds beating effort 7/10   beating EcoScape 0/10
+      EcoScape                             +7.5   folds beating effort 7/10   beating EcoScape 0/10
+    [states, 4 folds; held-out log-lik gain over effort only]
+      network eBird pick                   +1.5   folds beating effort 2/4   beating EcoScape 2/4
+      habitat amount                       +0.9   folds beating effort 3/4   beating EcoScape 0/4
+      EcoScape                             +0.9   folds beating effort 3/4   beating EcoScape 0/4
+      uniform gap                          -1.1   folds beating effort 2/4   beating EcoScape 1/4
+      network pick + habitat amount       -20.2   folds beating effort 2/4   beating EcoScape 2/4
+
+pilwoo:
+  [part 1] 28 configurations (visits), inner-CV score range 80.2
+    R^2 quadratic in (log theta, log d): 0.978   in (log l_hab, log l_mat): 0.970
+    R^2 quadratic in log l_mat alone: 0.558   in log l_hab alone: 0.634
+    top: theta 0.5, d 2.625 -> l_hab    1.2 px, l_mat  0.71 px, score +0.0
+    top: theta 1, d 2.625 -> l_hab    1.2 px, l_mat  0.53 px, score -0.4
+    top: theta 1, d 5.25 -> l_hab    2.6 px, l_mat  0.63 px, score -3.7
+    top: theta 2, d 2.625 -> l_hab    1.2 px, l_mat  0.33 px, score -3.9
+    top: theta 2, d 5.25 -> l_hab    2.6 px, l_mat  0.38 px, score -4.8
+  [part 2] pick theta 1, d 2.625: uniform matrix p = 0.542 (gap length 0.53 px)
+  BBS routes: 1483 (reference column 'EcoScape' = habitat amount here)
+  BBS routes
+    [spatial blocks, 10 folds; held-out log-lik gain over effort only]
+      habitat amount                     +171.7   folds beating effort 9/10   beating EcoScape 0/10
+      EcoScape                           +171.7   folds beating effort 9/10   beating EcoScape 0/10
+      network pick + habitat amount      +170.5   folds beating effort 9/10   beating EcoScape 6/10
+      network eBird pick                 +166.9   folds beating effort 9/10   beating EcoScape 4/10
+      uniform gap                        +146.6   folds beating effort 9/10   beating EcoScape 0/10
+    [states, 35 folds; held-out log-lik gain over effort only]
+      habitat amount                     +159.1   folds beating effort 28/35   beating EcoScape 0/35
+      EcoScape                           +159.1   folds beating effort 28/35   beating EcoScape 0/35
+      network pick + habitat amount      +156.0   folds beating effort 28/35   beating EcoScape 17/35
+      network eBird pick                 +154.7   folds beating effort 27/35   beating EcoScape 16/35
+      uniform gap                        +133.9   folds beating effort 26/35   beating EcoScape 5/35
+  eBird cells (frozen; optimistic for the pick)
+    [spatial blocks, 10 folds; held-out log-lik gain over effort only]
+      network eBird pick                 +299.4   folds beating effort 9/10   beating EcoScape 7/10
+      network pick + habitat amount      +297.0   folds beating effort 9/10   beating EcoScape 7/10
+      uniform gap                        +296.3   folds beating effort 10/10   beating EcoScape 5/10
+      habitat amount                     +292.1   folds beating effort 8/10   beating EcoScape 0/10
+      EcoScape                           +292.1   folds beating effort 8/10   beating EcoScape 0/10
+    [states, 35 folds; held-out log-lik gain over effort only]
+      network eBird pick                 +262.8   folds beating effort 30/35   beating EcoScape 18/35
+      uniform gap                        +260.6   folds beating effort 30/35   beating EcoScape 14/35
+      habitat amount                     +240.0   folds beating effort 31/35   beating EcoScape 0/35
+      EcoScape                           +240.0   folds beating effort 31/35   beating EcoScape 0/35
+      network pick + habitat amount      +235.1   folds beating effort 30/35   beating EcoScape 17/35
+
+stejay:
+  [part 1] 20 configurations (visits), inner-CV score range 20.4
+    R^2 quadratic in (log theta, log d): 0.993   in (log l_hab, log l_mat): 0.988
+    R^2 quadratic in log l_mat alone: 0.950   in log l_hab alone: 0.031
+    top: theta 0.25, d 11 -> l_hab    5.5 px, l_mat  1.16 px, score +0.0
+    top: theta 0.25, d 5.5 -> l_hab    2.7 px, l_mat  1.07 px, score -1.7
+    top: theta 0.5, d 11 -> l_hab    5.5 px, l_mat  0.78 px, score -1.9
+    top: theta 0.5, d 5.5 -> l_hab    2.7 px, l_mat  0.75 px, score -2.3
+    top: theta 0.25, d 22 -> l_hab   11.0 px, l_mat  1.19 px, score -2.4
+  [part 2] pick theta 0.25, d 5.5: uniform matrix p = 0.793 (gap length 1.07 px)
+  BBS routes: 389 (reference column 'EcoScape' = habitat amount here)
+  BBS routes
+    [spatial blocks, 10 folds; held-out log-lik gain over effort only]
+      network pick + habitat amount       +41.5   folds beating effort 8/10   beating EcoScape 8/10
+      network eBird pick                   +7.8   folds beating effort 9/10   beating EcoScape 9/10
+      habitat amount                       +2.1   folds beating effort 9/10   beating EcoScape 0/10
+      EcoScape                             +2.1   folds beating effort 9/10   beating EcoScape 0/10
+      uniform gap                          -1.0   folds beating effort 9/10   beating EcoScape 6/10
+    [states, 11 folds; held-out log-lik gain over effort only]
+      network pick + habitat amount       -27.6   folds beating effort 8/11   beating EcoScape 9/11
+      network eBird pick                 -119.0   folds beating effort 8/11   beating EcoScape 9/11
+      uniform gap                        -147.3   folds beating effort 8/11   beating EcoScape 6/11
+      habitat amount                     -193.1   folds beating effort 8/11   beating EcoScape 0/11
+      EcoScape                           -193.1   folds beating effort 8/11   beating EcoScape 0/11
+  eBird cells (frozen; optimistic for the pick)
+    [spatial blocks, 10 folds; held-out log-lik gain over effort only]
+      network pick + habitat amount       +75.7   folds beating effort 9/10   beating EcoScape 8/10
+      network eBird pick                  +69.9   folds beating effort 8/10   beating EcoScape 9/10
+      habitat amount                      +55.3   folds beating effort 9/10   beating EcoScape 0/10
+      EcoScape                            +55.3   folds beating effort 9/10   beating EcoScape 0/10
+      uniform gap                         +52.1   folds beating effort 9/10   beating EcoScape 5/10
+    [states, 11 folds; held-out log-lik gain over effort only]
+      network pick + habitat amount       +74.3   folds beating effort 8/11   beating EcoScape 7/11
+      network eBird pick                  +70.1   folds beating effort 7/11   beating EcoScape 8/11
+      habitat amount                      +49.4   folds beating effort 6/11   beating EcoScape 0/11
+      EcoScape                            +49.4   folds beating effort 6/11   beating EcoScape 0/11
+      uniform gap                         +49.1   folds beating effort 6/11   beating EcoScape 4/11
+

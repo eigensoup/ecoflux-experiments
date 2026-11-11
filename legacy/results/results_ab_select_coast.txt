@@ -1,0 +1,66 @@
+# grid: theta (0.25, 0.5, 1.0, 2.0, 4.0), scale (0.25, 0.5, 1.0, 2.0); inner folds 5; regions Pacific coast (WA, OR, CA) / West / East
+acowoo: n=1623 cells, 40 candidates, regions {np.str_('PNW'): 1421, np.str_('West'): 202}
+  [spatial blocks, 10 folds; gains vs A_ecoscape (log)]
+    B regional inner-CV          vs A(log):    +22.5  folds beating A(log): 7/10
+    B default, regional slopes   vs A(log):    +18.4  folds beating A(log): 7/10
+    B* train-lik                 vs A(log):    +14.9  folds beating A(log): 8/10
+    B* inner-CV                  vs A(log):    +14.7  folds beating A(log): 8/10
+    B default                    vs A(log):    +10.3  folds beating A(log): 8/10
+    picks train-lik      most common 't0.25 d90 visits' (10/10)
+    picks inner-CV       most common 't0.25 d90 visits' (9/10)
+    picks region PNW     most common 't0.25 d90 visits' (10/10)
+    picks region West    most common 't0.5 d11.25 current' (5/10)
+  [states, 4 folds; gains vs A_ecoscape (log)]
+    B* inner-CV                  vs A(log):    -51.6  folds beating A(log): 3/4
+    B* train-lik                 vs A(log):    -60.8  folds beating A(log): 3/4
+    B default                    vs A(log):    -64.0  folds beating A(log): 2/4
+    B regional inner-CV          vs A(log):   -168.3  folds beating A(log): 3/4
+    B default, regional slopes   vs A(log):   -173.5  folds beating A(log): 2/4
+    picks train-lik      most common 't0.25 d90 visits' (3/4)
+    picks inner-CV       most common 't0.25 d90 visits' (3/4)
+    picks region PNW     most common 't0.25 d90 visits' (3/4)
+    picks region West    most common 't4 d11.25 current' (2/4)
+pilwoo: n=9591 cells, 40 candidates, regions {np.str_('East'): 8067, np.str_('PNW'): 1425, np.str_('West'): 99}
+  [spatial blocks, 10 folds; gains vs A_ecoscape (log)]
+    B regional inner-CV          vs A(log):   +144.7  folds beating A(log): 9/10
+    B default, regional slopes   vs A(log):   +137.9  folds beating A(log): 9/10
+    B* inner-CV                  vs A(log):    +55.9  folds beating A(log): 9/10
+    B* train-lik                 vs A(log):    +53.5  folds beating A(log): 9/10
+    B default                    vs A(log):    +36.3  folds beating A(log): 8/10
+    picks train-lik      most common 't2 d10.5 visits' (8/10)
+    picks inner-CV       most common 't2 d10.5 visits' (9/10)
+    picks region East    most common 't2 d10.5 visits' (9/10)
+    picks region PNW     most common 't4 d10.5 visits' (7/10)
+    picks region West    most common 't0.25 d84 current' (5/10)
+  [states, 35 folds; gains vs A_ecoscape (log)]
+    B regional inner-CV          vs A(log):   +184.4  folds beating A(log): 21/35
+    B default, regional slopes   vs A(log):   +172.8  folds beating A(log): 19/35
+    B* train-lik                 vs A(log):    +71.9  folds beating A(log): 24/35
+    B* inner-CV                  vs A(log):    +71.9  folds beating A(log): 24/35
+    B default                    vs A(log):    +60.0  folds beating A(log): 18/35
+    picks train-lik      most common 't2 d10.5 visits' (34/35)
+    picks inner-CV       most common 't2 d10.5 visits' (34/35)
+    picks region East    most common 't2 d10.5 visits' (34/35)
+    picks region PNW     most common 't4 d10.5 visits' (33/35)
+    picks region West    most common 't0.25 d10.5 current' (34/35)
+stejay: n=2308 cells, 40 candidates, regions {np.str_('PNW'): 1720, np.str_('West'): 588}
+  [spatial blocks, 10 folds; gains vs A_ecoscape (log)]
+    B regional inner-CV          vs A(log):    +59.0  folds beating A(log): 9/10
+    B default, regional slopes   vs A(log):    +56.2  folds beating A(log): 9/10
+    B default                    vs A(log):     +4.5  folds beating A(log): 6/10
+    B* inner-CV                  vs A(log):     +1.2  folds beating A(log): 7/10
+    B* train-lik                 vs A(log):     -2.8  folds beating A(log): 7/10
+    picks train-lik      most common 't0.25 d11 visits' (6/10)
+    picks inner-CV       most common 't0.25 d11 visits' (8/10)
+    picks region PNW     most common 't0.25 d11 visits' (6/10)
+    picks region West    most common 't0.25 d5.5 visits' (9/10)
+  [states, 11 folds; gains vs A_ecoscape (log)]
+    B default, regional slopes   vs A(log):    +48.5  folds beating A(log): 8/11
+    B regional inner-CV          vs A(log):    +37.8  folds beating A(log): 8/11
+    B default                    vs A(log):    +13.3  folds beating A(log): 7/11
+    B* inner-CV                  vs A(log):     +9.1  folds beating A(log): 9/11
+    B* train-lik                 vs A(log):     +2.6  folds beating A(log): 8/11
+    picks train-lik      most common 't0.25 d11 visits' (8/11)
+    picks inner-CV       most common 't0.25 d11 visits' (8/11)
+    picks region PNW     most common 't0.25 d11 visits' (8/11)
+    picks region West    most common 't0.25 d5.5 visits' (11/11)

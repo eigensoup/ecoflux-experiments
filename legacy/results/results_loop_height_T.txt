@@ -1,0 +1,14 @@
+walks of length 256000, 200 samples
+  T =     1000: E H =     32.8   E H/sqrt(T) = 1.038   E H/(sqrt(T) ln T) = 0.1503   sd/mean = 0.328
+  T =     4000: E H =     74.7   E H/sqrt(T) = 1.180   E H/(sqrt(T) ln T) = 0.1423   sd/mean = 0.335
+  T =    16000: E H =    170.9   E H/sqrt(T) = 1.351   E H/(sqrt(T) ln T) = 0.1396   sd/mean = 0.318
+  T =    64000: E H =    368.1   E H/sqrt(T) = 1.455   E H/(sqrt(T) ln T) = 0.1315   sd/mean = 0.330
+  T =   256000: E H =    804.3   E H/sqrt(T) = 1.590   E H/(sqrt(T) ln T) = 0.1276   sd/mean = 0.321
+walks of length 4096000, 24 samples
+  T =     1000: E H =     33.5   E H/sqrt(T) = 1.058   E H/(sqrt(T) ln T) = 0.1532   sd/mean = 0.247
+  T =     4000: E H =     78.0   E H/sqrt(T) = 1.233   E H/(sqrt(T) ln T) = 0.1486   sd/mean = 0.238
+  T =    16000: E H =    163.9   E H/sqrt(T) = 1.296   E H/(sqrt(T) ln T) = 0.1338   sd/mean = 0.367
+  T =    64000: E H =    377.7   E H/sqrt(T) = 1.493   E H/(sqrt(T) ln T) = 0.1349   sd/mean = 0.348
+  T =   256000: E H =    775.4   E H/sqrt(T) = 1.532   E H/(sqrt(T) ln T) = 0.1231   sd/mean = 0.308
+  T =  1024000: E H =   1649.8   E H/sqrt(T) = 1.630   E H/(sqrt(T) ln T) = 0.1178   sd/mean = 0.281
+  T =  4096000: E H =   3759.3   E H/sqrt(T) = 1.858   E H/(sqrt(T) ln T) = 0.1220   sd/mean = 0.311

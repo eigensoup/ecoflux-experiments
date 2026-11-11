@@ -1,0 +1,59 @@
+Synthetic 64x64 landscape, 371 habitat pixels; R = 400 replicates per scheme, 800 for the independent reference.
+
+linear: mean-field settled total 220.5 units
+  N=1   total 220.87 ± 8.80 (sd)   mean-field gap: map 0.0346 (noise ~0.0354), total +0.15% (z +1.0)   noise floor 0.0708
+    residual    map bias 0.0579   total bias -0.04% (z  -0.16)   var(total) 1.134   var(pixel) 0.996
+    systematic  map bias 0.0581   total bias -0.21% (z  -0.85)   var(total) 1.047   var(pixel) 0.946
+    rotor       map error 0.6522 (one independent run: 1.0552)   total off by +46.70% (+331.6 s.e. of the reference mean)
+  N=4   total 220.80 ± 4.39 (sd)   mean-field gap: map 0.0181 (noise ~0.0172), total +0.11% (z +1.6)   noise floor 0.0344
+    residual    map bias 0.0296   total bias -0.13% (z  -1.07)   var(total) 1.070   var(pixel) 0.945
+    systematic  map bias 0.0261   total bias -0.05% (z  -0.46)   var(total) 0.762   var(pixel) 0.584
+    rotor       map error 0.0943 (one independent run: 0.4990)   total off by +1.79% (+25.5 s.e. of the reference mean)
+  N=16  total 220.56 ± 2.42 (sd)   mean-field gap: map 0.0087 (noise ~0.0077), total +0.01% (z +0.2)   noise floor 0.0154
+    residual    map bias 0.0113   total bias -0.05% (z  -0.96)   var(total) 0.471   var(pixel) 0.398
+    systematic  map bias 0.0107   total bias -0.05% (z  -1.05)   var(total) 0.330   var(pixel) 0.244
+    rotor       map error 0.0339 (one independent run: 0.2405)   total off by +0.06% (+1.4 s.e. of the reference mean)
+
+capacity K=1: mean-field settled total 191.0 units
+  N=1   total 192.82 ± 7.95 (sd)   mean-field gap: map 0.0282 (noise ~0.0299), total +0.96% (z +6.5)   noise floor 0.0598
+    residual    map bias 0.0493   total bias -0.01% (z  -0.05)   var(total) 1.009   var(pixel) 1.000
+    systematic  map bias 0.0461   total bias -0.53% (z  -2.08)   var(total) 1.039   var(pixel) 0.923
+    rotor       map error 0.8755 (one independent run: 0.9403)   total off by +68.03% (+466.4 s.e. of the reference mean)
+  N=4   total 191.36 ± 3.96 (sd)   mean-field gap: map 0.0143 (noise ~0.0135), total +0.20% (z +2.7)   noise floor 0.0269
+    residual    map bias 0.0251   total bias -0.07% (z  -0.56)   var(total) 0.931   var(pixel) 0.976
+    systematic  map bias 0.0216   total bias -0.15% (z  -1.30)   var(total) 0.716   var(pixel) 0.694
+    rotor       map error 0.1405 (one independent run: 0.4169)   total off by -4.89% (-66.9 s.e. of the reference mean)
+  N=16  total 191.06 ± 1.94 (sd)   mean-field gap: map 0.0071 (noise ~0.0068), total +0.04% (z +1.0)   noise floor 0.0136
+    residual    map bias 0.0099   total bias -0.01% (z  -0.21)   var(total) 0.693   var(pixel) 0.586
+    systematic  map bias 0.0098   total bias -0.09% (z  -1.79)   var(total) 0.455   var(pixel) 0.380
+    rotor       map error 0.0359 (one independent run: 0.1880)   total off by -1.17% (-32.7 s.e. of the reference mean)
+
+capacity K=0.5: mean-field settled total 152.6 units
+  N=1   total 192.82 ± 7.95 (sd)   mean-field gap: map 0.2633 (noise ~0.0299), total +26.33% (z +142.9)   noise floor 0.0598
+    residual    map bias 0.0493   total bias -0.01% (z  -0.05)   var(total) 1.009   var(pixel) 1.000
+    systematic  map bias 0.0461   total bias -0.53% (z  -2.08)   var(total) 1.039   var(pixel) 0.923
+    rotor       map error 0.8755 (one independent run: 0.9403)   total off by +68.03% (+466.4 s.e. of the reference mean)
+  N=4   total 156.32 ± 2.81 (sd)   mean-field gap: map 0.0261 (noise ~0.0114), total +2.42% (z +37.2)   noise floor 0.0229
+    residual    map bias 0.0176   total bias -0.23% (z  -2.18)   var(total) 0.937   var(pixel) 0.968
+    systematic  map bias 0.0288   total bias -2.41% (z -25.32)   var(total) 0.619   var(pixel) 0.561
+    rotor       map error 0.1695 (one independent run: 0.3089)   total off by +7.31% (+115.1 s.e. of the reference mean)
+  N=16  total 152.89 ± 1.36 (sd)   mean-field gap: map 0.0054 (noise ~0.0048), total +0.17% (z +5.4)   noise floor 0.0096
+    residual    map bias 0.0077   total bias -0.13% (z  -2.71)   var(total) 0.656   var(pixel) 0.722
+    systematic  map bias 0.0074   total bias -0.18% (z  -4.21)   var(total) 0.476   var(pixel) 0.543
+    rotor       map error 0.0519 (one independent run: 0.1407)   total off by +2.12% (+67.5 s.e. of the reference mean)
+
+crowding C=0.5: mean-field settled total 90.4 units
+  N=1   total 81.01 ± 7.87 (sd)   mean-field gap: map 0.1094 (noise ~0.0555), total -10.42% (z -33.9)   noise floor 0.1110
+    residual    map bias 0.0948   total bias -0.30% (z  -0.48)   var(total) 1.123   var(pixel) 0.991
+    systematic  map bias 0.0967   total bias -0.02% (z  -0.03)   var(total) 1.070   var(pixel) 0.995
+    rotor       map error 1.0000 (one independent run: 1.5656)   total off by -100.00% (-291.0 s.e. of the reference mean)
+  N=4   total 83.84 ± 3.96 (sd)   mean-field gap: map 0.0734 (noise ~0.0281), total -7.30% (z -47.1)   noise floor 0.0561
+    residual    map bias 0.0454   total bias +0.01% (z  +0.06)   var(total) 0.775   var(pixel) 0.774
+    systematic  map bias 0.0330   total bias +0.14% (z  +0.68)   var(total) 0.262   var(pixel) 0.346
+    rotor       map error 0.1065 (one independent run: 0.7082)   total off by +10.63% (+63.6 s.e. of the reference mean)
+  N=16  total 87.69 ± 2.00 (sd)   mean-field gap: map 0.0314 (noise ~0.0135), total -3.04% (z -38.9)   noise floor 0.0269
+    residual    map bias 0.0161   total bias +0.11% (z  +1.15)   var(total) 0.159   var(pixel) 0.233
+    systematic  map bias 0.0155   total bias +0.28% (z  +3.06)   var(total) 0.133   var(pixel) 0.204
+    rotor       map error 0.0739 (one independent run: 0.3814)   total off by +1.35% (+16.8 s.e. of the reference mean)
+
+Total time 128 s.

@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+# Run outputs live in the data root (efx exp path), not here.
+results_*.txt
+!legacy/results/*

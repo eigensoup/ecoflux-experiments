@@ -1,0 +1,10 @@
+== check 1: fold seeds (spatial blocks, gain vs default; vs EcoScape log) ==
+seed 0: tuned-default   -7.2  tuned-EcoLog   -2.8  default-EcoLog   +4.5  picks [('t0.25 d11 visits', 6), ('t4 d5.5 current', 2)]
+seed 1: tuned-default   -0.1  tuned-EcoLog   +3.2  default-EcoLog   +3.2  picks [('t0.25 d11 visits', 7), ('t4 d5.5 current', 1)]
+seed 2: tuned-default   -8.4  tuned-EcoLog   -6.0  default-EcoLog   +2.5  picks [('t0.25 d11 visits', 6), ('t4 d5.5 current', 2)]
+seed 3: tuned-default   -4.4  tuned-EcoLog   -1.2  default-EcoLog   +3.2  picks [('t0.25 d11 visits', 6), ('t4 d5.5 current', 2)]
+seed 4: tuned-default   -5.8  tuned-EcoLog   -2.9  default-EcoLog   +2.9  picks [('t0.25 d11 visits', 7), ('t0.25 d5.5 visits', 2)]
+seed 5: tuned-default   +0.1  tuned-EcoLog   +4.9  default-EcoLog   +4.8  picks [('t0.25 d11 visits', 8), ('t0.25 d5.5 visits', 2)]
+== check 2: regions (spatial-block CV within region, gain vs default) ==
+PNW (WA, OR): n=1077  top: t0.25 d44 current +3.8, t0.25 d22 current +3.1, t0.5 d44 current +3.0, t0.25 d44 visits +2.9 | t4 d5.5 current -4.0, t0.25 d11 visits +0.3
+rest: n=1231  top: t4 d5.5 current +21.7, t2 d5.5 current +15.7, t0.5 d5.5 visits +10.7, t4 d11 current +10.2 | t4 d5.5 current +21.7, t0.25 d11 visits +7.8

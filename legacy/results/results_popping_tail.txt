@@ -1,0 +1,6 @@
+L = 512; interior vertices at distance >= 2d from the boundary
+d	P(tau>d)	P(tau>2d)	P(tau>3d)	P(tau>4d)	fitted rate c in P ~ exp(-c t/d)	max tau / d
+4	3.70e-02	2.07e-03	9.48e-05	0.00e+00	2.85	3.50
+8	9.96e-02	8.30e-03	6.12e-04	5.71e-05	2.39	3.81
+16	1.83e-01	1.78e-02	6.39e-04	0.00e+00	3.07	3.22
+32	1.98e-01	3.07e-02	9.35e-03	0.00e+00	2.09	3.13

@@ -1,0 +1,12 @@
+[1] set-gain formula vs brute force, |S| = 1..5, 100 sets: max error / J 3.7e-16
+[2] supermodularity, 3000 random (S, u, v), |S| <= 5: min mixed difference / J -1.9e-18 (negative would be a violation); 788 triples with zero pair gain skipped
+    distance  1- 1: median relative interaction 2.96e-02  (16 triples)
+    distance  2- 3: median relative interaction 3.34e-04  (62 triples)
+    distance  4- 7: median relative interaction 4.36e-07  (273 triples)
+    distance  8-15: median relative interaction 1.36e-12  (875 triples)
+    distance 16-29: median relative interaction 0.00e+00  (986 triples)
+[3] gap example (worst of 18 settings): gap 2, barrier p 0.1, decoy p 0.1, budget 6
+    greedy 59.187 picks 'ddddcc', optimum 108.852 picks 'cccccc' (c = crossing, d = decoy); greedy / optimum 0.544
+[4] pilwoo/US-NC, 12 crops 40x40, d=10.5, budget 4, exhaustive over the top 22 single-pixel candidates
+    greedy / optimum: min 0.9380, median 1.0000; optimal in 11/12
+    static top-4 / optimum: min 0.8796, median 0.9535

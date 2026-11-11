@@ -1,0 +1,50 @@
+stejay: pick theta 0.25, d 5.5
+  eBird cells 2308; mean |z| by group: forest 0.000, shrubland 0.177, grassland 0.032, artificial 0.206, other 0.055
+  [eBird spatial blocks, 10 folds; gain over effort only]  pick +69.9   per-class +68.9   folds per-class > pick 4/10 (< 1)   penalties ['300', 'inf', 'inf', '300', '300', 'inf', 'inf', '300', '300', 'inf']
+  [eBird states, 11 folds; gain over effort only]  pick +70.1   per-class +33.6   folds per-class > pick 1/11 (< 4)   penalties ['300', 'inf', '300', '300', 'inf', 'inf', 'inf', 'inf', '300', '30', 'inf']
+  full-eBird penalty inf; beta: forest +0.00, shrubland +0.00, grassland +0.00, artificial +0.00, other +0.00
+  decay-length multiplier exp(-beta/2): forest 1.00, shrubland 1.00, grassland 1.00, artificial 1.00, other 1.00
+  no per-class change selected; BBS test skipped
+
+pilwoo: pick theta 1, d 2.625
+  eBird cells 9591; mean |z| by group: forest 0.000, shrubland 0.091, grassland 0.005, artificial 0.125, other 0.030
+  [eBird spatial blocks, 10 folds; gain over effort only]  pick +299.4   per-class +361.9   folds per-class > pick 9/10 (< 1)   penalties ['300', '300', '300', '300', '300', '300', '30', '300', '300', '30']
+  [eBird states, 35 folds; gain over effort only]  pick +262.8   per-class +296.1   folds per-class > pick 22/35 (< 13)   penalties ['30', '30', '300', '300', '300', '300', '300', '300', '300', '30', '30', '30', '30', '300', '300', '30', '300', '300', '30', '30', '300', '300', '300', '300', '300', '300', '300', '30', '30', '300', '300', '300', '300', '300', '300']
+  full-eBird penalty 30; beta: forest +3.00, shrubland +1.46, grassland -3.00, artificial -2.36, other -2.19
+  decay-length multiplier exp(-beta/2): forest 0.22, shrubland 0.48, grassland 4.48, artificial 3.26, other 2.99
+  BBS routes: 1483
+  BBS routes (beta frozen from eBird)
+    [spatial blocks, 10 folds; held-out log-lik gain over effort only]
+      per-class refit                    +242.4   folds beating effort 10/10   beating EcoScape 10/10
+      habitat amount                     +171.7   folds beating effort 9/10   beating EcoScape 10/10
+      network pick + habitat amount      +170.5   folds beating effort 9/10   beating EcoScape 10/10
+      network eBird pick                 +166.9   folds beating effort 9/10   beating EcoScape 10/10
+      EcoScape                           +144.2   folds beating effort 9/10   beating EcoScape 0/10
+    [states, 35 folds; held-out log-lik gain over effort only]
+      per-class refit                    +230.4   folds beating effort 28/35   beating EcoScape 32/35
+      habitat amount                     +159.1   folds beating effort 28/35   beating EcoScape 27/35
+      network pick + habitat amount      +156.0   folds beating effort 28/35   beating EcoScape 25/35
+      network eBird pick                 +154.7   folds beating effort 27/35   beating EcoScape 28/35
+      EcoScape                           +129.5   folds beating effort 27/35   beating EcoScape 0/35
+
+acowoo: pick theta 0.0625, d 180
+  eBird cells 1623; mean |z| by group: forest 0.000, shrubland 0.245, grassland 0.002, artificial 0.534, other 0.057
+  [eBird spatial blocks, 10 folds; gain over effort only]  pick +34.6   per-class +80.0   folds per-class > pick 9/10 (< 1)   penalties ['30', '300', '300', '30', '30', '300', '300', '300', '30', '300']
+  [eBird states, 4 folds; gain over effort only]  pick +1.5   per-class -76.4   folds per-class > pick 1/4 (< 3)   penalties ['300', '300', '300', '30']
+  full-eBird penalty 300; beta: forest +3.00, shrubland +1.39, grassland +3.00, artificial -1.47, other +3.00
+  decay-length multiplier exp(-beta/2): forest 0.22, shrubland 0.50, grassland 0.22, artificial 2.09, other 0.22
+  BBS routes: 135
+  BBS routes (beta frozen from eBird)
+    [spatial blocks, 10 folds; held-out log-lik gain over effort only]
+      per-class refit                     +11.8   folds beating effort 9/10   beating EcoScape 9/10
+      network pick + habitat amount        +8.2   folds beating effort 8/10   beating EcoScape 7/10
+      network eBird pick                   +7.5   folds beating effort 8/10   beating EcoScape 9/10
+      habitat amount                       +1.9   folds beating effort 6/10   beating EcoScape 4/10
+      EcoScape                             +1.4   folds beating effort 7/10   beating EcoScape 0/10
+    [states, 4 folds; held-out log-lik gain over effort only]
+      network eBird pick                  +15.0   folds beating effort 3/4   beating EcoScape 3/4
+      EcoScape                            +14.3   folds beating effort 3/4   beating EcoScape 0/4
+      habitat amount                      +12.2   folds beating effort 3/4   beating EcoScape 1/4
+      per-class refit                      +8.0   folds beating effort 3/4   beating EcoScape 2/4
+      network pick + habitat amount       -28.1   folds beating effort 2/4   beating EcoScape 2/4
+

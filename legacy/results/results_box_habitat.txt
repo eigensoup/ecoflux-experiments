@@ -1,0 +1,66 @@
+pilwoo: 9591 cells
+  [spatial blocks, 10 folds; gain over effort only]
+    EcoScape                                 +229.2
+    network pick (theta 1, d 2.625)          +299.4
+    habitat amount (d 2.625)                 +292.1
+    habitat in 1 x 1 box                     +258.5
+    habitat in 3 x 3 box                     +291.7
+    habitat in 5 x 5 box                     +285.3
+    habitat in 9 x 9 box                     +225.6
+    habitat in 17 x 17 box                   +148.3
+    habitat in 33 x 33 box                    +84.7
+  [states, 35 folds; gain over effort only]
+    EcoScape                                 +175.3
+    network pick (theta 1, d 2.625)          +262.8
+    habitat amount (d 2.625)                 +240.0
+    habitat in 1 x 1 box                     +236.2
+    habitat in 3 x 3 box                     +252.9
+    habitat in 5 x 5 box                     +228.8
+    habitat in 9 x 9 box                     +148.1
+    habitat in 17 x 17 box                    +68.6
+    habitat in 33 x 33 box                    +27.1
+
+stejay: 2308 cells
+  [spatial blocks, 10 folds; gain over effort only]
+    EcoScape                                  +57.9
+    network pick (theta 0.25, d 5.5)          +69.9
+    habitat amount (d 5.5)                    +55.3
+    habitat in 1 x 1 box                      +36.3
+    habitat in 3 x 3 box                      +44.5
+    habitat in 5 x 5 box                      +57.0
+    habitat in 9 x 9 box                      +57.9
+    habitat in 17 x 17 box                    +46.6
+    habitat in 33 x 33 box                    +31.4
+  [states, 11 folds; gain over effort only]
+    EcoScape                                  +56.4
+    network pick (theta 0.25, d 5.5)          +70.1
+    habitat amount (d 5.5)                    +49.4
+    habitat in 1 x 1 box                      +36.3
+    habitat in 3 x 3 box                      +40.4
+    habitat in 5 x 5 box                      +49.7
+    habitat in 9 x 9 box                      +47.4
+    habitat in 17 x 17 box                    +45.5
+    habitat in 33 x 33 box                    +32.1
+
+acowoo: 1623 cells
+  [spatial blocks, 10 folds; gain over effort only]
+    EcoScape                                  +17.9
+    network pick (theta 0.0625, d 180)        +34.6
+    habitat amount (d 11.25)                   +7.5
+    habitat in 1 x 1 box                      +11.5
+    habitat in 3 x 3 box                      +12.0
+    habitat in 5 x 5 box                       +9.9
+    habitat in 9 x 9 box                       +8.6
+    habitat in 17 x 17 box                     +7.7
+    habitat in 33 x 33 box                     +4.6
+  [states, 4 folds; gain over effort only]
+    EcoScape                                   -1.4
+    network pick (theta 0.0625, d 180)         +1.5
+    habitat amount (d 11.25)                   +0.9
+    habitat in 1 x 1 box                      -28.9
+    habitat in 3 x 3 box                      -25.4
+    habitat in 5 x 5 box                      -27.3
+    habitat in 9 x 9 box                      -20.9
+    habitat in 17 x 17 box                     +1.1
+    habitat in 33 x 33 box                     +3.4
+

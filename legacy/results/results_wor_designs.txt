@@ -1,0 +1,12 @@
+conditional Poisson: 1734 random designs (k <= 9), smallest certificate eigenvalue -7.9e-13
+systematic split, f = (1/2,1/2,1/2,1/2): certificate eigenvalue -0.50
+uniform marginals k=4 R=2: smallest certified support found 4 of 6; floor(k^2/4) = 4
+uniform marginals k=4 R=3: smallest certified support found 4 of 4; floor(k^2/4) = 4
+uniform marginals k=5 R=2: smallest certified support found 8 of 10; floor(k^2/4) = 6
+uniform marginals k=5 R=3: smallest certified support found 5 of 10; floor(k^2/4) = 6
+uniform marginals k=6 R=2: smallest certified support found 9 of 15; floor(k^2/4) = 9
+uniform marginals k=6 R=3: smallest certified support found 4 of 20; floor(k^2/4) = 9
+uniform marginals k=7 R=2: smallest certified support found 15 of 21; floor(k^2/4) = 12
+uniform marginals k=7 R=3: smallest certified support found 9 of 35; floor(k^2/4) = 12
+uniform marginals k=8 R=2: smallest certified support found 16 of 28; floor(k^2/4) = 16
+uniform marginals k=8 R=3: smallest certified support found 14 of 56; floor(k^2/4) = 16

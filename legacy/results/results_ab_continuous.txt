@@ -1,0 +1,51 @@
+acowoo: n=1623 cells, 56 candidates; theta ['0.0625', '0.125', '0.25', '0.5', '1', '2', '4'], d/d0 ['0.25', '0.5', '1', '2', '4']
+  [spatial blocks, 10 folds; gains vs A_ecoscape (log)]
+    B* inner-CV (smoothed)   vs A(log):    +15.7  folds beating A(log): 7/10
+    B* inner-CV (raw)        vs A(log):    +15.2  folds beating A(log): 7/10
+    B default                vs A(log):    +10.3  folds beating A(log): 8/10
+    picks raw       most common 't0.25 d180 visits' (4/10); distinct 4
+    picks smoothed  most common 't0.0625 d180 visits' (5/10); distinct 4
+  [states, 4 folds; gains vs A_ecoscape (log)]
+    B* inner-CV (smoothed)   vs A(log):    -50.7  folds beating A(log): 3/4
+    B* inner-CV (raw)        vs A(log):    -50.9  folds beating A(log): 3/4
+    B default                vs A(log):    -64.0  folds beating A(log): 2/4
+    picks raw       most common 't4 d11.25 visits' (1/4); distinct 4
+    picks smoothed  most common 't0.125 d180 visits' (2/4); distinct 3
+  [all cells, inner 5-fold CV] best grid point 't0.125 d180 visits' (score +4.9 vs default)
+    surface visits : max at theta 0.0797, d 278 (NOT interior); fit RMS residual 0.3, score range 11.4
+    surface current: max at theta 0.33, d 109 (interior); fit RMS residual 0.8, score range 17.1
+
+pilwoo: n=9591 cells, 56 candidates; theta ['0.25', '0.5', '1', '2', '4'], d/d0 ['0.0625', '0.125', '0.25', '0.5', '1', '2']
+  [spatial blocks, 10 folds; gains vs A_ecoscape (log)]
+    B* inner-CV (smoothed)   vs A(log):    +67.7  folds beating A(log): 10/10
+    B* inner-CV (raw)        vs A(log):    +63.1  folds beating A(log): 9/10
+    B default                vs A(log):    +36.3  folds beating A(log): 8/10
+    picks raw       most common 't0.5 d2.625 visits' (5/10); distinct 3
+    picks smoothed  most common 't1 d2.625 visits' (8/10); distinct 2
+  [states, 35 folds; gains vs A_ecoscape (log)]
+    B* inner-CV (smoothed)   vs A(log):    +78.0  folds beating A(log): 25/35
+    B* inner-CV (raw)        vs A(log):    +77.2  folds beating A(log): 25/35
+    B default                vs A(log):    +60.0  folds beating A(log): 18/35
+    picks raw       most common 't1 d2.625 visits' (19/35); distinct 2
+    picks smoothed  most common 't1 d2.625 visits' (34/35); distinct 2
+  [all cells, inner 5-fold CV] best grid point 't0.5 d2.625 visits' (score +38.6 vs default)
+    surface visits : max at theta 0.901, d 1.31 (NOT interior); fit RMS residual 3.2, score range 80.2
+    surface current: max at theta 8, d 32.7 (NOT interior); fit RMS residual 24.4, score range 259.3
+
+stejay: n=2308 cells, 40 candidates; theta ['0.25', '0.5', '1', '2', '4'], d/d0 ['0.25', '0.5', '1', '2']
+  [spatial blocks, 10 folds; gains vs A_ecoscape (log)]
+    B default                vs A(log):     +4.5  folds beating A(log): 6/10
+    B* inner-CV (smoothed)   vs A(log):     +3.7  folds beating A(log): 8/10
+    B* inner-CV (raw)        vs A(log):     +1.2  folds beating A(log): 7/10
+    picks raw       most common 't0.25 d11 visits' (8/10); distinct 3
+    picks smoothed  most common 't0.25 d5.5 visits' (9/10); distinct 2
+  [states, 11 folds; gains vs A_ecoscape (log)]
+    B default                vs A(log):    +13.3  folds beating A(log): 7/11
+    B* inner-CV (smoothed)   vs A(log):    +10.1  folds beating A(log): 9/11
+    B* inner-CV (raw)        vs A(log):     +9.1  folds beating A(log): 9/11
+    picks raw       most common 't0.25 d11 visits' (8/11); distinct 4
+    picks smoothed  most common 't0.25 d5.5 visits' (8/11); distinct 4
+  [all cells, inner 5-fold CV] best grid point 't0.25 d11 visits' (score +7.8 vs default)
+    surface visits : max at theta 0.175, d 3.49 (NOT interior); fit RMS residual 0.5, score range 20.4
+    surface current: max at theta 8, d 4.73 (NOT interior); fit RMS residual 2.9, score range 44.2
+

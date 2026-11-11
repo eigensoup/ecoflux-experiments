@@ -1,0 +1,353 @@
+# Experiment registry for `efx exp` (see README.md).
+#
+# Placeholders in args, env and stdout: {param} (from params, overridable with --set),
+# {VAR} (from [vars]), {data:<dataset>} (an `efx data` dataset directory; recorded as an input),
+# {data}, {repo}, {run}, {out}. Each step runs with out/ as its working directory and
+# $ECOFLUX_OUT / $ECOFLUX_RUN set; scripts write results via ecoqs.out.out_path().
+#
+# Fields: script, args, params, foreach (one step per value combination), env, stdout (copy each
+# step's stdout to this file in out/), timeout and cooldown per step, then (steps after the rest
+# succeed), inputs (datasets used without a placeholder), keep_going.
+
+[defaults]
+python = ["uv", "run", "--frozen", "--project", "{repo}", "python", "-u"]
+nice = 15
+# Low impact: 4 BLAS threads, capped MPS memory (low watermark must not exceed high).
+env = { OMP_NUM_THREADS = "4", MKL_NUM_THREADS = "4", VECLIB_MAXIMUM_THREADS = "4", OPENBLAS_NUM_THREADS = "4", PYTORCH_MPS_HIGH_WATERMARK_RATIO = "0.6", PYTORCH_MPS_LOW_WATERMARK_RATIO = "0.5" }
+
+[vars]
+DATA = "{data:ecoscape-reproduction}/extracted/data"   # holds US-Conform and terrain_inputs
+CONFORM = "{DATA}/US-Conform"
+DERIVED = "{data:ecoscape-qs-derived}/ecoscape-qs"     # caches shared between runs
+BBS = "{data:bbs}"                                     # bbs-routes is read from beside it
+TIGER = "{data:tiger-states}/tl_2023_us_state/tl_2023_us_state.shp"
+
+
+# ----------------------------------------------------------------------------------------------
+# BBS validation (external, frozen configurations)
+
+[[experiment]]
+name = "bbs"
+description = "E8: frozen eBird picks scored on the Breeding Bird Survey"
+script = "scripts/exp_bbs.py"
+args = ["{CONFORM}", "{DERIVED}", "{BBS}", "{TIGER}"]
+stdout = "results_bbs.txt"
+inputs = ["bbs-routes"]
+
+[[experiment]]
+name = "bbs-newspecies"
+description = "24 eastern species, BBS only; then the summary table"
+script = "scripts/exp_bbs_newspecies.py"
+args = ["{DATA}", "{DERIVED}", "{BBS}", "{species}"]
+params = { species = "pilwoo,rebwoo,tuftit,whbnut,woothr,ovenbi,acafly,haiwoo,scatan,carchi,dowwoo,reevir,eawpew,bawwar,hoowar,wewwar,kenwar,cerwar,louwat,yetvir,veery,btnwar,grcfly,blujay", thetas = "0.25,0.5,1,2", ds = "2.625,5.5,11.25,22.5", range_km = "100" }
+env = { THETAS = "{thetas}", DS = "{ds}", RANGE_KM = "{range_km}" }
+inputs = ["bbs-routes"]
+
+[[experiment.then]]
+script = "scripts/summarize_newspecies.py"
+
+[[experiment]]
+name = "bbs-periods"
+description = "Scale sweep, P1 to P2 transfer and population change, per species"
+script = "scripts/exp_bbs_periods.py"
+args = ["{DERIVED}", "{BBS}", "{species}"]
+params = { species = "acowoo,stejay,pilwoo" }
+foreach = ["species"]
+timeout = "30m"
+inputs = ["bbs-routes"]
+
+[[experiment]]
+name = "bbs-compare"
+description = "Network vs EcoScape vs Omniscape vs habitat amount: D2, rho, AUC with bootstrap CIs"
+script = "scripts/exp_bbs_compare.py"
+args = ["{DATA}", "{DERIVED}", "{BBS}", "{species}"]
+params = { species = "acowoo,stejay,pilwoo" }
+timeout = "90m"
+inputs = ["bbs-routes"]
+
+[[experiment]]
+name = "nl-species"
+description = "Nonlinear settlement (s grid) on BBS"
+script = "scripts/exp_nl_species.py"
+args = ["{CONFORM}", "{DERIVED}", "{BBS}", "{TIGER}", "{species}"]
+params = { species = "pilwoo,stejay", s_values = "0.05,0.2,0.5" }
+foreach = ["species"]
+env = { NL_S = "{s_values}" }
+timeout = "100m"
+cooldown = "10m"
+inputs = ["bbs-routes"]
+
+[[experiment]]
+name = "continental"
+description = "Continental grid per species, scored on BBS"
+script = "scripts/exp_continental.py"
+args = ["{DATA}", "{DERIVED}", "{BBS}", "{species}"]
+params = { species = "acowoo,stejay,pilwoo" }
+foreach = ["species"]
+inputs = ["bbs-routes"]
+
+[[experiment]]
+name = "continent"
+description = "Continent-wide layers for several species, scored on BBS"
+script = "scripts/exp_continent.py"
+args = ["{DATA}", "{DERIVED}", "{BBS}", "{species}"]
+params = { species = "acowoo,stejay,pilwoo" }
+inputs = ["bbs-routes"]
+
+[[experiment]]
+name = "grid-single"
+description = "One species on the regional grid, scored on BBS"
+script = "scripts/exp_grid_single.py"
+args = ["{DATA}", "{DERIVED}", "{BBS}", "{species}"]
+params = { species = "stejay" }
+foreach = ["species"]
+inputs = ["bbs-routes"]
+
+[[experiment]]
+name = "per-class"
+description = "Per-land-cover-class resistance fitted on eBird, scored on BBS"
+script = "scripts/exp_per_class.py"
+args = ["{CONFORM}", "{DERIVED}", "{BBS}", "{TIGER}"]
+stdout = "results_per_class.txt"
+inputs = ["bbs-routes"]
+
+[[experiment]]
+name = "per-class-robust"
+description = "Robustness of the per-class fit"
+script = "scripts/exp_per_class_robust.py"
+args = ["{CONFORM}", "{DERIVED}", "{BBS}", "{TIGER}"]
+stdout = "results_per_class_robust.txt"
+inputs = ["bbs-routes"]
+
+[[experiment]]
+name = "theta-d"
+description = "E9: the theta-d trade-off (effective resistance per unit distance)"
+script = "scripts/exp_theta_d.py"
+args = ["{CONFORM}", "{DERIVED}", "{BBS}", "{TIGER}"]
+stdout = "results_theta_d.txt"
+inputs = ["bbs-routes"]
+
+
+# ----------------------------------------------------------------------------------------------
+# eBird cell validation (arms on the state grids)
+
+[[experiment]]
+name = "arm-b"
+description = "Killed-network covariates (arm B) on the state grids; cached into the derived dataset"
+script = "scripts/exp_arm_b.py"
+args = ["{CONFORM}", "{DERIVED}", "--species", "{species}", "--theta", "{theta}", "--scale", "{scale}", "--skip-existing"]
+params = { species = "acowoo", theta = "0.0625,0.125,0.25,0.5", scale = "1,2,4" }
+foreach = ["theta", "scale"]
+
+[[experiment]]
+name = "ab-continuous"
+description = "Continuous (theta, d) selection by inner CV"
+script = "scripts/exp_ab_continuous.py"
+args = ["{CONFORM}", "{DERIVED}"]
+stdout = "results_ab_continuous.txt"
+
+[[experiment]]
+name = "ab-select"
+description = "Arm selection under spatial blocks"
+script = "scripts/exp_ab_select.py"
+args = ["{CONFORM}", "{DERIVED}"]
+stdout = "results_ab_select.txt"
+
+[[experiment]]
+name = "ab-nested"
+description = "Nested CV over theta and scale grids"
+script = "scripts/exp_ab_nested.py"
+args = ["{CONFORM}", "{DERIVED}"]
+stdout = "results_ab_nested.txt"
+
+[[experiment]]
+name = "ab-heldout"
+description = "Held-out comparison of arms"
+script = "scripts/exp_ab_heldout.py"
+args = ["{CONFORM}", "{DERIVED}"]
+stdout = "results_ab_heldout.txt"
+
+[[experiment]]
+name = "ab-validation"
+description = "E3: arms A (EcoScape) vs B (network) on eBird cells"
+script = "scripts/exp_ab_validation.py"
+args = ["{CONFORM}", "{DERIVED}"]
+stdout = "results_ab_validation.txt"
+
+[[experiment]]
+name = "ab-windowed"
+description = "Windowed cumulative current (arm W) against EcoScape, Omniscape and the network"
+script = "scripts/exp_ab_windowed.py"
+args = ["{CONFORM}", "{DERIVED}"]
+stdout = "results_ab_windowed.txt"
+
+[[experiment]]
+name = "habitat-amount"
+description = "Habitat-amount control (theta = 0)"
+script = "scripts/exp_habitat_amount.py"
+args = ["{CONFORM}", "{DERIVED}"]
+stdout = "results_habitat_amount.txt"
+
+[[experiment]]
+name = "two-covariate"
+description = "Network + habitat amount with honest selection"
+script = "scripts/exp_two_covariate.py"
+args = ["{CONFORM}", "{DERIVED}"]
+stdout = "results_two_covariate.txt"
+
+[[experiment]]
+name = "box-habitat"
+description = "Box-averaged habitat as a covariate"
+script = "scripts/exp_box_habitat.py"
+args = ["{CONFORM}", "{DERIVED}"]
+stdout = "results_box_habitat.txt"
+
+[[experiment]]
+name = "windowed-arm"
+description = "Exact windowed cumulative current at the observation cells (cached into derived)"
+script = "scripts/exp_windowed_arm.py"
+args = ["{CONFORM}", "{DERIVED}"]
+
+[[experiment]]
+name = "omniscape"
+description = "Exact and sampled windowed cumulative current vs the killed current"
+script = "scripts/exp_omniscape.py"
+args = ["{CONFORM}"]
+
+
+# ----------------------------------------------------------------------------------------------
+# Solvers, walkers and theory checks
+
+[[experiment]]
+name = "e1"
+description = "E1: unbiasedness and variance of the split schemes"
+script = "scripts/exp_e1_variance.py"
+stdout = "results_e1.txt"
+
+[[experiment]]
+name = "e2"
+description = "E2: residual walkers vs stencil CG at equal accuracy"
+script = "scripts/exp_e2_solvers.py"
+stdout = "results_e2.txt"
+
+[[experiment]]
+name = "e4-certified"
+description = "E4: certified CG, mixed precision, multi-shift on a state raster"
+script = "scripts/exp_e4_certified.py"
+args = ["{CONFORM}"]
+stdout = "results_e4.txt"
+
+[[experiment]]
+name = "e5-reduced"
+description = "E5: certified reduced basis over theta, d and class tables"
+script = "scripts/exp_e5_reduced.py"
+args = ["{CONFORM}"]
+stdout = "results_e5.txt"
+
+[[experiment]]
+name = "e7-rotor"
+description = "E7: rotor splitting vs residual and independent walkers"
+script = "scripts/exp_e7_rotor.py"
+stdout = "results_e7.txt"
+
+[[experiment]]
+name = "merged-kill"
+description = "Exact variances: exclusion with killing merged into swaps"
+script = "scripts/exclusion_merged_kill.py"
+stdout = "results_merged_kill.txt"
+
+[[experiment]]
+name = "nl-randomness"
+description = "Randomness needed by the nonlinear walk"
+script = "scripts/exp_nl_randomness.py"
+
+[[experiment]]
+name = "window-rank"
+description = "Soft-window rank (sec:omniscape)"
+script = "scripts/exp_window_rank.py"
+
+[[experiment]]
+name = "restoration"
+description = "Restoration value of pixels"
+script = "scripts/exp_restoration.py"
+args = ["{CONFORM}"]
+stdout = "results_restoration.txt"
+
+[[experiment]]
+name = "restoration-clusters"
+description = "Restoration clusters"
+script = "scripts/exp_restoration_clusters.py"
+args = ["{CONFORM}"]
+stdout = "results_restoration_clusters.txt"
+
+[[experiment]]
+name = "popping-bounds"
+description = "Cycle popping: popping-bounds"
+script = "scripts/exp_popping_bounds.py"
+stdout = "results_popping_bounds.txt"
+
+[[experiment]]
+name = "popping-lower"
+description = "Cycle popping: popping-lower"
+script = "scripts/exp_popping_lower.py"
+stdout = "results_popping_lower.txt"
+
+[[experiment]]
+name = "popping-scaling"
+description = "Cycle popping: popping-scaling"
+script = "scripts/exp_popping_scaling.py"
+stdout = "results_popping_scaling.txt"
+
+[[experiment]]
+name = "popping-tail"
+description = "Cycle popping: popping-tail"
+script = "scripts/exp_popping_tail.py"
+stdout = "results_popping_tail.txt"
+
+[[experiment]]
+name = "popping-dscale"
+description = "Cycle popping: popping-dscale"
+script = "scripts/exp_popping_dscale.py"
+stdout = "results_popping_dscale.txt"
+
+[[experiment]]
+name = "loop-height"
+description = "Loop height: loop-height"
+script = "scripts/exp_loop_height.py"
+stdout = "results_loop_height.txt"
+
+[[experiment]]
+name = "loop-height-T"
+description = "Loop height: loop-height-T"
+script = "scripts/exp_loop_height_T.py"
+stdout = "results_loop_height_T.txt"
+
+[[experiment]]
+name = "loop-height-LE"
+description = "Loop height: loop-height-LE"
+script = "scripts/exp_loop_height_LE.py"
+stdout = "results_loop_height_LE.txt"
+
+[[experiment]]
+name = "loop-height-jumps"
+description = "Loop height: loop-height-jumps"
+script = "scripts/exp_loop_height_jumps.py"
+stdout = "results_loop_height_jumps.txt"
+
+[[experiment]]
+name = "loop-height-ring"
+description = "Loop height: loop-height-ring"
+script = "scripts/exp_loop_height_ring.py"
+stdout = "results_loop_height_ring.txt"
+
+[[experiment]]
+name = "krylov-lattice"
+description = "Krylov lower bound on the lattice: krylov-lattice"
+script = "scripts/exp_krylov_lattice.py"
+stdout = "results_krylov_lattice.txt"
+
+[[experiment]]
+name = "moments"
+description = "Moments: moments"
+script = "scripts/exp_moments.py"
+stdout = "results_moments.txt"

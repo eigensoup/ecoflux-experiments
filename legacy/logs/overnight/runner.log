@@ -1,0 +1,117 @@
+2026-11-10 14:30:50  queue started
+2026-11-10 14:30:50  START periods_acowoo (limit 30m)
+2026-11-10 14:31:13  DONE  periods_acowoo
+2026-11-10 14:31:13  START periods_stejay (limit 30m)
+2026-11-10 14:31:38  DONE  periods_stejay
+2026-11-10 14:31:38  START periods_pilwoo (limit 30m)
+2026-11-10 14:32:10  DONE  periods_pilwoo
+2026-11-10 14:32:10  cooldown 60 s
+2026-11-10 14:33:10  START nl_pilwoo (limit 100m)
+2026-11-10 14:33:28  FAIL  nl_pilwoo (exit 1, see logs/overnight/nl_pilwoo.log)
+2026-11-10 14:33:28  cooldown 600 s
+2026-11-10 14:33:52  queue started
+2026-11-10 14:33:52  START nl_pilwoo (limit 100m)
+2026-11-10 14:50:29  DONE  nl_pilwoo
+2026-11-10 14:50:29  cooldown 600 s
+2026-11-10 15:00:29  START nl_acowoo (limit 90m)
+2026-11-10 15:14:18  FAIL  nl_acowoo (exit 2, see logs/overnight/nl_acowoo.log)
+2026-11-10 15:14:18  queue finished
+2026-11-10 15:15:01  newspecies queue started
+2026-11-10 15:20:01  START new_pilwoo (limit 40m)
+2026-11-10 15:23:23  DONE  new_pilwoo
+2026-11-10 15:25:23  START new_rebwoo (limit 40m)
+2026-11-10 15:28:44  DONE  new_rebwoo
+2026-11-10 15:30:44  START new_tuftit (limit 40m)
+2026-11-10 15:34:05  DONE  new_tuftit
+2026-11-10 15:36:05  START new_whbnut (limit 40m)
+2026-11-10 15:39:26  DONE  new_whbnut
+2026-11-10 15:41:26  START new_woothr (limit 40m)
+2026-11-10 15:44:49  DONE  new_woothr
+2026-11-10 15:46:49  START new_ovenbi (limit 40m)
+2026-11-10 15:50:14  DONE  new_ovenbi
+2026-11-10 15:52:14  START new_acafly (limit 40m)
+2026-11-10 15:55:35  DONE  new_acafly
+2026-11-10 15:57:35  START new_haiwoo (limit 40m)
+2026-11-10 16:00:56  DONE  new_haiwoo
+2026-11-10 16:02:56  START new_scatan (limit 40m)
+2026-11-10 16:06:16  DONE  new_scatan
+2026-11-10 16:08:16  START new_carchi (limit 40m)
+2026-11-10 16:11:34  DONE  new_carchi
+2026-11-10 16:13:34  START new_dowwoo (limit 40m)
+2026-11-10 16:16:57  DONE  new_dowwoo
+2026-11-10 16:18:57  START new_reevir (limit 40m)
+2026-11-10 16:22:22  DONE  new_reevir
+2026-11-10 16:24:22  START new_eawpew (limit 40m)
+2026-11-10 16:27:44  DONE  new_eawpew
+2026-11-10 16:29:44  START new_bawwar (limit 40m)
+2026-11-10 16:33:05  DONE  new_bawwar
+2026-11-10 16:35:05  START new_hoowar (limit 40m)
+2026-11-10 16:38:26  DONE  new_hoowar
+2026-11-10 16:40:26  START new_wewwar (limit 40m)
+2026-11-10 16:43:47  DONE  new_wewwar
+2026-11-10 16:45:47  START new_kenwar (limit 40m)
+2026-11-10 16:49:10  DONE  new_kenwar
+2026-11-10 16:51:10  START new_cerwar (limit 40m)
+2026-11-10 16:54:42  DONE  new_cerwar
+2026-11-10 16:56:43  START new_louwat (limit 40m)
+2026-11-10 16:56:54  START compare (limit 90m)
+2026-11-10 17:02:02  DONE  new_louwat
+2026-11-10 17:04:02  START new_yetvir (limit 40m)
+2026-11-10 17:04:07  DONE  compare; summary: results_compare_summary.txt
+2026-11-10 17:04:37  START compare (limit 90m)
+2026-11-10 17:09:09  DONE  new_yetvir
+2026-11-10 17:11:09  START new_veery (limit 40m)
+2026-11-10 17:11:43  DONE  compare; summary: results_compare_summary.txt
+2026-11-10 17:14:33  DONE  new_veery
+2026-11-10 17:16:33  START new_btnwar (limit 40m)
+2026-11-10 17:19:52  DONE  new_btnwar
+2026-11-10 17:21:52  START new_grcfly (limit 40m)
+2026-11-10 17:25:13  DONE  new_grcfly
+2026-11-10 17:27:13  START new_blujay (limit 40m)
+2026-11-10 17:30:36  DONE  new_blujay
+2026-11-10 17:32:37  summary: results_new_summary.txt
+2026-11-10 17:32:38  START new_pilwoo_range50 (limit 40m)
+2026-11-10 17:35:59  DONE  new_pilwoo_range50
+2026-11-10 17:37:59  START new_rebwoo_range50 (limit 40m)
+2026-11-10 17:41:21  DONE  new_rebwoo_range50
+2026-11-10 17:43:21  START new_tuftit_range50 (limit 40m)
+2026-11-10 17:46:54  DONE  new_tuftit_range50
+2026-11-10 17:48:54  START new_woothr_range50 (limit 40m)
+2026-11-10 17:52:27  DONE  new_woothr_range50
+2026-11-10 17:54:27  START new_ovenbi_range50 (limit 40m)
+2026-11-10 17:57:57  DONE  new_ovenbi_range50
+2026-11-10 17:59:57  START new_cerwar_range50 (limit 40m)
+2026-11-10 18:03:20  DONE  new_cerwar_range50
+2026-11-10 18:05:21  summary: results_new_summary_range50.txt
+2026-11-10 18:05:21  START new_pilwoo_range200 (limit 40m)
+2026-11-10 18:08:49  DONE  new_pilwoo_range200
+2026-11-10 18:10:49  START new_rebwoo_range200 (limit 40m)
+2026-11-10 18:14:21  DONE  new_rebwoo_range200
+2026-11-10 18:16:21  START new_tuftit_range200 (limit 40m)
+2026-11-10 18:19:51  DONE  new_tuftit_range200
+2026-11-10 18:21:51  START new_woothr_range200 (limit 40m)
+2026-11-10 18:25:18  DONE  new_woothr_range200
+2026-11-10 18:27:18  START new_ovenbi_range200 (limit 40m)
+2026-11-10 18:30:50  DONE  new_ovenbi_range200
+2026-11-10 18:32:50  START new_cerwar_range200 (limit 40m)
+2026-11-10 18:36:17  DONE  new_cerwar_range200
+2026-11-10 18:38:19  summary: results_new_summary_range200.txt
+2026-11-10 18:38:19  newspecies queue finished
+2026-11-10 18:38:34  followup queue started
+2026-11-10 18:43:34  START metrics_acafly (limit 40m)
+2026-11-10 18:47:01  DONE  metrics_acafly
+2026-11-10 18:49:01  START metrics_bawwar (limit 40m)
+2026-11-10 18:52:44  DONE  metrics_bawwar
+2026-11-10 18:54:44  START metrics_carchi (limit 40m)
+2026-11-10 18:56:55  TIMEOUT metrics_carchi (partial output in logs/overnight/metrics_carchi.log)
+2026-11-10 18:58:55  START metrics_dowwoo (limit 40m)
+2026-11-10 19:02:42  DONE  metrics_dowwoo
+2026-11-10 19:04:42  START metrics_eawpew (limit 40m)
+2026-11-10 19:08:24  DONE  metrics_eawpew
+2026-11-10 19:10:24  START metrics_haiwoo (limit 40m)
+2026-11-10 19:14:22  DONE  metrics_haiwoo
+2026-11-10 19:16:22  START metrics_hoowar (limit 40m)
+2026-11-10 19:20:48  DONE  metrics_hoowar
+2026-11-10 19:22:48  START metrics_ovenbi (limit 40m)
+2026-11-10 19:27:44  DONE  metrics_ovenbi
+2026-11-10 19:29:44  START metrics_pilwoo (limit 40m)

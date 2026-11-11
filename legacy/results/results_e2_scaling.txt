@@ -1,0 +1,8 @@
+size	d	method	param	time_s	sweeps	rel_err
+64	8	CG	0.0001	0.003	18	9.42e-05
+64	8	residual	64	0.289	88	3.18e-01
+64	8	residual	256	0.342	104	1.15e-01
+64	8	residual	1024	0.354	110	3.90e-02
+64	8	residual	4096	0.457	140	1.26e-02
+64	8	residual	16384	0.447	140	3.88e-03
+64	8	independent	16	0.017	63	1.05e+00

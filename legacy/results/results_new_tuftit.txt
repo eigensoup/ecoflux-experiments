@@ -1,0 +1,59 @@
+# tuftit: Tufted Titmouse, AOU 7310; grid 7513x7883 = 59M px; counts read 15 s
+  range: 1579 routes with P0 detections, +100 km; 13490058 habitat px, 16 s
+  solves at d 2.625 done, 35 s
+  solves at d 5.5 done, 66 s
+  solves at d 11.25 done, 115 s
+  solves at d 22.5 done, 194 s
+
+  P0 (2000, 2011) selection: 1417 routes, detections on 1262; route response, spatial blocks
+    ha d2.625             +59.0   beats effort 10/10
+    ha d5.5               +59.0   beats effort 10/10
+    ha d11.25             +58.8   beats effort 10/10
+    net t0.25 d2.625      +58.2   beats effort 10/10
+    ha d22.5              +58.1   beats effort 10/10
+    net t0.5 d2.625       +56.8   beats effort 9/10
+    net t1 d2.625         +54.3   beats effort 9/10
+    net t0.25 d5.5        +52.7   beats effort 9/10
+    net t2 d2.625         +50.3   beats effort 8/10
+    net t0.5 d5.5         +47.8   beats effort 8/10
+    net t1 d5.5           +42.1   beats effort 8/10
+    net t0.25 d11.25      +41.0   beats effort 8/10
+    net t2 d5.5           +36.1   beats effort 8/10
+    net t0.5 d11.25       +35.1   beats effort 8/10
+    net t0.25 d22.5       +30.5   beats effort 8/10
+    net t1 d11.25         +29.7   beats effort 8/10
+    net t0.5 d22.5        +26.1   beats effort 8/10
+    net t2 d11.25         +25.0   beats effort 8/10
+    net t1 d22.5          +22.3   beats effort 8/10
+    net t2 d22.5          +18.9   beats effort 8/10
+  frozen: network net t0.25 d2.625, habitat amount ha d2.625
+
+  P1 (2012, 2018), start response: 1392 routes, detections on 986; gain over effort only
+    forest                +89.2   beats effort 10/10
+    forest + network      +88.3   beats effort 10/10
+    habitat amount        +88.3   beats effort 10/10
+    network               +88.2   beats effort 10/10
+    network + ha          +86.6   beats effort 10/10
+
+  P1 (2012, 2018), route response: 1392 routes, detections on 1231; gain over effort only
+    habitat amount        +65.9   beats effort 10/10
+    forest                +65.9   beats effort 10/10
+    network               +65.0   beats effort 9/10
+    forest + network      +61.1   beats effort 9/10
+    network + ha          +61.0   beats effort 9/10
+
+  P2 (2019, 2025), start response: 1310 routes, detections on 933; gain over effort only
+    forest               +103.8   beats effort 10/10
+    network              +102.8   beats effort 10/10
+    habitat amount       +102.6   beats effort 10/10
+    forest + network      +99.4   beats effort 9/10
+    network + ha          +98.9   beats effort 9/10
+
+  P2 (2019, 2025), route response: 1310 routes, detections on 1194; gain over effort only
+    habitat amount        +76.3   beats effort 10/10
+    forest                +76.3   beats effort 10/10
+    network               +75.3   beats effort 10/10
+    network + ha          +66.7   beats effort 9/10
+    forest + network      +66.5   beats effort 9/10
+
+tuftit done, 200 s

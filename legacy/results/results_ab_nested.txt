@@ -1,0 +1,51 @@
+acowoo: n=1623 cells, 24 B candidates
+  [spatial blocks, 10 folds]
+    B* (tuned in fold)       gain over effort=    30.9  vs A:    +20.9  folds beating A: 8/10
+    B default (log visits)   gain over effort=    28.2  vs A:    +18.3  folds beating A: 8/10
+    A_ecoscape (log)         gain over effort=    17.9  vs A:     +8.0  folds beating A: 6/10
+    A_ecoscape               gain over effort=     9.9  vs A:     +0.0  folds beating A: 0/10
+    D_omniscape              gain over effort=     7.7  vs A:     -2.2  folds beating A: 4/10
+    D_omniscape (log)        gain over effort=     6.4  vs A:     -3.5  folds beating A: 5/10
+    B* picks: most common 't0.5 d90 visits' (10/10 folds)
+  [states, 4 folds]
+    D_omniscape              gain over effort=    -1.0  vs A:     +3.7  folds beating A: 1/4
+    A_ecoscape (log)         gain over effort=    -1.4  vs A:     +3.3  folds beating A: 3/4
+    D_omniscape (log)        gain over effort=    -2.0  vs A:     +2.8  folds beating A: 1/4
+    A_ecoscape               gain over effort=    -4.8  vs A:     +0.0  folds beating A: 0/4
+    B* (tuned in fold)       gain over effort=   -62.8  vs A:    -58.0  folds beating A: 2/4
+    B default (log visits)   gain over effort=   -65.5  vs A:    -60.7  folds beating A: 2/4
+    B* picks: most common 't0.5 d90 visits' (3/4 folds)
+pilwoo: n=9591 cells, 24 B candidates
+  [spatial blocks, 10 folds]
+    B* (tuned in fold)       gain over effort=   277.6  vs A:    +75.7  folds beating A: 8/10
+    B default (log visits)   gain over effort=   265.4  vs A:    +63.5  folds beating A: 8/10
+    A_ecoscape (log)         gain over effort=   229.2  vs A:    +27.2  folds beating A: 6/10
+    A_ecoscape               gain over effort=   202.0  vs A:     +0.0  folds beating A: 0/10
+    D_omniscape              gain over effort=   162.6  vs A:    -39.4  folds beating A: 3/10
+    D_omniscape (log)        gain over effort=   135.5  vs A:    -66.4  folds beating A: 3/10
+    B* picks: most common 't2 d21 visits' (10/10 folds)
+  [states, 35 folds]
+    B* (tuned in fold)       gain over effort=   241.9  vs A:    +63.0  folds beating A: 28/35
+    B default (log visits)   gain over effort=   235.3  vs A:    +56.3  folds beating A: 28/35
+    A_ecoscape               gain over effort=   179.0  vs A:     +0.0  folds beating A: 0/35
+    A_ecoscape (log)         gain over effort=   175.3  vs A:     -3.7  folds beating A: 27/35
+    D_omniscape              gain over effort=   127.9  vs A:    -51.1  folds beating A: 11/35
+    D_omniscape (log)        gain over effort=    62.1  vs A:   -116.9  folds beating A: 17/35
+    B* picks: most common 't2 d21 visits' (34/35 folds)
+stejay: n=2308 cells, 24 B candidates
+  [spatial blocks, 10 folds]
+    B* (tuned in fold)       gain over effort=    68.9  vs A:    +29.7  folds beating A: 9/10
+    B default (log visits)   gain over effort=    62.4  vs A:    +23.1  folds beating A: 9/10
+    A_ecoscape (log)         gain over effort=    57.9  vs A:    +18.7  folds beating A: 9/10
+    D_omniscape (log)        gain over effort=    52.4  vs A:    +13.1  folds beating A: 9/10
+    A_ecoscape               gain over effort=    39.3  vs A:     +0.0  folds beating A: 0/10
+    D_omniscape              gain over effort=    37.6  vs A:     -1.7  folds beating A: 5/10
+    B* picks: most common 't0.5 d11 visits' (10/10 folds)
+  [states, 11 folds]
+    B* (tuned in fold)       gain over effort=    74.5  vs A:    +29.8  folds beating A: 9/11
+    B default (log visits)   gain over effort=    69.6  vs A:    +25.0  folds beating A: 9/11
+    A_ecoscape (log)         gain over effort=    56.4  vs A:    +11.7  folds beating A: 9/11
+    D_omniscape (log)        gain over effort=    51.2  vs A:     +6.5  folds beating A: 7/11
+    A_ecoscape               gain over effort=    44.7  vs A:     +0.0  folds beating A: 0/11
+    D_omniscape              gain over effort=    41.2  vs A:     -3.5  folds beating A: 5/11
+    B* picks: most common 't0.5 d11 visits' (11/11 folds)

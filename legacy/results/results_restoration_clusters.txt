@@ -1,0 +1,11 @@
+[1] 1500 random (set, clustering) pairs: min (f - fhat)/f = -2.22e-16, min (fhat/(1-eta) - f)/f = 2.70e-07  (both must be >= 0)
+[2] gap example: greedy / optimum 0.544
+    linkage radius 1: 7 clusters, largest 6, eta 3.76e-02, guarantee 0.962, cluster plan / optimum 1.0000
+    linkage radius 2: 7 clusters, largest 6, eta 3.76e-02, guarantee 0.962, cluster plan / optimum 1.0000
+    linkage radius 3: 7 clusters, largest 6, eta 3.76e-02, guarantee 0.962, cluster plan / optimum 1.0000
+    linkage radius 6: 1 clusters, largest 12, eta 0.00e+00, guarantee 1.000, cluster plan / optimum 1.0000
+[3] pilwoo/US-NC, 12 crops 40x40, d=10.5, budget 4, top 22 candidates
+    greedy / optimum: min 1.0000
+    radius 2: run on 12/12 (largest cluster <= 14); eta median 9.00e-02, max 1.11e-01; plan / optimum min 0.9889, guarantee 1 - eta min 0.8888; largest cluster median 6
+    radius 4: run on 5/12 (largest cluster <= 14); eta median 4.30e-03, max 7.44e-02; plan / optimum min 1.0000, guarantee 1 - eta min 0.9256; largest cluster median 15
+    radius 8: run on 3/12 (largest cluster <= 14); eta median 2.06e-05, max 4.86e-05; plan / optimum min 1.0000, guarantee 1 - eta min 1.0000; largest cluster median 19

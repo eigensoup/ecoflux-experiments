@@ -1,0 +1,59 @@
+# cerwar: Cerulean Warbler, AOU 6580; grid 7513x7883 = 59M px; counts read 15 s
+  range: 190 routes with P0 detections, +100 km; 7908488 habitat px, 16 s
+  solves at d 2.625 done, 36 s
+  solves at d 5.5 done, 66 s
+  solves at d 11.25 done, 116 s
+  solves at d 22.5 done, 205 s
+
+  P0 (2000, 2011) selection: 875 routes, detections on 180; route response, spatial blocks
+    net t0.25 d22.5       +62.0   beats effort 9/10
+    net t0.25 d11.25      +61.7   beats effort 8/10
+    net t0.5 d11.25       +61.6   beats effort 9/10
+    net t1 d11.25         +61.2   beats effort 9/10
+    net t0.5 d22.5        +61.2   beats effort 9/10
+    net t2 d5.5           +60.8   beats effort 8/10
+    net t2 d11.25         +60.8   beats effort 9/10
+    net t1 d5.5           +60.7   beats effort 8/10
+    ha d22.5              +60.6   beats effort 9/10
+    net t0.5 d5.5         +60.6   beats effort 8/10
+    ha d2.625             +60.4   beats effort 9/10
+    net t0.25 d5.5        +60.4   beats effort 8/10
+    net t1 d22.5          +60.3   beats effort 9/10
+    ha d5.5               +60.3   beats effort 9/10
+    ha d11.25             +60.3   beats effort 9/10
+    net t0.25 d2.625      +60.0   beats effort 8/10
+    net t2 d2.625         +59.9   beats effort 8/10
+    net t0.5 d2.625       +59.9   beats effort 8/10
+    net t1 d2.625         +59.9   beats effort 8/10
+    net t2 d22.5          +59.7   beats effort 9/10
+  frozen: network net t0.25 d22.5, habitat amount ha d22.5
+
+  P1 (2012, 2018), start response: 851 routes, detections on 16; gain over effort only (effort only: D2 -0.005  rho -0.085  AUC 0.406)
+    network               +11.1   beats effort 7/10   D2 0.202  rho 0.146  AUC 0.813
+    forest + network      +10.6   beats effort 7/10   D2 0.198  rho 0.145  AUC 0.812
+    forest                 +8.1   beats effort 7/10   D2 0.168  rho 0.138  AUC 0.791
+    network + ha           +7.7   beats effort 7/10   D2 0.178  rho 0.143  AUC 0.806
+    habitat amount         +5.1   beats effort 7/10   D2 0.149  rho 0.146  AUC 0.812
+
+  P1 (2012, 2018), route response: 851 routes, detections on 123; gain over effort only (effort only: D2 0.011  rho -0.118  AUC 0.494)
+    forest                +52.7   beats effort 10/10   D2 0.267  rho 0.311  AUC 0.761
+    habitat amount        +52.6   beats effort 10/10   D2 0.268  rho 0.312  AUC 0.762
+    forest + network      +52.2   beats effort 10/10   D2 0.265  rho 0.307  AUC 0.754
+    network + ha          +52.0   beats effort 10/10   D2 0.266  rho 0.307  AUC 0.754
+    network               +50.3   beats effort 10/10   D2 0.275  rho 0.303  AUC 0.746
+
+  P2 (2019, 2025), start response: 802 routes, detections on 14; gain over effort only (effort only: D2 -0.031  rho -0.151  AUC 0.323)
+    forest                +14.5   beats effort 9/10   D2 0.296  rho 0.158  AUC 0.858
+    network               +14.1   beats effort 8/10   D2 0.309  rho 0.157  AUC 0.848
+    network + ha          +13.9   beats effort 8/10   D2 0.306  rho 0.157  AUC 0.849
+    habitat amount        +12.5   beats effort 8/10   D2 0.259  rho 0.152  AUC 0.842
+    forest + network      +11.5   beats effort 8/10   D2 0.272  rho 0.152  AUC 0.840
+
+  P2 (2019, 2025), route response: 802 routes, detections on 120; gain over effort only (effort only: D2 0.007  rho -0.145  AUC 0.450)
+    forest + network      +41.5   beats effort 10/10   D2 0.266  rho 0.257  AUC 0.697
+    network + ha          +41.3   beats effort 10/10   D2 0.266  rho 0.257  AUC 0.696
+    forest                +40.6   beats effort 10/10   D2 0.253  rho 0.254  AUC 0.693
+    habitat amount        +40.4   beats effort 10/10   D2 0.254  rho 0.254  AUC 0.693
+    network               +40.4   beats effort 10/10   D2 0.269  rho 0.253  AUC 0.694
+
+cerwar done, 210 s

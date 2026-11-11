@@ -1,0 +1,4 @@
+# pilwoo: Pileated Woodpecker (control), AOU 4050; grid 7513x7883 = 59M px; counts read 22 s
+  range: 2133 routes with P0 detections, +100 km; 18503712 habitat px, 23 s
+  solves at d 2.625 done, 55 s
+  solves at d 5.5 done, 103 s

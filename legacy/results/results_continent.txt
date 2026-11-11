@@ -1,0 +1,28 @@
+# Continental experiment: held-out NB log-likelihood gain over effort only
+# (transfer rows: fit on US routes, score Canadian routes; '.' = arm not available)
+
+species  dataset                      scheme                 EcoScape        per-state pick   per-state pick + ha      continental pick        continental ha continental pick + ha
+acowoo   BBS path                     spatial           +1.4 ( 7/10)         +7.5 ( 8/10)         +8.2 ( 8/10)         +7.5 ( 8/10)         +1.8 ( 6/10)         +8.1 ( 8/10)
+acowoo   BBS path                     states           +14.3 ( 3/4 )        +15.0 ( 3/4 )        -28.1 ( 2/4 )        +16.0 ( 3/4 )        +13.0 ( 3/4 )        -38.7 ( 2/4 )
+acowoo   BBS route                    spatial                       .                     .                     .        +13.5 ( 8/10)         +6.1 ( 9/10)         +9.9 ( 6/10)
+acowoo   BBS start                    spatial                       .                     .                     .        +20.2 ( 8/10)        +18.5 ( 8/10)        +14.2 ( 7/10)
+acowoo   eBird                        spatial          +17.9 ( 7/10)        +34.6 ( 7/10)        +51.2 ( 8/10)        +34.9 ( 7/10)         +7.4 ( 7/10)        +52.3 ( 8/10)
+acowoo   eBird                        states            -1.4 ( 2/4 )         +1.5 ( 2/4 )        -20.2 ( 2/4 )         +9.2 ( 3/4 )         +4.9 ( 3/4 )        -28.8 ( 2/4 )
+stejay   BBS path                     spatial           +2.6 ( 9/10)         +7.8 ( 9/10)        +41.5 ( 8/10)        +15.8 ( 9/10)         +7.3 ( 9/10)        +44.6 ( 8/10)
+stejay   BBS path                     states          -160.2 ( 8/11)       -119.0 ( 8/11)        -27.6 ( 8/11)        -97.0 ( 8/11)       -181.2 ( 8/11)        -18.2 ( 8/11)
+stejay   BBS route                    spatial                       .                     .                     .        +70.6 ( 9/10)        +63.3 ( 8/10)        +80.0 ( 9/10)
+stejay   BBS route, Canada            spatial                       .                     .                     .         -0.1 ( 4/10)         +0.1 ( 5/10)         -3.0 ( 6/10)
+stejay   BBS route, US -> Canada      transfer                      .                     .                     .        -24.3                -21.5                -28.8        
+stejay   BBS start                    spatial                       .                     .                     .        +38.7 ( 8/10)        +40.6 ( 8/10)        +39.1 ( 8/10)
+stejay   eBird                        spatial          +57.9 ( 8/10)        +69.9 ( 8/10)        +75.7 ( 9/10)        +65.4 ( 9/10)        +49.4 ( 8/10)        +77.0 (10/10)
+stejay   eBird                        states           +56.4 ( 6/11)        +70.1 ( 7/11)        +74.3 ( 8/11)        +61.6 ( 6/11)        +41.3 ( 6/11)        +84.0 ( 9/11)
+pilwoo   BBS path                     spatial         +144.2 ( 9/10)       +166.9 ( 9/10)       +170.5 ( 9/10)       +166.1 ( 9/10)       +171.1 ( 9/10)       +170.0 ( 9/10)
+pilwoo   BBS path                     states          +129.5 (27/35)       +154.7 (27/35)       +156.0 (28/35)       +154.8 (27/35)       +159.5 (28/35)       +156.8 (28/35)
+pilwoo   BBS route                    spatial                       .                     .                     .       +242.9 (10/10)       +249.2 (10/10)       +248.2 (10/10)
+pilwoo   BBS route, Canada            spatial                       .                     .                     .        +69.3 (10/10)        +67.9 (10/10)        +66.5 (10/10)
+pilwoo   BBS route, US -> Canada      transfer                      .                     .                     .        +16.1                +20.2                +21.2        
+pilwoo   BBS start                    spatial                       .                     .                     .        +45.1 (10/10)        +44.4 (10/10)        +44.2 (10/10)
+pilwoo   BBS start, Canada            spatial                       .                     .                     .        +12.1 ( 8/10)        +12.2 ( 8/10)        +11.7 ( 8/10)
+pilwoo   BBS start, US -> Canada      transfer                      .                     .                     .         +9.5                 +9.7                 +9.3        
+pilwoo   eBird                        spatial         +229.2 ( 8/10)       +299.4 ( 9/10)       +297.0 ( 9/10)       +314.4 ( 9/10)       +306.3 ( 9/10)       +309.9 ( 9/10)
+pilwoo   eBird                        states          +175.3 (26/35)       +262.8 (30/35)       +235.1 (30/35)       +268.4 (30/35)       +243.8 (30/35)       +234.5 (30/35)

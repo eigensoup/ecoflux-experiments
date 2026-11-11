@@ -1,0 +1,3 @@
+# carchi: Carolina Chickadee, AOU 7360; grid 7513x7883 = 59M px; counts read 22 s
+  range: 1072 routes with P0 detections, +100 km; 9440230 habitat px, 23 s
+  solves at d 2.625 done, 53 s

@@ -1,0 +1,75 @@
+# pilwoo: continental Albers grid 14192x16999 = 241M px over the range bbox; pick theta 1, d 2.625; habitat amount d 2.625
+  tiles 4096 px with halo 128 px: truncation bound (1-q)^HALO/q = 1.0e-13 per pixel (q = 0.2177; sources h <= 1)
+  tile 1/20 (0,0): 6809696 habitat px, 29 s
+  tile 2/20 (0,4096): 3962308 habitat px, 64 s
+  tile 3/20 (0,8192): 222940 habitat px, 91 s
+  tile 4/20 (0,12288): 187423 habitat px, 123 s
+  tile 6/20 (4096,0): 4868481 habitat px, 151 s
+  tile 7/20 (4096,4096): 1276428 habitat px, 178 s
+  tile 8/20 (4096,8192): 7683590 habitat px, 207 s
+  tile 9/20 (4096,12288): 7839014 habitat px, 240 s
+  tile 10/20 (4096,16384): 161329 habitat px, 264 s
+  tile 11/20 (8192,0): 283705 habitat px, 294 s
+  tile 12/20 (8192,4096): 526163 habitat px, 323 s
+  tile 13/20 (8192,8192): 6904414 habitat px, 353 s
+  tile 14/20 (8192,12288): 2221857 habitat px, 387 s
+  tile 17/20 (12288,4096): 204049 habitat px, 402 s
+  tile 18/20 (12288,8192): 535440 habitat px, 417 s
+  tile 19/20 (12288,12288): 186751 habitat px, 435 s
+  16 tiles solved; 43873588 habitat px (0.182 of the grid), 436 s
+  halo check on tile (4096,12288): max |pick(halo 128) - pick(halo 256)| = 3.36e+00 (max pick 4.594; float32, CG rtol 1e-6)
+  rasters written to /Users/eigensoup/Data/ecoscape/derived/pilwoo/continental, 478 s
+
+eBird cells: 9591 in 35 states; continental vs per-state pick: corr(log) 0.8541, median ratio 0.9957
+  eBird cells
+    [spatial blocks, 10 folds; held-out log-lik gain over effort only]
+      continental pick                           +315.8   folds beating effort 9/10   beating EcoScape 10/10
+      continental pick + habitat amount          +311.6   folds beating effort 9/10   beating EcoScape 9/10
+      per-state pick                             +299.4   folds beating effort 9/10   beating EcoScape 10/10
+      per-state pick + habitat amount            +297.0   folds beating effort 9/10   beating EcoScape 10/10
+      EcoScape                                   +229.2   folds beating effort 8/10   beating EcoScape 0/10
+    [states, 35 folds; held-out log-lik gain over effort only]
+      continental pick                           +271.9   folds beating effort 30/35   beating EcoScape 26/35
+      per-state pick                             +262.8   folds beating effort 30/35   beating EcoScape 25/35
+      continental pick + habitat amount          +236.7   folds beating effort 30/35   beating EcoScape 24/35
+      per-state pick + habitat amount            +235.1   folds beating effort 30/35   beating EcoScape 24/35
+      EcoScape                                   +175.3   folds beating effort 26/35   beating EcoScape 0/35
+
+BBS (2012-2018), disc of 20 km at the start point: 2726 routes with habitat in the disc (2051 US, 675 Canada); Pileated detected on 467 Canadian routes
+  BBS, all routes (disc covariate)
+    [spatial blocks, 10 folds; held-out log-lik gain over effort only]
+      continental habitat amount                 +249.3   folds beating effort 10/10   beating continental habitat amount 0/10
+      continental pick + habitat amount          +248.4   folds beating effort 10/10   beating continental habitat amount 5/10
+      continental pick                           +242.9   folds beating effort 10/10   beating continental habitat amount 2/10
+    [states/provinces, 53 folds; held-out log-lik gain over effort only]
+      continental habitat amount                 +229.7   folds beating effort 40/53   beating continental habitat amount 0/53
+      continental pick + habitat amount          +225.7   folds beating effort 40/53   beating continental habitat amount 35/53
+      continental pick                           +221.3   folds beating effort 40/53   beating continental habitat amount 15/53
+  transfer: fit on 2051 US routes, predict 675 Canadian routes (held-out log-lik gain over effort only)
+    continental pick                            +16.2
+    continental habitat amount                  +20.2
+    continental pick + habitat amount           +21.2
+  Canada only, spatial blocks within Canada:
+  BBS, Canadian routes
+    [spatial blocks, 10 folds; held-out log-lik gain over effort only]
+      continental pick                            +69.4   folds beating effort 10/10   beating continental habitat amount 5/10
+      continental habitat amount                  +67.9   folds beating effort 10/10   beating continental habitat amount 0/10
+      continental pick + habitat amount           +66.6   folds beating effort 10/10   beating continental habitat amount 5/10
+
+  per-state surfaces for 35 states, 84 s
+BBS, US routes with 1999 paths: 1483 routes kept
+  BBS US routes along paths (configurations frozen from eBird)
+    [spatial blocks, 10 folds; held-out log-lik gain over effort only]
+      per-state pick + habitat amount            +170.5   folds beating effort 9/10   beating EcoScape 10/10
+      continental pick + habitat amount          +169.8   folds beating effort 9/10   beating EcoScape 10/10
+      per-state pick                             +166.9   folds beating effort 9/10   beating EcoScape 10/10
+      continental pick                           +165.7   folds beating effort 9/10   beating EcoScape 8/10
+      EcoScape                                   +144.2   folds beating effort 9/10   beating EcoScape 0/10
+    [states, 35 folds; held-out log-lik gain over effort only]
+      continental pick + habitat amount          +156.5   folds beating effort 28/35   beating EcoScape 27/35
+      per-state pick + habitat amount            +156.0   folds beating effort 28/35   beating EcoScape 25/35
+      per-state pick                             +154.7   folds beating effort 27/35   beating EcoScape 28/35
+      continental pick                           +154.3   folds beating effort 27/35   beating EcoScape 28/35
+      EcoScape                                   +129.5   folds beating effort 27/35   beating EcoScape 0/35
+
+Total time 605 s.

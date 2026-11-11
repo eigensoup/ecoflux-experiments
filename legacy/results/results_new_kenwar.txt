@@ -1,0 +1,59 @@
+# kenwar: Kentucky Warbler, AOU 6770; grid 7513x7883 = 59M px; counts read 15 s
+  range: 705 routes with P0 detections, +100 km; 9857919 habitat px, 16 s
+  solves at d 2.625 done, 36 s
+  solves at d 5.5 done, 66 s
+  solves at d 11.25 done, 116 s
+  solves at d 22.5 done, 197 s
+
+  P0 (2000, 2011) selection: 1022 routes, detections on 587; route response, spatial blocks
+    ha d2.625             +85.1   beats effort 8/10
+    ha d5.5               +85.1   beats effort 8/10
+    ha d11.25             +85.0   beats effort 8/10
+    ha d22.5              +84.9   beats effort 8/10
+    net t0.25 d2.625      +83.8   beats effort 8/10
+    net t0.5 d2.625       +82.6   beats effort 8/10
+    net t1 d2.625         +80.5   beats effort 8/10
+    net t0.25 d5.5        +78.3   beats effort 8/10
+    net t2 d2.625         +77.6   beats effort 8/10
+    net t0.5 d5.5         +74.3   beats effort 8/10
+    net t1 d5.5           +69.4   beats effort 8/10
+    net t0.25 d11.25      +67.7   beats effort 8/10
+    net t2 d5.5           +64.0   beats effort 8/10
+    net t0.5 d11.25       +62.0   beats effort 8/10
+    net t0.25 d22.5       +57.0   beats effort 8/10
+    net t1 d11.25         +56.2   beats effort 8/10
+    net t0.5 d22.5        +51.7   beats effort 8/10
+    net t2 d11.25         +50.7   beats effort 8/10
+    net t1 d22.5          +46.7   beats effort 8/10
+    net t2 d22.5          +42.2   beats effort 8/10
+  frozen: network net t0.25 d2.625, habitat amount ha d2.625
+
+  P1 (2012, 2018), start response: 1011 routes, detections on 131; gain over effort only (effort only: D2 0.046  rho 0.008  AUC 0.523)
+    network               +31.6   beats effort 8/10   D2 0.161  rho 0.228  AUC 0.699
+    network + ha          +31.4   beats effort 8/10   D2 0.158  rho 0.237  AUC 0.706
+    forest                +31.0   beats effort 8/10   D2 0.161  rho 0.223  AUC 0.695
+    habitat amount        +30.9   beats effort 8/10   D2 0.160  rho 0.224  AUC 0.696
+    forest + network      +30.7   beats effort 8/10   D2 -0.426  rho 0.232  AUC 0.701
+
+  P1 (2012, 2018), route response: 1011 routes, detections on 449; gain over effort only (effort only: D2 0.050  rho -0.133  AUC 0.544)
+    forest                +66.4   beats effort 8/10   D2 0.147  rho 0.269  AUC 0.660
+    habitat amount        +66.4   beats effort 8/10   D2 0.146  rho 0.269  AUC 0.660
+    network               +65.7   beats effort 8/10   D2 0.143  rho 0.270  AUC 0.660
+    forest + network      +65.2   beats effort 8/10   D2 0.144  rho 0.263  AUC 0.659
+    network + ha          +65.2   beats effort 8/10   D2 0.144  rho 0.263  AUC 0.659
+
+  P2 (2019, 2025), start response: 961 routes, detections on 117; gain over effort only (effort only: D2 0.057  rho 0.045  AUC 0.546)
+    network + ha          +36.7   beats effort 10/10   D2 0.206  rho 0.269  AUC 0.743
+    network               +35.7   beats effort 9/10   D2 0.202  rho 0.259  AUC 0.736
+    forest + network      +35.3   beats effort 9/10   D2 -0.370  rho 0.262  AUC 0.737
+    habitat amount        +35.1   beats effort 9/10   D2 0.200  rho 0.255  AUC 0.733
+    forest                +35.0   beats effort 9/10   D2 0.200  rho 0.256  AUC 0.733
+
+  P2 (2019, 2025), route response: 961 routes, detections on 398; gain over effort only (effort only: D2 0.067  rho 0.026  AUC 0.550)
+    habitat amount        +56.6   beats effort 9/10   D2 0.175  rho 0.274  AUC 0.663
+    forest                +56.6   beats effort 9/10   D2 0.175  rho 0.273  AUC 0.663
+    network               +56.4   beats effort 10/10   D2 0.174  rho 0.275  AUC 0.664
+    network + ha          +54.3   beats effort 9/10   D2 0.173  rho 0.264  AUC 0.659
+    forest + network      +53.9   beats effort 9/10   D2 0.173  rho 0.265  AUC 0.660
+
+kenwar done, 201 s

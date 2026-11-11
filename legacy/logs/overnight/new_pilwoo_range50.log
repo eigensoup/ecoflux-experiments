@@ -1,0 +1,60 @@
+terrain (7513, 7883), 0 s
+# pilwoo: Pileated Woodpecker (control), AOU 4050; grid 7513x7883 = 59M px; counts read 16 s
+  range: 2133 routes with P0 detections, +50 km; 17762292 habitat px, 16 s
+  solves at d 2.625 done, 36 s
+  solves at d 5.5 done, 66 s
+  solves at d 11.25 done, 115 s
+  solves at d 22.5 done, 195 s
+
+  P0 (2000, 2011) selection: 1459 routes, detections on 1214; route response, spatial blocks
+    net t0.25 d5.5       +143.2   beats effort 9/10
+    net t0.5 d5.5        +140.5   beats effort 9/10
+    net t1 d2.625        +138.9   beats effort 9/10
+    net t0.5 d2.625      +138.7   beats effort 9/10
+    net t0.25 d11.25     +136.9   beats effort 9/10
+    net t0.25 d2.625     +136.4   beats effort 9/10
+    net t2 d2.625        +135.3   beats effort 9/10
+    net t1 d5.5          +134.2   beats effort 9/10
+    ha d2.625            +129.7   beats effort 9/10
+    net t0.5 d11.25      +129.7   beats effort 9/10
+    ha d5.5              +129.7   beats effort 9/10
+    ha d11.25            +129.4   beats effort 9/10
+    ha d22.5             +128.4   beats effort 9/10
+    net t0.25 d22.5      +125.1   beats effort 9/10
+    net t2 d5.5          +124.9   beats effort 9/10
+    net t1 d11.25        +121.2   beats effort 9/10
+    net t0.5 d22.5       +118.4   beats effort 9/10
+    net t2 d11.25        +111.8   beats effort 9/10
+    net t1 d22.5         +111.2   beats effort 9/10
+    net t2 d22.5         +103.3   beats effort 9/10
+  frozen: network net t0.25 d5.5, habitat amount ha d2.625
+
+  P1 (2012, 2018), start response: 1434 routes, detections on 235; gain over effort only (effort only: D2 0.005  rho -0.003  AUC 0.501)
+    network + ha          +13.6   beats effort 7/10   D2 0.040  rho 0.114  AUC 0.624
+    forest + network      +12.7   beats effort 8/10   D2 0.038  rho 0.112  AUC 0.622
+    network               +11.5   beats effort 8/10   D2 0.036  rho 0.104  AUC 0.615
+    forest                 +8.4   beats effort 8/10   D2 0.029  rho 0.094  AUC 0.607
+    habitat amount         +8.1   beats effort 8/10   D2 0.028  rho 0.093  AUC 0.607
+
+  P1 (2012, 2018), route response: 1434 routes, detections on 1214; gain over effort only (effort only: D2 0.134  rho -0.081  AUC 0.587)
+    network              +112.9   beats effort 8/10   D2 0.235  rho 0.398  AUC 0.851
+    forest + network     +109.2   beats effort 8/10   D2 0.233  rho 0.401  AUC 0.848
+    network + ha         +109.1   beats effort 8/10   D2 0.233  rho 0.401  AUC 0.848
+    habitat amount       +104.4   beats effort 8/10   D2 0.230  rho 0.386  AUC 0.849
+    forest               +104.3   beats effort 8/10   D2 0.230  rho 0.386  AUC 0.849
+
+  P2 (2019, 2025), start response: 1350 routes, detections on 214; gain over effort only (effort only: D2 0.015  rho -0.067  AUC 0.528)
+    forest                +10.0   beats effort 8/10   D2 0.037  rho 0.046  AUC 0.597
+    habitat amount         +9.9   beats effort 8/10   D2 0.037  rho 0.045  AUC 0.597
+    network                +9.3   beats effort 8/10   D2 0.036  rho 0.055  AUC 0.602
+    forest + network       +8.4   beats effort 8/10   D2 0.033  rho 0.036  AUC 0.593
+    network + ha           +8.3   beats effort 8/10   D2 0.033  rho 0.038  AUC 0.594
+
+  P2 (2019, 2025), route response: 1350 routes, detections on 1153; gain over effort only (effort only: D2 0.172  rho 0.038  AUC 0.622)
+    network               +98.8   beats effort 10/10   D2 0.256  rho 0.411  AUC 0.834
+    forest                +94.4   beats effort 10/10   D2 0.254  rho 0.403  AUC 0.832
+    habitat amount        +94.4   beats effort 10/10   D2 0.254  rho 0.403  AUC 0.832
+    network + ha          +94.4   beats effort 10/10   D2 0.252  rho 0.410  AUC 0.833
+    forest + network      +94.4   beats effort 10/10   D2 0.252  rho 0.410  AUC 0.833
+
+pilwoo done, 199 s

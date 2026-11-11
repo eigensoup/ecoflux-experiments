@@ -1,0 +1,11 @@
+Random corridors (2-4 pixels), palindromic sweep E1 E2 E2 E1, exact infinite horizon.
+merged = killing in the last swap substep; otherwise a separate substep.
+merged=False mode=visits: max Var_excl/Var_ind = 0.999916
+merged=False mode=flux  : max Var_excl/Var_ind = 0.995574
+merged=True  mode=visits: max Var_excl/Var_ind = 0.999916
+merged=True  mode=flux  : max Var_excl/Var_ind = 1.012260
+
+Explicit example (EcoscapeQs/MergedKill.lean): corridor 0-1-2, pi = 1/3 on {0,1},
+1/2 on {1,2}, survival (0, 1, 0), walkers at 0 and 2, net flux across {0,1}.
+  merged=True : Var_excl = 0.370370, Var_ind = 0.345679, ratio = 1.071429
+  merged=False: Var_excl = 0.333333, Var_ind = 0.444444, ratio = 0.750000

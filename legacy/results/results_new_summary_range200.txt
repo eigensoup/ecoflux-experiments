@@ -1,0 +1,27 @@
+# BBS-only new species (_range200): gain minus forest fraction, held-out NB log-lik, spatial blocks
+# net / ha / net+ha per column; picks frozen on 2000-2011
+
+species  pick (network)     pick (ha)                   P1 route                P1 start                P2 route                P2 start
+pilwoo   net t0.25 d5.5     ha d2.625      +10.3    +0.1   +15.0    +2.9    -0.4    +9.4    +6.6    +0.0    +4.2    +0.0    -0.1    -1.3
+rebwoo   net t2 d22.5       ha d22.5       +10.2    -0.1   +51.8    +4.0    -0.9   +17.6   +10.2    +0.0   +55.5    -0.8    -1.6   +13.4
+tuftit   net t0.25 d2.625   ha d2.625       -0.4    +0.0    -3.2    -1.0    -1.3    -3.5    -0.4    +0.0    -4.3    -1.2    -1.4    -2.9
+woothr   net t0.25 d2.625   ha d22.5        -3.1    +1.7    +5.8    +0.4   -14.0    -0.4    -2.9    +2.1    +8.2    -0.3   -17.2    -0.8
+ovenbi   net t2 d5.5        ha d2.625     +113.4    +0.0  +119.1   +20.0    +0.9   +18.9   +90.7    +0.1  +119.6   +23.2    +0.2   +22.5
+cerwar   net t0.25 d22.5    ha d2.625       +5.2    +0.0    +4.5    +2.7    +0.0    +2.4    +3.8    +0.0    +3.2    -0.5    -0.2    -0.6
+
+# Absolute held-out metrics, route response (all 50 stops): D2 = deviance explained (count R^2), AUC = detection AUROC
+# columns: effort only / forest / habitat amount / network / network + ha
+
+species  period      D2 effort only           D2 forest   D2 habitat amount          D2 network     D2 network + ha     AUC effort only          AUC forest  AUC habitat amount         AUC network    AUC network + ha
+pilwoo   P1                   0.132               0.224               0.224               0.231               0.236               0.596               0.842               0.842               0.843               0.835
+pilwoo   P2                   0.170               0.248               0.248               0.252               0.250               0.596               0.809               0.809               0.810               0.803
+rebwoo   P1                   0.172               0.162               0.162               0.166               0.242               0.532               0.521               0.524               0.633               0.659
+rebwoo   P2                   0.211               0.202               0.202               0.206               0.290               0.504               0.494               0.494               0.567               0.624
+tuftit   P1                   0.134               0.190               0.190               0.188               0.189               0.474               0.518               0.518               0.516               0.518
+tuftit   P2                   0.174               0.229               0.229               0.227               0.227               0.459               0.522               0.522               0.521               0.523
+woothr   P1                   0.128               0.358               0.359               0.355               0.363               0.639               0.789               0.789               0.786               0.795
+woothr   P2                   0.137               0.373               0.373               0.371               0.375               0.648               0.778               0.778               0.775               0.784
+ovenbi   P1                   0.068               0.436               0.436               0.511               0.497               0.497               0.810               0.810               0.828               0.828
+ovenbi   P2                   0.081               0.425               0.425               0.500               0.475               0.516               0.810               0.810               0.833               0.834
+cerwar   P1                   0.008               0.239               0.239               0.272               0.266               0.500               0.742               0.741               0.744               0.744
+cerwar   P2                   0.008               0.229               0.229               0.257               0.253               0.448               0.696               0.695               0.701               0.700

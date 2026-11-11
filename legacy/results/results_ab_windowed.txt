@@ -1,0 +1,10 @@
+stejay: n=2308 cells, 11 held-out states; corr(log W, log B current) = 0.798
+  B_d22:visits (log)                 gain over effort=    69.6  vs A:    +25.0  states beating A: 9/11
+  B_d22:current (log)                gain over effort=    60.8  vs A:    +16.1  states beating A: 7/11
+  A_ecoscape (log)                   gain over effort=    56.4  vs A:    +11.7  states beating A: 9/11
+  D_omniscape (published, log)       gain over effort=    51.2  vs A:     +6.5  states beating A: 7/11
+  A_ecoscape                         gain over effort=    44.7  vs A:     +0.0  states beating A: 0/11
+  D_omniscape (published)            gain over effort=    41.2  vs A:     -3.5  states beating A: 5/11
+  W_r22:windowed CC (log)            gain over effort=    38.9  vs A:     -5.8  states beating A: 5/11
+  W_r22:windowed CC in hab (log)     gain over effort=    29.6  vs A:    -15.1  states beating A: 4/11
+  W_r22:windowed CC                  gain over effort=    24.2  vs A:    -20.5  states beating A: 3/11

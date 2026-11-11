@@ -1,0 +1,22 @@
+# pilwoo US-NC crop 1024:1536,1536:2048 shape (512, 512): 262144 active pixels, 19 land-cover classes + habitat, habitat fraction 0.34, d0=42, tol=0.0001
+
+## family A (theta, d), centre reference: 200 training points, 40 test points
+offline: N=15, 18.5s
+test (X-norm): true rel. error max 2.71e-05 median 9.03e-06; certified max 5.04e-05 median 1.32e-05; bound >= true on 100% of points; effectivity median 1.9
+test (Euclidean, visits): true rel. error max 1.44e-05 median 5.36e-06
+time: online 0.17 ms, truth CG 0.23 s (133 iterations), speed-up 1349x
+test snapshot singular values / first: s1=1.0e+00, s5=2.3e-03, s10=3.6e-05, s20=9.4e-08, s30=4.4e-10, s40=5.6e-13
+
+## family A (theta, d), flat reference: 200 training points, 40 test points
+offline: N=17, 20.5s
+test (X-norm): true rel. error max 1.06e-05 median 2.88e-06; certified max 8.50e-05 median 3.12e-05; bound >= true on 100% of points; effectivity median 11.7
+test (Euclidean, visits): true rel. error max 7.35e-06 median 2.12e-06
+time: online 0.20 ms, truth CG 0.24 s (133 iterations), speed-up 1192x
+test snapshot singular values / first: s1=1.0e+00, s5=2.3e-03, s10=3.6e-05, s20=9.4e-08, s30=4.4e-10, s40=5.6e-13
+
+## family B (theta, d, tables sigma=0.5), flat reference: 150 training points, 30 test points
+offline: N=100, 784.8s
+test (X-norm): true rel. error max 9.95e-02 median 2.50e-02; certified max inf median 2.75e-01; bound >= true on 100% of points; effectivity median 12.2
+test (Euclidean, visits): true rel. error max 6.85e-02 median 1.42e-02
+time: online 7.14 ms, truth CG 0.44 s (180 iterations), speed-up 61x
+test snapshot singular values / first: s1=1.0e+00, s5=6.3e-02, s10=2.5e-02, s20=7.8e-03, s30=1.5e-03

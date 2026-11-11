@@ -1,0 +1,60 @@
+terrain (7513, 7883), 0 s
+# ovenbi: Ovenbird, AOU 6740; grid 7513x7883 = 59M px; counts read 16 s
+  range: 1547 routes with P0 detections, +200 km; 17588374 habitat px, 16 s
+  solves at d 2.625 done, 38 s
+  solves at d 5.5 done, 70 s
+  solves at d 11.25 done, 121 s
+  solves at d 22.5 done, 202 s
+
+  P0 (2000, 2011) selection: 1412 routes, detections on 961; route response, spatial blocks
+    net t2 d5.5          +260.7   beats effort 10/10
+    net t1 d11.25        +258.1   beats effort 10/10
+    net t2 d11.25        +257.7   beats effort 10/10
+    net t0.5 d11.25      +256.5   beats effort 10/10
+    net t1 d5.5          +256.1   beats effort 10/10
+    net t0.25 d11.25     +252.5   beats effort 10/10
+    net t0.5 d22.5       +250.4   beats effort 10/10
+    net t0.25 d22.5      +250.2   beats effort 10/10
+    net t1 d22.5         +249.4   beats effort 10/10
+    net t0.5 d5.5        +248.3   beats effort 10/10
+    net t2 d22.5         +247.3   beats effort 10/10
+    net t2 d2.625        +238.6   beats effort 10/10
+    net t0.25 d5.5       +237.7   beats effort 10/10
+    net t1 d2.625        +229.4   beats effort 10/10
+    net t0.5 d2.625      +218.8   beats effort 10/10
+    net t0.25 d2.625     +209.0   beats effort 9/10
+    ha d2.625            +191.4   beats effort 9/10
+    ha d5.5              +191.0   beats effort 9/10
+    ha d11.25            +189.8   beats effort 9/10
+    ha d22.5             +186.7   beats effort 9/10
+  frozen: network net t2 d5.5, habitat amount ha d2.625
+
+  P1 (2012, 2018), start response: 1390 routes, detections on 486; gain over effort only (effort only: D2 0.029  rho -0.137  AUC 0.516)
+    network              +253.2   beats effort 10/10   D2 0.456  rho 0.582  AUC 0.843
+    network + ha         +252.1   beats effort 10/10   D2 0.456  rho 0.581  AUC 0.843
+    forest + network     +251.9   beats effort 10/10   D2 0.456  rho 0.581  AUC 0.843
+    habitat amount       +234.1   beats effort 10/10   D2 0.442  rho 0.577  AUC 0.842
+    forest               +233.2   beats effort 10/10   D2 0.441  rho 0.577  AUC 0.842
+
+  P1 (2012, 2018), route response: 1390 routes, detections on 883; gain over effort only (effort only: D2 0.068  rho -0.077  AUC 0.497)
+    network + ha         +240.2   beats effort 10/10   D2 0.497  rho 0.678  AUC 0.828
+    forest + network     +240.2   beats effort 10/10   D2 0.497  rho 0.678  AUC 0.828
+    network              +234.5   beats effort 9/10   D2 0.511  rho 0.676  AUC 0.828
+    habitat amount       +121.1   beats effort 9/10   D2 0.436  rho 0.660  AUC 0.810
+    forest               +121.1   beats effort 9/10   D2 0.436  rho 0.660  AUC 0.810
+
+  P2 (2019, 2025), start response: 1315 routes, detections on 458; gain over effort only (effort only: D2 0.046  rho -0.167  AUC 0.526)
+    network              +242.8   beats effort 10/10   D2 0.474  rho 0.594  AUC 0.845
+    network + ha         +242.1   beats effort 10/10   D2 0.470  rho 0.593  AUC 0.844
+    forest + network     +242.0   beats effort 10/10   D2 0.471  rho 0.593  AUC 0.844
+    habitat amount       +219.8   beats effort 10/10   D2 0.448  rho 0.590  AUC 0.842
+    forest               +219.6   beats effort 10/10   D2 0.448  rho 0.590  AUC 0.842
+
+  P2 (2019, 2025), route response: 1315 routes, detections on 806; gain over effort only (effort only: D2 0.081  rho -0.047  AUC 0.516)
+    network + ha         +256.2   beats effort 10/10   D2 0.475  rho 0.684  AUC 0.834
+    forest + network     +255.8   beats effort 10/10   D2 0.476  rho 0.684  AUC 0.834
+    network              +227.3   beats effort 9/10   D2 0.500  rho 0.685  AUC 0.833
+    habitat amount       +136.7   beats effort 9/10   D2 0.425  rho 0.670  AUC 0.810
+    forest               +136.6   beats effort 9/10   D2 0.425  rho 0.670  AUC 0.810
+
+ovenbi done, 210 s

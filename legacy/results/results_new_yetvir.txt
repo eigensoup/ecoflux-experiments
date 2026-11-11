@@ -1,0 +1,59 @@
+# yetvir: Yellow-throated Vireo, AOU 6280; grid 7513x7883 = 59M px; counts read 16 s
+  range: 1303 routes with P0 detections, +100 km; 15591376 habitat px, 16 s
+  solves at d 2.625 done, 37 s
+  solves at d 5.5 done, 82 s
+  solves at d 11.25 done, 178 s
+  solves at d 22.5 done, 299 s
+
+  P0 (2000, 2011) selection: 1479 routes, detections on 1030; route response, spatial blocks
+    ha d2.625             +58.0   beats effort 7/10
+    ha d5.5               +57.9   beats effort 7/10
+    ha d11.25             +57.5   beats effort 7/10
+    ha d22.5              +56.7   beats effort 7/10
+    net t0.25 d2.625      +56.6   beats effort 7/10
+    net t0.5 d2.625       +55.1   beats effort 7/10
+    net t1 d2.625         +52.8   beats effort 7/10
+    net t0.25 d5.5        +51.6   beats effort 7/10
+    net t2 d2.625         +49.5   beats effort 7/10
+    net t0.5 d5.5         +47.5   beats effort 7/10
+    net t0.25 d11.25      +43.1   beats effort 7/10
+    net t1 d5.5           +42.9   beats effort 7/10
+    net t0.5 d11.25       +38.4   beats effort 7/10
+    net t2 d5.5           +38.3   beats effort 7/10
+    net t0.25 d22.5       +35.9   beats effort 7/10
+    net t1 d11.25         +33.9   beats effort 7/10
+    net t0.5 d22.5        +32.0   beats effort 7/10
+    net t2 d11.25         +30.0   beats effort 7/10
+    net t1 d22.5          +28.6   beats effort 6/10
+    net t2 d22.5          +25.5   beats effort 6/10
+  frozen: network net t0.25 d2.625, habitat amount ha d2.625
+
+  P1 (2012, 2018), start response: 1456 routes, detections on 340; gain over effort only (effort only: D2 0.050  rho 0.034  AUC 0.550)
+    forest                +21.8   beats effort 8/10   D2 0.088  rho 0.147  AUC 0.635
+    network               +21.6   beats effort 8/10   D2 0.088  rho 0.148  AUC 0.635
+    habitat amount        +21.3   beats effort 8/10   D2 0.088  rho 0.147  AUC 0.635
+    forest + network      +21.0   beats effort 8/10   D2 0.086  rho 0.143  AUC 0.634
+    network + ha          +20.9   beats effort 7/10   D2 0.085  rho 0.147  AUC 0.634
+
+  P1 (2012, 2018), route response: 1456 routes, detections on 961; gain over effort only (effort only: D2 0.091  rho -0.008  AUC 0.583)
+    forest                +53.3   beats effort 8/10   D2 0.150  rho 0.188  AUC 0.627
+    habitat amount        +53.3   beats effort 8/10   D2 0.150  rho 0.188  AUC 0.627
+    forest + network      +52.3   beats effort 8/10   D2 0.156  rho 0.186  AUC 0.633
+    network + ha          +52.0   beats effort 8/10   D2 0.156  rho 0.186  AUC 0.633
+    network               +51.8   beats effort 8/10   D2 0.147  rho 0.187  AUC 0.625
+
+  P2 (2019, 2025), start response: 1373 routes, detections on 368; gain over effort only (effort only: D2 0.042  rho -0.166  AUC 0.531)
+    network               +30.7   beats effort 7/10   D2 0.097  rho 0.140  AUC 0.646
+    network + ha          +30.5   beats effort 7/10   D2 0.096  rho 0.146  AUC 0.648
+    forest                +30.5   beats effort 7/10   D2 0.097  rho 0.136  AUC 0.646
+    habitat amount        +30.2   beats effort 7/10   D2 0.096  rho 0.136  AUC 0.645
+    forest + network      +29.8   beats effort 7/10   D2 0.095  rho 0.140  AUC 0.646
+
+  P2 (2019, 2025), route response: 1373 routes, detections on 916; gain over effort only (effort only: D2 0.112  rho -0.041  AUC 0.550)
+    network + ha          +55.2   beats effort 7/10   D2 0.179  rho 0.195  AUC 0.638
+    forest + network      +54.9   beats effort 7/10   D2 0.179  rho 0.195  AUC 0.638
+    forest                +51.7   beats effort 8/10   D2 0.171  rho 0.193  AUC 0.628
+    habitat amount        +51.7   beats effort 8/10   D2 0.171  rho 0.193  AUC 0.628
+    network               +50.1   beats effort 8/10   D2 0.169  rho 0.192  AUC 0.626
+
+yetvir done, 304 s

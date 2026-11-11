@@ -1,0 +1,60 @@
+terrain (7513, 7883), 0 s
+# rebwoo: Red-bellied Woodpecker, AOU 4090; grid 7513x7883 = 59M px; counts read 15 s
+  range: 1716 routes with P0 detections, +50 km; 12910395 habitat px, 16 s
+  solves at d 2.625 done, 36 s
+  solves at d 5.5 done, 65 s
+  solves at d 11.25 done, 114 s
+  solves at d 22.5 done, 193 s
+
+  P0 (2000, 2011) selection: 1390 routes, detections on 1283; route response, spatial blocks
+    net t2 d22.5           +5.9   beats effort 5/10
+    net t1 d22.5           +4.3   beats effort 5/10
+    net t2 d11.25          +2.9   beats effort 5/10
+    net t0.5 d22.5         +2.7   beats effort 5/10
+    net t0.25 d22.5        +1.2   beats effort 5/10
+    net t1 d11.25          +1.1   beats effort 5/10
+    net t0.5 d11.25        -0.3   beats effort 5/10
+    net t2 d5.5            -0.7   beats effort 5/10
+    ha d2.625              -0.8   beats effort 5/10
+    ha d5.5                -0.8   beats effort 5/10
+    ha d11.25              -0.9   beats effort 5/10
+    ha d22.5               -1.1   beats effort 5/10
+    net t0.25 d2.625       -1.2   beats effort 5/10
+    net t0.25 d11.25       -1.5   beats effort 5/10
+    net t0.5 d2.625        -1.5   beats effort 5/10
+    net t1 d5.5            -1.7   beats effort 5/10
+    net t1 d2.625          -1.8   beats effort 4/10
+    net t0.25 d5.5         -2.0   beats effort 4/10
+    net t2 d2.625          -2.1   beats effort 2/10
+    net t0.5 d5.5          -2.1   beats effort 1/10
+  frozen: network net t2 d22.5, habitat amount ha d2.625
+
+  P1 (2012, 2018), start response: 1365 routes, detections on 719; gain over effort only (effort only: D2 0.052  rho -0.094  AUC 0.581)
+    forest + network      +33.1   beats effort 7/10   D2 0.100  rho 0.153  AUC 0.653
+    network + ha          +32.6   beats effort 8/10   D2 0.100  rho 0.153  AUC 0.654
+    forest                 +4.9   beats effort 7/10   D2 0.055  rho -0.042  AUC 0.602
+    habitat amount         +4.6   beats effort 7/10   D2 0.055  rho -0.043  AUC 0.602
+    network                -1.6   beats effort 1/10   D2 0.050  rho -0.110  AUC 0.575
+
+  P1 (2012, 2018), route response: 1365 routes, detections on 1294; gain over effort only (effort only: D2 0.193  rho -0.110  AUC 0.561)
+    network + ha          +63.3   beats effort 9/10   D2 0.266  rho 0.341  AUC 0.716
+    forest + network      +63.3   beats effort 9/10   D2 0.266  rho 0.341  AUC 0.716
+    forest                 +4.1   beats effort 5/10   D2 0.192  rho -0.052  AUC 0.537
+    habitat amount         +4.1   beats effort 5/10   D2 0.192  rho -0.052  AUC 0.538
+    network                -1.7   beats effort 5/10   D2 0.189  rho 0.004  AUC 0.581
+
+  P2 (2019, 2025), start response: 1293 routes, detections on 672; gain over effort only (effort only: D2 0.066  rho -0.144  AUC 0.580)
+    network + ha          +36.1   beats effort 10/10   D2 0.114  rho 0.150  AUC 0.644
+    forest + network      +35.7   beats effort 10/10   D2 0.114  rho 0.151  AUC 0.644
+    forest                 +7.4   beats effort 6/10   D2 0.070  rho -0.032  AUC 0.599
+    habitat amount         +7.1   beats effort 6/10   D2 0.070  rho -0.033  AUC 0.599
+    network                -1.0   beats effort 1/10   D2 0.063  rho -0.138  AUC 0.583
+
+  P2 (2019, 2025), route response: 1293 routes, detections on 1245; gain over effort only (effort only: D2 0.253  rho -0.009  AUC 0.672)
+    network + ha          +75.3   beats effort 10/10   D2 0.334  rho 0.356  AUC 0.764
+    forest + network      +75.2   beats effort 10/10   D2 0.334  rho 0.356  AUC 0.763
+    forest                 +8.2   beats effort 8/10   D2 0.256  rho 0.027  AUC 0.691
+    habitat amount         +8.2   beats effort 8/10   D2 0.256  rho 0.028  AUC 0.690
+    network                -0.4   beats effort 6/10   D2 0.251  rho 0.016  AUC 0.671
+
+rebwoo done, 200 s

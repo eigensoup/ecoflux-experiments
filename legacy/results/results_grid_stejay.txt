@@ -1,0 +1,54 @@
+# stejay: single Albers grid 7953x6857 = 54.5M px over AZ, CA, UT, CO, OR, MT, ID, WY, NV, NM, WA; pick theta 0.25, d 5.5; habitat amount d 5.5
+  layers built: 6848597 habitat px, 44 s
+  pick solved, 50 s
+  habitat amount solved, 54 s
+
+eBird cells: 2308 (2308 distinct squares)
+  agreement of single-grid and per-state covariates, by distance to the nearest other study state:
+       0-5    km:    80 cells   pick: corr(log) 0.9426, median ratio grid/per-state 0.9166
+       5-25   km:   210 cells   pick: corr(log) 0.9193, median ratio grid/per-state 0.9498
+      25-inf  km:  2018 cells   pick: corr(log) 0.8664, median ratio grid/per-state 0.9846
+  eBird cells (picks made here; the comparison is per-state vs single grid)
+    [spatial blocks, 10 folds; held-out log-lik gain over effort only]
+      single-grid pick + habitat amount           +87.1   folds beating effort 9/10   beating EcoScape 8/10
+      single-grid pick                            +77.1   folds beating effort 9/10   beating EcoScape 7/10
+      per-state pick + habitat amount             +75.7   folds beating effort 9/10   beating EcoScape 6/10
+      per-state pick                              +69.9   folds beating effort 8/10   beating EcoScape 9/10
+      EcoScape                                    +57.9   folds beating effort 8/10   beating EcoScape 0/10
+    [states, 11 folds; held-out log-lik gain over effort only]
+      single-grid pick + habitat amount           +87.8   folds beating effort 9/11   beating EcoScape 8/11
+      single-grid pick                            +75.8   folds beating effort 6/11   beating EcoScape 7/11
+      per-state pick + habitat amount             +74.3   folds beating effort 8/11   beating EcoScape 7/11
+      per-state pick                              +70.1   folds beating effort 7/11   beating EcoScape 9/11
+      EcoScape                                    +56.4   folds beating effort 6/11   beating EcoScape 0/11
+  eBird cells within 25 km of another study state: 290
+    per-state pick          +18.5
+    single-grid pick        +15.9
+  BBS AZ: 56 routes, 78 s
+  BBS CA: 153 routes, 85 s
+  BBS UT: 72 routes, 87 s
+  BBS CO: 102 routes, 89 s
+  BBS OR: 83 routes, 91 s
+  BBS MT: 48 routes, 95 s
+  BBS ID: 45 routes, 97 s
+  BBS WY: 90 routes, 99 s
+  BBS NV: 24 routes, 102 s
+  BBS NM: 57 routes, 105 s
+  BBS WA: 74 routes, 107 s
+
+BBS: 389 routes kept
+  BBS routes (configurations frozen from eBird)
+    [spatial blocks, 10 folds; held-out log-lik gain over effort only]
+      single-grid pick + habitat amount           +50.4   folds beating effort 9/10   beating EcoScape 8/10
+      per-state pick + habitat amount             +41.5   folds beating effort 8/10   beating EcoScape 8/10
+      single-grid pick                            +18.8   folds beating effort 9/10   beating EcoScape 9/10
+      per-state pick                               +7.8   folds beating effort 9/10   beating EcoScape 10/10
+      EcoScape                                     +2.6   folds beating effort 9/10   beating EcoScape 0/10
+    [states, 11 folds; held-out log-lik gain over effort only]
+      single-grid pick + habitat amount            +5.0   folds beating effort 8/11   beating EcoScape 8/11
+      per-state pick + habitat amount             -27.6   folds beating effort 8/11   beating EcoScape 8/11
+      single-grid pick                            -82.0   folds beating effort 8/11   beating EcoScape 9/11
+      per-state pick                             -119.0   folds beating effort 8/11   beating EcoScape 9/11
+      EcoScape                                   -160.2   folds beating effort 8/11   beating EcoScape 0/11
+
+Total time 108 s.

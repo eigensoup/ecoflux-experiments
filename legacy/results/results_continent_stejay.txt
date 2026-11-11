@@ -1,0 +1,67 @@
+# stejay: Albers grid 15969x8385 = 134M px (range clipped to (-141.0, 24.0, -50.0, 72.0), +100 km); pick theta 0.25, d 5.5; habitat amount d 5.5
+  halo for (1-q)^H/q < 1e-08: 422 px -> tiles of 4096 px with halo 422
+  tile 1/12: 3136798 habitat px, 39 s
+  tile 2/12: 55146 habitat px, 75 s
+  tile 4/12: 3692271 habitat px, 117 s
+  tile 5/12: 2180003 habitat px, 153 s
+  tile 7/12: 839105 habitat px, 191 s
+  tile 8/12: 1601885 habitat px, 229 s
+  tile 10/12: 0 habitat px, 258 s
+  tile 11/12: 662912 habitat px, 289 s
+  tile 12/12: 0 habitat px, 312 s
+  halo check on the tile with most habitat: max |pick(halo 422) - pick(halo 844)| = 3.81e-05 (max pick 20.166; float32 CG)
+  solved: 12168120 habitat px, 357 s
+
+  eBird: 2308 cells in 11 states; continental vs per-state pick corr(log) 0.8747
+  eBird [spatial, 10 folds]
+    continental pick + ha       +77.0   beats effort 10/10
+    per-state pick + ha         +75.7   beats effort 9/10
+    per-state pick              +69.9   beats effort 8/10
+    continental pick            +65.4   beats effort 9/10
+    EcoScape                    +57.9   beats effort 8/10
+    continental ha              +49.4   beats effort 8/10
+  eBird [states, 11 folds]
+    continental pick + ha       +84.0   beats effort 9/11
+    per-state pick + ha         +74.3   beats effort 8/11
+    per-state pick              +70.1   beats effort 7/11
+    continental pick            +61.6   beats effort 6/11
+    EcoScape                    +56.4   beats effort 6/11
+    continental ha              +41.3   beats effort 6/11
+
+  BBS 2012-2018: 801 routes with habitat within 20 km of the start (670 US, 131 Canada)
+  BBS start: detections on 176 US and 5 Canadian routes
+  BBS start [spatial, 10 folds]
+    continental ha              +40.6   beats effort 8/10
+    continental pick + ha       +39.1   beats effort 8/10
+    continental pick            +38.7   beats effort 8/10
+  BBS route: detections on 408 US and 57 Canadian routes
+  BBS route [spatial, 10 folds]
+    continental pick + ha       +80.0   beats effort 9/10
+    continental pick            +70.6   beats effort 9/10
+    continental ha              +63.3   beats effort 8/10
+  BBS route, US -> Canada [transfer, 1 folds]
+    continental ha              -21.5   beats effort -1/1
+    continental pick            -24.3   beats effort -1/1
+    continental pick + ha       -28.8   beats effort -1/1
+  BBS route, Canada [spatial, 10 folds]
+    continental ha               +0.1   beats effort 5/10
+    continental pick             -0.1   beats effort 4/10
+    continental pick + ha        -3.0   beats effort 6/10
+
+  BBS path: 389 US routes along 1999 paths
+  BBS path [spatial, 10 folds]
+    continental pick + ha       +44.6   beats effort 8/10
+    per-state pick + ha         +41.5   beats effort 8/10
+    continental pick            +15.8   beats effort 9/10
+    per-state pick               +7.8   beats effort 9/10
+    continental ha               +7.3   beats effort 9/10
+    EcoScape                     +2.6   beats effort 9/10
+  BBS path [states, 11 folds]
+    continental pick + ha       -18.2   beats effort 8/11
+    per-state pick + ha         -27.6   beats effort 8/11
+    continental pick            -97.0   beats effort 8/11
+    per-state pick             -119.0   beats effort 8/11
+    EcoScape                   -160.2   beats effort 8/11
+    continental ha             -181.2   beats effort 8/11
+  stejay done, 417 s
+

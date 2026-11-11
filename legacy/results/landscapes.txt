@@ -1,0 +1,42 @@
+# open mode=absorb L=128 w=0 vertices=16384
+d	depth	half_rooted_round	depth/d
+4	12.3	1.0	3.08
+8	24.7	3.8	3.08
+16	37.0	7.7	2.31
+32	58.5	16.8	1.83
+# strip mode=absorb L=2048 w=1 vertices=2048
+d	depth	half_rooted_round	depth/d
+4	2.0	0.0	0.50
+8	1.8	0.0	0.23
+16	1.8	0.0	0.11
+32	2.2	0.0	0.07
+# strip mode=reflect L=2048 w=1 vertices=2048
+d	depth	half_rooted_round	depth/d
+4	29.0	3.0	7.25
+8	92.8	12.0	11.60
+16	245.0	39.0	15.31
+32	639.7	130.0	19.99
+# strip mode=reflect L=2048 w=3 vertices=6144
+d	depth	half_rooted_round	depth/d
+4	18.2	2.0	4.54
+8	54.7	7.0	6.83
+16	149.7	25.3	9.35
+32	440.3	73.3	13.76
+# blocks mode=absorb L=192 w=1 vertices=8256
+d	depth	half_rooted_round	depth/d
+4	9.8	1.0	2.46
+8	19.5	3.2	2.44
+16	30.8	7.0	1.93
+32	50.3	10.8	1.57
+# blocks mode=reflect L=192 w=1 vertices=8256
+d	depth	half_rooted_round	depth/d
+4	13.2	1.0	3.29
+8	25.5	4.7	3.19
+16	82.3	11.7	5.15
+32	119.2	35.2	3.72
+# strip mode=reflect L=8192 w=1 vertices=8192
+d	depth	half_rooted_round	depth/d
+8	104.8	12.0	13.09
+16	297.5	39.0	18.59
+32	800.5	121.5	25.02
+64	2053.2	420.5	32.08

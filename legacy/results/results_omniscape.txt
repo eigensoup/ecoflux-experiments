@@ -1,0 +1,42 @@
+
+# synthetic 128x128: shape (128, 128), r = 12, habitat targets 4382
+exact: 4382 window solves in 5.2s (1.19 ms each); ground-current check max error 1.6e-12
+method	fraction	solves	rel_L1_mean	rel_L1_sd	rel_bias_of_mean	cover_2sd
+poisson-uniform	1/64	69	0.6182	0.0335	0.1740	0.657
+poisson-size	1/64	70	0.6388	0.0605	0.1517	0.586
+systematic	1/64	67	0.4159	0.0174	0.1473	-
+block(fixed)	1/64	72	0.3938	-	0.3938	-
+poisson-uniform	1/16	278	0.3329	0.0298	0.0765	0.846
+poisson-size	1/16	272	0.3420	0.0215	0.0723	0.770
+systematic	1/16	272	0.1826	0.0093	0.0572	-
+block(fixed)	1/16	270	0.1767	-	0.1767	-
+poisson-uniform	1/4	1099	0.1642	0.0090	0.0373	0.908
+poisson-size	1/4	1088	0.1615	0.0096	0.0362	0.877
+systematic	1/4	1095	0.0958	0.0007	0.0399	-
+block(fixed)	1/4	1087	0.0944	-	0.0944	-
+killed I_q (lambda=0.5)	-	1	0.4676	-	-	-
+killed I_q (lambda=1.0)	-	1	0.4872	-	-	-
+killed I_q (lambda=2.0)	-	1	0.5215	-	-	-
+killed I_q (lambda=4.0)	-	1	0.5719	-	-	-
+killed I_q (lambda=8.0)	-	1	0.6348	-	-	-
+
+# pilwoo US-NC crop [519:719, 949:1149]: shape (200, 200), r = 20, habitat targets 28120
+exact: 28120 window solves in 87.4s (3.11 ms each); ground-current check max error 3.7e-11
+method	fraction	solves	rel_L1_mean	rel_L1_sd	rel_bias_of_mean	cover_2sd
+poisson-uniform	1/64	437	0.3874	0.0162	0.1053	0.817
+poisson-size	1/64	443	0.3790	0.0214	0.0941	0.812
+systematic	1/64	439	0.2248	0.0058	0.0712	-
+block(fixed)	1/64	434	0.2206	-	0.2206	-
+poisson-uniform	1/16	1774	0.2053	0.0069	0.0456	0.892
+poisson-size	1/16	1753	0.2031	0.0081	0.0489	0.880
+systematic	1/16	1759	0.1075	0.0025	0.0292	-
+block(fixed)	1/16	1783	0.1031	-	0.1031	-
+poisson-uniform	1/4	7015	0.0960	0.0034	0.0209	0.920
+poisson-size	1/4	7023	0.0965	0.0028	0.0208	0.915
+systematic	1/4	7033	0.0555	0.0004	0.0072	-
+block(fixed)	1/4	7036	0.0553	-	0.0553	-
+killed I_q (lambda=0.5)	-	1	0.5094	-	-	-
+killed I_q (lambda=1.0)	-	1	0.4831	-	-	-
+killed I_q (lambda=2.0)	-	1	0.4535	-	-	-
+killed I_q (lambda=4.0)	-	1	0.4301	-	-	-
+killed I_q (lambda=8.0)	-	1	0.4234	-	-	-

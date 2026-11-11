@@ -1,0 +1,172 @@
+# BBS 2012-2018: 3138 US routes with a matched 1999 path; 2528 with acceptable runs
+  acowoo/US-AZ: 56 routes
+  acowoo/US-CA: 153 routes
+  acowoo/US-NM: 57 routes
+  acowoo/US-NV: 24 routes
+  acowoo/US-OR: 83 routes
+acowoo: 135 routes kept, 9959 birds counted, detected on 108 routes
+  routes
+    [spatial blocks, 10 folds; held-out log-lik gain over effort only]
+      network pick + habitat amount        +8.2   folds beating effort 8/10   beating EcoScape 7/10
+      network eBird pick                   +7.5   folds beating effort 8/10   beating EcoScape 9/10
+      network default                      +5.2   folds beating effort 8/10   beating EcoScape 9/10
+      habitat amount                       +1.9   folds beating effort 6/10   beating EcoScape 4/10
+      EcoScape                             +1.4   folds beating effort 7/10   beating EcoScape 0/10
+      barrier only                         -0.5   folds beating effort 4/10   beating EcoScape 2/10
+    [states, 4 folds; held-out log-lik gain over effort only]
+      network eBird pick                  +15.0   folds beating effort 3/4   beating EcoScape 3/4
+      EcoScape                            +14.3   folds beating effort 3/4   beating EcoScape 0/4
+      network default                     +13.7   folds beating effort 3/4   beating EcoScape 1/4
+      habitat amount                      +12.2   folds beating effort 3/4   beating EcoScape 1/4
+      barrier only                        -11.3   folds beating effort 2/4   beating EcoScape 1/4
+      network pick + habitat amount       -28.1   folds beating effort 2/4   beating EcoScape 2/4
+  10-stop segments
+    [spatial blocks (by route), 10 folds; held-out log-lik gain over effort only]
+      network default                     +42.7   folds beating effort 9/10   beating EcoScape 8/10
+      network eBird pick                  +35.4   folds beating effort 9/10   beating EcoScape 6/10
+      network pick + habitat amount       +35.0   folds beating effort 9/10   beating EcoScape 7/10
+      habitat amount                      +33.2   folds beating effort 8/10   beating EcoScape 6/10
+      EcoScape                            +32.6   folds beating effort 9/10   beating EcoScape 0/10
+      barrier only                         -1.0   folds beating effort 6/10   beating EcoScape 1/10
+  eBird cells (same frozen arms; optimistic for the picks)
+    [spatial blocks, 10 folds; held-out log-lik gain over effort only]
+      network pick + habitat amount       +51.2   folds beating effort 8/10   beating EcoScape 8/10
+      network eBird pick                  +34.6   folds beating effort 7/10   beating EcoScape 7/10
+      network default                     +28.2   folds beating effort 8/10   beating EcoScape 8/10
+      EcoScape                            +17.9   folds beating effort 7/10   beating EcoScape 0/10
+      habitat amount                       +7.5   folds beating effort 7/10   beating EcoScape 2/10
+      barrier only                         +1.2   folds beating effort 8/10   beating EcoScape 3/10
+    [states, 4 folds; held-out log-lik gain over effort only]
+      network eBird pick                   +1.5   folds beating effort 2/4   beating EcoScape 3/4
+      barrier only                         +1.4   folds beating effort 2/4   beating EcoScape 2/4
+      habitat amount                       +0.9   folds beating effort 3/4   beating EcoScape 2/4
+      EcoScape                             -1.4   folds beating effort 2/4   beating EcoScape 0/4
+      network pick + habitat amount       -20.2   folds beating effort 2/4   beating EcoScape 3/4
+      network default                     -65.5   folds beating effort 2/4   beating EcoScape 2/4
+
+  pilwoo/US-AL: 74 routes
+  pilwoo/US-AR: 26 routes
+  pilwoo/US-CA: 153 routes
+  pilwoo/US-FL: 53 routes
+  pilwoo/US-GA: 54 routes
+  pilwoo/US-IA: 31 routes
+  pilwoo/US-ID: 45 routes
+  pilwoo/US-IL: 77 routes
+  pilwoo/US-IN: 39 routes
+  pilwoo/US-KS: 38 routes
+  pilwoo/US-KY: 30 routes
+  pilwoo/US-LA: 33 routes
+  pilwoo/US-MA: 20 routes
+  pilwoo/US-ME: 37 routes
+  pilwoo/US-MI: 57 routes
+  pilwoo/US-MN: 75 routes
+  pilwoo/US-MO: 49 routes
+  pilwoo/US-MS: 23 routes
+  pilwoo/US-MT: 48 routes
+  pilwoo/US-NC: 58 routes
+  pilwoo/US-ND: 41 routes
+  pilwoo/US-NH: 22 routes
+  pilwoo/US-NY: 86 routes
+  pilwoo/US-OH: 57 routes
+  pilwoo/US-OK: 49 routes
+  pilwoo/US-OR: 83 routes
+  pilwoo/US-PA: 92 routes
+  pilwoo/US-SC: 19 routes
+  pilwoo/US-TN: 37 routes
+  pilwoo/US-TX: 160 routes
+  pilwoo/US-VA: 46 routes
+  pilwoo/US-VT: 22 routes
+  pilwoo/US-WA: 74 routes
+  pilwoo/US-WI: 89 routes
+  pilwoo/US-WV: 49 routes
+pilwoo: 1483 routes kept, 13443 birds counted, detected on 1244 routes
+  routes
+    [spatial blocks, 10 folds; held-out log-lik gain over effort only]
+      barrier only                       +171.7   folds beating effort 9/10   beating EcoScape 10/10
+      habitat amount                     +171.7   folds beating effort 9/10   beating EcoScape 10/10
+      network pick + habitat amount      +170.5   folds beating effort 9/10   beating EcoScape 10/10
+      network eBird pick                 +166.9   folds beating effort 9/10   beating EcoScape 10/10
+      EcoScape                           +144.2   folds beating effort 9/10   beating EcoScape 0/10
+      network default                    +116.7   folds beating effort 9/10   beating EcoScape 3/10
+    [states, 35 folds; held-out log-lik gain over effort only]
+      barrier only                       +159.1   folds beating effort 28/35   beating EcoScape 27/35
+      habitat amount                     +159.1   folds beating effort 28/35   beating EcoScape 27/35
+      network pick + habitat amount      +156.0   folds beating effort 28/35   beating EcoScape 25/35
+      network eBird pick                 +154.7   folds beating effort 27/35   beating EcoScape 28/35
+      EcoScape                           +129.5   folds beating effort 27/35   beating EcoScape 0/35
+      network default                    +104.6   folds beating effort 23/35   beating EcoScape 12/35
+  10-stop segments
+    [spatial blocks (by route), 10 folds; held-out log-lik gain over effort only]
+      network eBird pick                 +589.9   folds beating effort 9/10   beating EcoScape 10/10
+      network pick + habitat amount      +588.5   folds beating effort 9/10   beating EcoScape 10/10
+      barrier only                       +569.7   folds beating effort 9/10   beating EcoScape 8/10
+      habitat amount                     +569.7   folds beating effort 9/10   beating EcoScape 8/10
+      EcoScape                           +521.3   folds beating effort 9/10   beating EcoScape 0/10
+      network default                    +481.0   folds beating effort 10/10   beating EcoScape 3/10
+  eBird cells (same frozen arms; optimistic for the picks)
+    [spatial blocks, 10 folds; held-out log-lik gain over effort only]
+      network eBird pick                 +299.4   folds beating effort 9/10   beating EcoScape 10/10
+      network pick + habitat amount      +297.0   folds beating effort 9/10   beating EcoScape 10/10
+      barrier only                       +292.1   folds beating effort 8/10   beating EcoScape 10/10
+      habitat amount                     +292.1   folds beating effort 8/10   beating EcoScape 10/10
+      network default                    +265.4   folds beating effort 9/10   beating EcoScape 8/10
+      EcoScape                           +229.2   folds beating effort 8/10   beating EcoScape 0/10
+    [states, 35 folds; held-out log-lik gain over effort only]
+      network eBird pick                 +262.8   folds beating effort 30/35   beating EcoScape 25/35
+      barrier only                       +240.0   folds beating effort 31/35   beating EcoScape 23/35
+      habitat amount                     +240.0   folds beating effort 31/35   beating EcoScape 23/35
+      network default                    +235.3   folds beating effort 26/35   beating EcoScape 18/35
+      network pick + habitat amount      +235.1   folds beating effort 30/35   beating EcoScape 24/35
+      EcoScape                           +175.3   folds beating effort 26/35   beating EcoScape 0/35
+
+  stejay/US-AZ: 56 routes
+  stejay/US-CA: 153 routes
+  stejay/US-CO: 102 routes
+  stejay/US-ID: 45 routes
+  stejay/US-MT: 48 routes
+  stejay/US-NM: 57 routes
+  stejay/US-NV: 24 routes
+  stejay/US-OR: 83 routes
+  stejay/US-UT: 72 routes
+  stejay/US-WA: 74 routes
+  stejay/US-WY: 90 routes
+stejay: 389 routes kept, 12947 birds counted, detected on 320 routes
+  routes
+    [spatial blocks, 10 folds; held-out log-lik gain over effort only]
+      network pick + habitat amount       +41.5   folds beating effort 8/10   beating EcoScape 8/10
+      network default                     +14.8   folds beating effort 9/10   beating EcoScape 7/10
+      network eBird pick                   +7.8   folds beating effort 9/10   beating EcoScape 10/10
+      EcoScape                             +2.6   folds beating effort 9/10   beating EcoScape 0/10
+      barrier only                         +2.1   folds beating effort 9/10   beating EcoScape 2/10
+      habitat amount                       +2.1   folds beating effort 9/10   beating EcoScape 2/10
+    [states, 11 folds; held-out log-lik gain over effort only]
+      network pick + habitat amount       -27.6   folds beating effort 8/11   beating EcoScape 8/11
+      network default                     -36.6   folds beating effort 8/11   beating EcoScape 8/11
+      network eBird pick                 -119.0   folds beating effort 8/11   beating EcoScape 9/11
+      EcoScape                           -160.2   folds beating effort 8/11   beating EcoScape 0/11
+      barrier only                       -192.9   folds beating effort 8/11   beating EcoScape 3/11
+      habitat amount                     -193.1   folds beating effort 8/11   beating EcoScape 3/11
+  10-stop segments
+    [spatial blocks (by route), 10 folds; held-out log-lik gain over effort only]
+      network pick + habitat amount      +217.6   folds beating effort 9/10   beating EcoScape 10/10
+      network eBird pick                 +186.4   folds beating effort 9/10   beating EcoScape 10/10
+      network default                    +160.4   folds beating effort 9/10   beating EcoScape 8/10
+      barrier only                       +147.5   folds beating effort 9/10   beating EcoScape 5/10
+      habitat amount                     +147.0   folds beating effort 9/10   beating EcoScape 5/10
+      EcoScape                           +133.8   folds beating effort 9/10   beating EcoScape 0/10
+  eBird cells (same frozen arms; optimistic for the picks)
+    [spatial blocks, 10 folds; held-out log-lik gain over effort only]
+      network pick + habitat amount       +75.7   folds beating effort 9/10   beating EcoScape 6/10
+      network eBird pick                  +69.9   folds beating effort 8/10   beating EcoScape 9/10
+      network default                     +62.4   folds beating effort 9/10   beating EcoScape 6/10
+      EcoScape                            +57.9   folds beating effort 8/10   beating EcoScape 0/10
+      habitat amount                      +55.3   folds beating effort 9/10   beating EcoScape 3/10
+      barrier only                        +55.3   folds beating effort 9/10   beating EcoScape 3/10
+    [states, 11 folds; held-out log-lik gain over effort only]
+      network pick + habitat amount       +74.3   folds beating effort 8/11   beating EcoScape 7/11
+      network eBird pick                  +70.1   folds beating effort 7/11   beating EcoScape 9/11
+      network default                     +69.6   folds beating effort 7/11   beating EcoScape 7/11
+      EcoScape                            +56.4   folds beating effort 6/11   beating EcoScape 0/11
+      habitat amount                      +49.4   folds beating effort 6/11   beating EcoScape 3/11
+      barrier only                        +49.4   folds beating effort 6/11   beating EcoScape 3/11
+

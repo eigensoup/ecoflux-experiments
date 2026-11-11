@@ -1,0 +1,137 @@
+# pilwoo: killed walk at the eBird pick theta 1, d 2.625 (q 0.2177); 21 mean-field configurations; device mps
+  US-AL: 2367x1683 px, 74 BBS routes, 24 s
+  US-AR: 1845x2065 px, 26 BBS routes, 31 s
+  US-CA: 4057x3587 px, 153 BBS routes, 62 s
+  US-FL: 3043x3107 px, 53 BBS routes, 78 s
+  US-GA: 2286x2067 px, 54 BBS routes, 88 s
+  US-IA: 1656x2290 px, 31 BBS routes, 94 s
+  US-ID: 3074x2080 px, 45 BBS routes, 107 s
+  US-IL: 2570x1795 px, 77 BBS routes, 116 s
+  US-IN: 1994x1457 px, 39 BBS routes, 122 s
+  US-KS: 1639x2689 px, 38 BBS routes, 129 s
+  US-KY: 1510x2756 px, 30 BBS routes, 137 s
+  US-LA: 2118x2254 px, 33 BBS routes, 146 s
+  US-MA: 1126x1501 px, 20 BBS routes, 150 s
+  US-ME: 2157x1568 px, 37 BBS routes, 158 s
+  US-MI: 2928x2648 px, 57 BBS routes, 175 s
+  US-MN: 2646x2443 px, 75 BBS routes, 188 s
+  US-MO: 2238x2467 px, 49 BBS routes, 200 s
+  US-MS: 2365x1674 px, 23 BBS routes, 208 s
+  US-MT: 2182x3515 px, 48 BBS routes, 224 s
+  US-NC: 1597x3251 px, 58 BBS routes, 243 s
+  US-ND: 1589x2331 px, 41 BBS routes, 250 s
+  US-NH: 1448x1009 px, 22 BBS routes, 253 s
+  US-NY: 2175x2666 px, 86 BBS routes, 266 s
+  US-OH: 1965x1724 px, 57 BBS routes, 273 s
+  US-OK: 1801x3140 px, 49 BBS routes, 284 s
+  US-OR: 2078x2672 px, 83 BBS routes, 296 s
+  US-PA: 1540x2132 px, 92 BBS routes, 303 s
+  US-SC: 1750x2056 px, 19 BBS routes, 310 s
+  US-TN: 1170x3147 px, 37 BBS routes, 318 s
+  US-TX: 4537x4742 px, 160 BBS routes, 365 s
+  US-VA: 1611x3013 px, 46 BBS routes, 376 s
+  US-VT: 1330x1008 px, 22 BBS routes, 379 s
+  US-WA: 1736x2450 px, 74 BBS routes, 389 s
+  US-WI: 2262x2217 px, 89 BBS routes, 401 s
+  US-WV: 1795x1941 px, 49 BBS routes, 408 s
+
+eBird spatial-block scores (9591 cells; gain over effort only):
+  s0.05_Kinf       +285.0   (linear)
+  s0.05_K2         +284.6
+  s0.05_K1         +284.2
+  s0.05_K0.5       +283.5
+  s0.05_K0.25      +281.6
+  s0.2_Kinf        +280.1   (linear)
+  s0.2_K2          +279.4
+  s0.2_K1          +278.4
+  s0.2_K0.5        +275.4
+  s0.05_C1         +274.0
+  s0.5_Kinf        +271.2   (linear)
+  s0.5_K2          +270.7
+  s0.2_C1          +270.2
+  s0.5_K1          +269.1
+  s0.2_K0.25       +265.0
+  s0.5_C1          +264.5
+  s0.05_C0.25      +260.3
+  s0.2_C0.25       +259.6
+  s0.5_C0.25       +258.9
+  s0.5_K0.5        +258.5
+  s0.5_K0.25       +258.5
+picks: linear settlement s0.05_Kinf, nonlinear s0.05_K2
+  walkers US-AL: 433 s
+  walkers US-AR: 443 s
+  walkers US-CA: 492 s
+  walkers US-FL: 517 s
+  walkers US-GA: 530 s
+  walkers US-IA: 542 s
+  walkers US-ID: 564 s
+  walkers US-IL: 576 s
+  walkers US-IN: 584 s
+  walkers US-KS: 594 s
+  walkers US-KY: 607 s
+  walkers US-LA: 620 s
+  walkers US-MA: 625 s
+  walkers US-ME: 635 s
+  walkers US-MI: 658 s
+  walkers US-MN: 678 s
+  walkers US-MO: 693 s
+  walkers US-MS: 704 s
+  walkers US-MT: 727 s
+  walkers US-NC: 743 s
+  walkers US-ND: 753 s
+  walkers US-NH: 758 s
+  walkers US-NY: 775 s
+  walkers US-OH: 785 s
+  walkers US-OK: 800 s
+  walkers US-OR: 816 s
+  walkers US-PA: 825 s
+  walkers US-SC: 835 s
+  walkers US-TN: 847 s
+  walkers US-TX: 915 s
+  walkers US-VA: 929 s
+  walkers US-VT: 933 s
+  walkers US-WA: 946 s
+  walkers US-WI: 960 s
+  walkers US-WV: 971 s
+
+BBS: 1483 routes kept, 13443 birds
+  BBS routes (configurations frozen from eBird)
+    [spatial blocks, 10 folds; held-out log-lik gain over effort only]
+      nonlinear s0.05_K2 + habitat amount        +199.5   folds beating effort 9/10   beating EcoScape 9/10
+      habitat amount                             +171.7   folds beating effort 9/10   beating EcoScape 10/10
+      network pick + habitat amount              +170.5   folds beating effort 9/10   beating EcoScape 10/10
+      network eBird pick                         +166.9   folds beating effort 9/10   beating EcoScape 10/10
+      nonlinear s0.05_K2 (mean field)            +147.0   folds beating effort 9/10   beating EcoScape 6/10
+      linear settlement s0.05_Kinf               +146.5   folds beating effort 9/10   beating EcoScape 6/10
+      nonlinear s0.05_K2 (walkers N=1)           +144.3   folds beating effort 9/10   beating EcoScape 5/10
+      EcoScape                                   +144.2   folds beating effort 9/10   beating EcoScape 0/10
+      nonlinear s0.05_K2 (walkers N=4)           +143.9   folds beating effort 9/10   beating EcoScape 4/10
+    [states, 35 folds; held-out log-lik gain over effort only]
+      nonlinear s0.05_K2 + habitat amount        +184.6   folds beating effort 27/35   beating EcoScape 23/35
+      habitat amount                             +159.1   folds beating effort 28/35   beating EcoScape 27/35
+      network pick + habitat amount              +156.0   folds beating effort 28/35   beating EcoScape 25/35
+      network eBird pick                         +154.7   folds beating effort 27/35   beating EcoScape 28/35
+      nonlinear s0.05_K2 (mean field)            +134.6   folds beating effort 27/35   beating EcoScape 16/35
+      linear settlement s0.05_Kinf               +134.0   folds beating effort 26/35   beating EcoScape 16/35
+      nonlinear s0.05_K2 (walkers N=1)           +133.3   folds beating effort 26/35   beating EcoScape 14/35
+      nonlinear s0.05_K2 (walkers N=4)           +131.3   folds beating effort 25/35   beating EcoScape 14/35
+      EcoScape                                   +129.5   folds beating effort 27/35   beating EcoScape 0/35
+  eBird cells (optimistic: picks made here)
+    [spatial blocks, 10 folds; held-out log-lik gain over effort only]
+      network eBird pick                         +299.4   folds beating effort 9/10   beating EcoScape 10/10
+      habitat amount                             +292.1   folds beating effort 8/10   beating EcoScape 10/10
+      linear settlement s0.05_Kinf               +285.0   folds beating effort 10/10   beating EcoScape 8/10
+      nonlinear s0.05_K2 (mean field)            +284.6   folds beating effort 10/10   beating EcoScape 8/10
+      EcoScape                                   +229.2   folds beating effort 8/10   beating EcoScape 0/10
+      nonlinear s0.05_K2 (walkers N=4)           +169.9   folds beating effort 9/10   beating EcoScape 1/10
+      nonlinear s0.05_K2 (walkers N=1)           +128.6   folds beating effort 10/10   beating EcoScape 2/10
+    [states, 35 folds; held-out log-lik gain over effort only]
+      network eBird pick                         +262.8   folds beating effort 30/35   beating EcoScape 25/35
+      linear settlement s0.05_Kinf               +255.8   folds beating effort 30/35   beating EcoScape 24/35
+      nonlinear s0.05_K2 (mean field)            +255.5   folds beating effort 30/35   beating EcoScape 24/35
+      habitat amount                             +240.0   folds beating effort 31/35   beating EcoScape 23/35
+      EcoScape                                   +175.3   folds beating effort 26/35   beating EcoScape 0/35
+      nonlinear s0.05_K2 (walkers N=4)           +149.1   folds beating effort 29/35   beating EcoScape 11/35
+      nonlinear s0.05_K2 (walkers N=1)           +110.7   folds beating effort 27/35   beating EcoScape 8/35
+
+Total time 996 s.

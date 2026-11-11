@@ -1,0 +1,21 @@
+acowoo: n=1623 cells, states=4
+  A_ecoscape             dAIC=     0.00  weight=0.544  coef=+0.200±0.051
+  D_omniscape            dAIC=     0.73  weight=0.377  coef=+0.198±0.032
+  D_omniscape_in_hab     dAIC=     4.60  weight=0.054  coef=+0.172±0.031
+  area                   dAIC=     6.25  weight=0.024  coef=+0.171±0.074
+  effort                 dAIC=    17.02  weight=0.000
+  null                   dAIC=   467.95  weight=0.000
+pilwoo: n=9591 cells, states=35
+  D_omniscape_in_hab     dAIC=     0.00  weight=1.000  coef=+0.295±0.015
+  A_ecoscape             dAIC=    47.51  weight=0.000  coef=+0.279±0.016
+  D_omniscape            dAIC=   122.87  weight=0.000  coef=+0.254±0.014
+  area                   dAIC=   217.69  weight=0.000  coef=+0.224±0.015
+  effort                 dAIC=   459.48  weight=0.000
+  null                   dAIC=  4121.57  weight=0.000
+stejay: n=2308 cells, states=11
+  A_ecoscape             dAIC=     0.00  weight=0.650  coef=+0.294±0.111
+  D_omniscape            dAIC=     1.24  weight=0.349  coef=+0.300±0.020
+  D_omniscape_in_hab     dAIC=    12.86  weight=0.001  coef=+0.273±0.025
+  area                   dAIC=    19.48  weight=0.000  coef=+0.265±0.044
+  effort                 dAIC=    79.78  weight=0.000
+  null                   dAIC=   844.35  weight=0.000

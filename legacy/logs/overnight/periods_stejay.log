@@ -1,0 +1,94 @@
+# stejay: continental rasters (15969, 8385), loaded 1 s
+  BBS: 4097 routes run in (2012, 2018), 3840 in (2019, 2025); counts read 16 s
+  864 routes with habitat within 20 km of the start; discs 19 s
+
+## 1. Scale sweep, (2012, 2018), 801 routes, spatial blocks; gain over effort only
+ response start: detections on 181 routes
+  start, radius 1 km
+    ha            +35.0   beats effort 8/10
+    pick          +34.0   beats effort 8/10
+    pick + ha     +33.3   beats effort 8/10
+  start, radius 2 km
+    ha            +35.5   beats effort 8/10
+    pick + ha     +34.5   beats effort 8/10
+    pick          +31.8   beats effort 8/10
+  start, radius 3.5 km
+    ha            +40.6   beats effort 8/10
+    pick + ha     +39.1   beats effort 8/10
+    pick          +38.7   beats effort 8/10
+  start, radius 5 km
+    pick          +45.0   beats effort 8/10
+    ha            +44.1   beats effort 8/10
+    pick + ha     +43.5   beats effort 8/10
+  start, radius 10 km
+    pick          +35.0   beats effort 8/10
+    ha            +34.0   beats effort 8/10
+    pick + ha     +33.5   beats effort 8/10
+  start, radius 20 km
+    pick + ha     +22.3   beats effort 9/10
+    pick          +18.8   beats effort 9/10
+    ha            +16.8   beats effort 9/10
+  start, radius 40 km
+    pick + ha     +22.6   beats effort 8/10
+    pick           +1.6   beats effort 7/10
+    ha             -0.1   beats effort 7/10
+ response route: detections on 465 routes
+  route, radius 1 km
+    pick          +65.1   beats effort 10/10
+    ha            +64.4   beats effort 9/10
+    pick + ha     +64.3   beats effort 9/10
+  route, radius 2 km
+    pick          +63.7   beats effort 9/10
+    pick + ha     +63.4   beats effort 9/10
+    ha            +63.4   beats effort 9/10
+  route, radius 3.5 km
+    pick          +63.9   beats effort 9/10
+    pick + ha     +62.9   beats effort 9/10
+    ha            +62.9   beats effort 9/10
+  route, radius 5 km
+    pick          +64.8   beats effort 10/10
+    ha            +62.9   beats effort 9/10
+    pick + ha     +58.9   beats effort 9/10
+  route, radius 10 km
+    pick          +70.8   beats effort 9/10
+    pick + ha     +70.0   beats effort 9/10
+    ha            +68.2   beats effort 9/10
+  route, radius 20 km
+    pick + ha     +80.0   beats effort 9/10
+    pick          +70.6   beats effort 9/10
+    ha            +63.3   beats effort 8/10
+  route, radius 40 km
+    pick + ha     +66.2   beats effort 10/10
+    pick          +29.7   beats effort 8/10
+    ha            +23.8   beats effort 8/10
+  sweep done 23 s
+
+## 2-3. 685 routes run in both (2012, 2018) and (2019, 2025)
+ response start, radius 3.5 km: detections on 147 routes in P1, 147 in P2; count per run P1 0.244, P2 0.218
+  [start] fit (2012, 2018) -> score (2019, 2025): held-out P2 log-lik gain over effort only
+    pick          +38.2
+    ha            +40.2
+    pick + ha     +38.8
+  [start] fit (2019, 2025) -> score (2019, 2025) (same period): held-out P2 log-lik gain over effort only
+    pick          +31.8
+    ha            +33.3
+    pick + ha     +30.8
+  [start] population change: P2 counts, effort + P1 abundance, spatial blocks; gain over that
+    ha            +49.6   beats effort 10/10
+    pick + ha     +48.8   beats effort 10/10
+    pick          +47.3   beats effort 9/10
+ response route, radius 20 km: detections on 392 routes in P1, 370 in P2; count per run P1 3.768, P2 3.507
+  [route] fit (2012, 2018) -> score (2019, 2025): held-out P2 log-lik gain over effort only
+    pick          +70.9
+    ha            +65.8
+    pick + ha     +74.5
+  [route] fit (2019, 2025) -> score (2019, 2025) (same period): held-out P2 log-lik gain over effort only
+    pick          +71.2
+    ha            +66.6
+    pick + ha     +73.8
+  [route] population change: P2 counts, effort + P1 abundance, spatial blocks; gain over that
+    ha            +60.5   beats effort 9/10
+    pick          +59.7   beats effort 9/10
+    pick + ha     +58.4   beats effort 9/10
+
+stejay done, 24 s

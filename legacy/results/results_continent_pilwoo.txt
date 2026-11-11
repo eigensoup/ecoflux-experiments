@@ -1,0 +1,82 @@
+# pilwoo: Albers grid 14859x17666 = 262M px (range clipped to (-141.0, 24.0, -50.0, 72.0), +100 km); pick theta 1, d 2.625; habitat amount d 2.625
+  halo for (1-q)^H/q < 1e-08: 82 px -> tiles of 4096 px with halo 82
+  tile 1/20: 5641116 habitat px, 34 s
+  tile 2/20: 3916047 habitat px, 64 s
+  tile 3/20: 136328 habitat px, 93 s
+  tile 4/20: 160 habitat px, 126 s
+  tile 6/20: 5272768 habitat px, 157 s
+  tile 7/20: 1261740 habitat px, 185 s
+  tile 8/20: 7671545 habitat px, 214 s
+  tile 9/20: 8035200 habitat px, 246 s
+  tile 10/20: 284948 habitat px, 270 s
+  tile 11/20: 446823 habitat px, 302 s
+  tile 12/20: 193880 habitat px, 329 s
+  tile 13/20: 6051748 habitat px, 357 s
+  tile 14/20: 3455081 habitat px, 388 s
+  tile 17/20: 152596 habitat px, 406 s
+  tile 18/20: 1057440 habitat px, 424 s
+  tile 19/20: 295339 habitat px, 445 s
+  halo check on the tile with most habitat: max |pick(halo 82) - pick(halo 164)| = 4.29e-06 (max pick 4.594; float32 CG)
+  solved: 43872759 habitat px, 478 s
+
+  eBird: 9591 cells in 35 states; continental vs per-state pick corr(log) 0.8545
+  eBird [spatial, 10 folds]
+    continental pick           +314.4   beats effort 9/10
+    continental pick + ha      +309.9   beats effort 9/10
+    continental ha             +306.3   beats effort 9/10
+    per-state pick             +299.4   beats effort 9/10
+    per-state pick + ha        +297.0   beats effort 9/10
+    EcoScape                   +229.2   beats effort 8/10
+  eBird [states, 35 folds]
+    continental pick           +268.4   beats effort 30/35
+    per-state pick             +262.8   beats effort 30/35
+    continental ha             +243.8   beats effort 30/35
+    per-state pick + ha        +235.1   beats effort 30/35
+    continental pick + ha      +234.5   beats effort 30/35
+    EcoScape                   +175.3   beats effort 26/35
+
+  BBS 2012-2018: 2726 routes with habitat within 20 km of the start (2051 US, 675 Canada)
+  BBS start: detections on 294 US and 73 Canadian routes
+  BBS start [spatial, 10 folds]
+    continental pick            +45.1   beats effort 10/10
+    continental ha              +44.4   beats effort 10/10
+    continental pick + ha       +44.2   beats effort 10/10
+  BBS start, US -> Canada [transfer, 1 folds]
+    continental ha               +9.7   beats effort -1/1
+    continental pick             +9.5   beats effort -1/1
+    continental pick + ha        +9.3   beats effort -1/1
+  BBS start, Canada [spatial, 10 folds]
+    continental ha              +12.2   beats effort 8/10
+    continental pick            +12.1   beats effort 8/10
+    continental pick + ha       +11.7   beats effort 8/10
+  BBS route: detections on 1649 US and 467 Canadian routes
+  BBS route [spatial, 10 folds]
+    continental ha             +249.2   beats effort 10/10
+    continental pick + ha      +248.2   beats effort 10/10
+    continental pick           +242.9   beats effort 10/10
+  BBS route, US -> Canada [transfer, 1 folds]
+    continental pick + ha       +21.2   beats effort -1/1
+    continental ha              +20.2   beats effort -1/1
+    continental pick            +16.1   beats effort -1/1
+  BBS route, Canada [spatial, 10 folds]
+    continental pick            +69.3   beats effort 10/10
+    continental ha              +67.9   beats effort 10/10
+    continental pick + ha       +66.5   beats effort 10/10
+
+  BBS path: 1483 US routes along 1999 paths
+  BBS path [spatial, 10 folds]
+    continental ha             +171.1   beats effort 9/10
+    per-state pick + ha        +170.5   beats effort 9/10
+    continental pick + ha      +170.0   beats effort 9/10
+    per-state pick             +166.9   beats effort 9/10
+    continental pick           +166.1   beats effort 9/10
+    EcoScape                   +144.2   beats effort 9/10
+  BBS path [states, 35 folds]
+    continental ha             +159.5   beats effort 28/35
+    continental pick + ha      +156.8   beats effort 28/35
+    per-state pick + ha        +156.0   beats effort 28/35
+    continental pick           +154.8   beats effort 27/35
+    per-state pick             +154.7   beats effort 27/35
+    EcoScape                   +129.5   beats effort 27/35
+  pilwoo done, 614 s
+

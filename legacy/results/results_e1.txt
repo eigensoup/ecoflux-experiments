@@ -1,0 +1,21 @@
+# E1: size=32 d=6.0 q=0.0278 walkers/unit=20 replicates=400 habitat px=10 edges=107
+
+[independent/torch] steps=26 uniforms/px/step=0 time=0.2s
+  net flux                   max|z|= 2.97  frac|z|>3=0.0000  rel.bias=4.29e-02
+  visits                     max|z|= 2.59  frac|z|>3=0.0000  rel.bias=5.34e-03
+
+[residual/torch] steps=30 uniforms/px/step=8 time=1.2s
+  net flux                   max|z|= 2.56  frac|z|>3=0.0000  rel.bias=4.23e-02  var ratio: pooled=0.666 median=0.845 p95=1.181 max=1.312
+  visits                     max|z|= 2.49  frac|z|>3=0.0000  rel.bias=7.33e-03  var ratio: pooled=0.581 median=0.612 p95=0.947 max=0.964
+
+[residual/hash] steps=26 uniforms/px/step=8 time=1.0s
+  net flux                   max|z|= 3.11  frac|z|>3=0.0093  rel.bias=3.74e-02  var ratio: pooled=0.658 median=0.857 p95=1.142 max=1.290
+  visits                     max|z|= 2.32  frac|z|>3=0.0000  rel.bias=7.53e-03  var ratio: pooled=0.600 median=0.626 p95=0.909 max=1.021
+
+[systematic/torch] steps=25 uniforms/px/step=1 time=0.2s
+  net flux                   max|z|= 2.37  frac|z|>3=0.0000  rel.bias=3.16e-02  var ratio: pooled=0.476 median=0.713 p95=1.025 max=1.281
+  visits                     max|z|= 2.12  frac|z|>3=0.0000  rel.bias=4.76e-03  var ratio: pooled=0.358 median=0.422 p95=0.580 max=0.605
+
+[systematic/hash] steps=26 uniforms/px/step=1 time=0.1s
+  net flux                   max|z|= 2.47  frac|z|>3=0.0000  rel.bias=3.66e-02  var ratio: pooled=0.468 median=0.733 p95=1.026 max=1.279
+  visits                     max|z|= 2.49  frac|z|>3=0.0000  rel.bias=5.87e-03  var ratio: pooled=0.358 median=0.407 p95=0.598 max=0.646

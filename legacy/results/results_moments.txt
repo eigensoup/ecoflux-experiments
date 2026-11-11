@@ -1,0 +1,10 @@
+corridor: formula vs Monte Carlo (200k realizations)
+  mean 3.4466 3.4410
+  var  3.4785 3.4521
+  k3   7.0164 6.8580
+lattice 24x24, q = 0.05
+  variance-map identity, max error 6.0e-15
+  probing k= 4: error in [1.1e-03, 1.7e-02], bound 167.1
+  probing k= 8: error in [3.2e-06, 7.1e-05], bound 28.2
+  probing k=12: error in [1.0e-08, 3.6e-07], bound 6.9
+  Gaussian probes R=400: max relative error 0.29, guaranteed 0.61 (delta=0.1)

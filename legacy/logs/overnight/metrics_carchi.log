@@ -1,0 +1,24 @@
+terrain (7513, 7883), 0 s
+# carchi: Carolina Chickadee, AOU 7360; grid 7513x7883 = 59M px; counts read 22 s
+  range: 1072 routes with P0 detections, +100 km; 9440230 habitat px, 23 s
+  solves at d 2.625 done, 53 s
+Traceback (most recent call last):
+  File "/Users/eigensoup/Academics/ecoscape-qs/numerics/exp_bbs_newspecies.py", line 250, in <module>
+    main()
+    ~~~~^^
+  File "/Users/eigensoup/Academics/ecoscape-qs/numerics/exp_bbs_newspecies.py", line 244, in main
+    run_species(sp, data, derived, bbs, grid, terrain, lut, starts, rr, emit)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/eigensoup/Academics/ecoscape-qs/numerics/exp_bbs_newspecies.py", line 154, in run_species
+    cov[f"net t{th:g} d{d:g}"] = discs(visits(p, hab, d))
+                                       ~~~~~~^^^^^^^^^^^
+  File "/Users/eigensoup/Academics/ecoscape-qs/numerics/exp_bbs.py", line 58, in visits
+    op = StencilOperator(p, 1.5 / d**2, device=device, dtype=dtype)
+  File "/Users/eigensoup/Academics/ecoscape-qs/numerics/ecoqs/solvers.py", line 25, in __init__
+    self.c = torch.as_tensor(
+             ~~~~~~~~~~~~~~~^
+        np.stack([(1.0 - q) / 8.0 * p * neighbour_values(p, dr, dc) for dr, dc in DIRS]),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        device=self.device, dtype=dtype)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

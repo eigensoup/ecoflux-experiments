@@ -1,0 +1,94 @@
+# acowoo: continental rasters (9670, 7625), loaded 0 s
+  BBS: 4097 routes run in (2012, 2018), 3840 in (2019, 2025); counts read 16 s
+  225 routes with habitat within 20 km of the start; discs 18 s
+
+## 1. Scale sweep, (2012, 2018), 211 routes, spatial blocks; gain over effort only
+ response start: detections on 65 routes
+  start, radius 1 km
+    pick          +21.4   beats effort 9/10
+    ha            +16.7   beats effort 8/10
+    pick + ha     +14.7   beats effort 8/10
+  start, radius 2 km
+    pick          +20.7   beats effort 8/10
+    ha            +17.3   beats effort 8/10
+    pick + ha     +13.9   beats effort 7/10
+  start, radius 3.5 km
+    pick          +20.2   beats effort 8/10
+    ha            +18.5   beats effort 8/10
+    pick + ha     +14.2   beats effort 7/10
+  start, radius 5 km
+    ha            +20.2   beats effort 8/10
+    pick          +20.1   beats effort 8/10
+    pick + ha     +16.0   beats effort 8/10
+  start, radius 10 km
+    ha            +22.6   beats effort 10/10
+    pick + ha     +19.3   beats effort 8/10
+    pick          +19.2   beats effort 8/10
+  start, radius 20 km
+    ha            +11.1   beats effort 9/10
+    pick           -1.7   beats effort 9/10
+    pick + ha      -4.3   beats effort 9/10
+  start, radius 40 km
+    ha            -31.0   beats effort 9/10
+    pick + ha     -45.3   beats effort 9/10
+    pick          -50.5   beats effort 9/10
+ response route: detections on 128 routes
+  route, radius 1 km
+    pick           +8.0   beats effort 8/10
+    ha             +5.7   beats effort 8/10
+    pick + ha      +4.3   beats effort 8/10
+  route, radius 2 km
+    pick           +7.8   beats effort 8/10
+    ha             +5.8   beats effort 8/10
+    pick + ha      +3.3   beats effort 8/10
+  route, radius 3.5 km
+    pick           +8.2   beats effort 8/10
+    ha             +5.8   beats effort 8/10
+    pick + ha      +4.1   beats effort 8/10
+  route, radius 5 km
+    pick           +8.5   beats effort 8/10
+    ha             +5.9   beats effort 8/10
+    pick + ha      +5.8   beats effort 7/10
+  route, radius 10 km
+    ha             +7.8   beats effort 8/10
+    pick           +7.4   beats effort 7/10
+    pick + ha      +6.1   beats effort 8/10
+  route, radius 20 km
+    pick          +13.5   beats effort 8/10
+    pick + ha      +9.9   beats effort 6/10
+    ha             +6.1   beats effort 9/10
+  route, radius 40 km
+    pick           +3.7   beats effort 8/10
+    pick + ha      +2.5   beats effort 7/10
+    ha             -3.0   beats effort 9/10
+  sweep done 20 s
+
+## 2-3. 170 routes run in both (2012, 2018) and (2019, 2025)
+ response start, radius 3.5 km: detections on 53 routes in P1, 55 in P2; count per run P1 0.635, P2 0.765
+  [start] fit (2012, 2018) -> score (2019, 2025): held-out P2 log-lik gain over effort only
+    pick          +21.7
+    ha            +25.9
+    pick + ha     +22.5
+  [start] fit (2019, 2025) -> score (2019, 2025) (same period): held-out P2 log-lik gain over effort only
+    pick          +16.2
+    ha            +21.6
+    pick + ha     +17.8
+  [start] population change: P2 counts, effort + P1 abundance, spatial blocks; gain over that
+    pick + ha     +24.4   beats effort 7/10
+    ha            +23.1   beats effort 6/10
+    pick          +15.6   beats effort 8/10
+ response route, radius 20 km: detections on 106 routes in P1, 108 in P2; count per run P1 10.707, P2 12.188
+  [route] fit (2012, 2018) -> score (2019, 2025): held-out P2 log-lik gain over effort only
+    pick           +9.5
+    ha             +6.2
+    pick + ha      +7.2
+  [route] fit (2019, 2025) -> score (2019, 2025) (same period): held-out P2 log-lik gain over effort only
+    pick           +9.6
+    ha             +7.8
+    pick + ha      +7.9
+  [route] population change: P2 counts, effort + P1 abundance, spatial blocks; gain over that
+    pick + ha      +9.2   beats effort 8/10
+    ha             +4.2   beats effort 7/10
+    pick           +0.6   beats effort 6/10
+
+acowoo done, 21 s

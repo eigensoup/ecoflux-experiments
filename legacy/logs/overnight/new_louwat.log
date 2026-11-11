@@ -1,0 +1,60 @@
+terrain (7513, 7883), 0 s
+# louwat: Louisiana Waterthrush, AOU 6760; grid 7513x7883 = 59M px; counts read 16 s
+  range: 589 routes with P0 detections, +100 km; 11577395 habitat px, 16 s
+  solves at d 2.625 done, 46 s
+  solves at d 5.5 done, 107 s
+  solves at d 11.25 done, 198 s
+  solves at d 22.5 done, 313 s
+
+  P0 (2000, 2011) selection: 1237 routes, detections on 517; route response, spatial blocks
+    ha d2.625            +121.5   beats effort 9/10
+    ha d5.5              +121.5   beats effort 9/10
+    ha d11.25            +121.3   beats effort 9/10
+    net t0.25 d2.625     +120.7   beats effort 9/10
+    ha d22.5             +120.7   beats effort 9/10
+    net t0.5 d2.625      +120.1   beats effort 9/10
+    net t1 d2.625        +119.2   beats effort 9/10
+    net t2 d2.625        +117.9   beats effort 9/10
+    net t0.25 d5.5       +117.8   beats effort 9/10
+    net t0.5 d5.5        +115.8   beats effort 10/10
+    net t1 d5.5          +113.5   beats effort 10/10
+    net t0.25 d11.25     +111.7   beats effort 10/10
+    net t2 d5.5          +110.8   beats effort 10/10
+    net t0.5 d11.25      +109.1   beats effort 10/10
+    net t1 d11.25        +106.4   beats effort 10/10
+    net t0.25 d22.5      +105.2   beats effort 10/10
+    net t2 d11.25        +103.5   beats effort 10/10
+    net t0.5 d22.5       +103.0   beats effort 10/10
+    net t1 d22.5         +100.7   beats effort 10/10
+    net t2 d22.5          +98.4   beats effort 10/10
+  frozen: network net t0.25 d2.625, habitat amount ha d2.625
+
+  P1 (2012, 2018), start response: 1218 routes, detections on 129; gain over effort only (effort only: D2 0.069  rho 0.095  AUC 0.594)
+    network               +37.2   beats effort 9/10   D2 0.218  rho 0.291  AUC 0.773
+    habitat amount        +37.1   beats effort 9/10   D2 0.216  rho 0.290  AUC 0.772
+    forest                +36.4   beats effort 9/10   D2 0.214  rho 0.289  AUC 0.771
+    forest + network      +36.4   beats effort 8/10   D2 0.219  rho 0.292  AUC 0.774
+    network + ha          +32.8   beats effort 8/10   D2 0.209  rho 0.288  AUC 0.771
+
+  P1 (2012, 2018), route response: 1218 routes, detections on 483; gain over effort only (effort only: D2 0.078  rho 0.048  AUC 0.562)
+    forest + network     +115.2   beats effort 10/10   D2 0.262  rho 0.377  AUC 0.719
+    network + ha         +115.1   beats effort 10/10   D2 0.262  rho 0.377  AUC 0.719
+    forest               +113.9   beats effort 10/10   D2 0.265  rho 0.377  AUC 0.718
+    habitat amount       +113.9   beats effort 10/10   D2 0.265  rho 0.377  AUC 0.718
+    network              +112.2   beats effort 10/10   D2 0.264  rho 0.376  AUC 0.718
+
+  P2 (2019, 2025), start response: 1151 routes, detections on 129; gain over effort only (effort only: D2 0.046  rho 0.064  AUC 0.570)
+    habitat amount        +43.8   beats effort 8/10   D2 0.216  rho 0.305  AUC 0.777
+    network               +43.6   beats effort 8/10   D2 0.217  rho 0.306  AUC 0.778
+    forest                +43.5   beats effort 9/10   D2 0.215  rho 0.304  AUC 0.776
+    network + ha          +41.9   beats effort 8/10   D2 0.212  rho 0.303  AUC 0.776
+    forest + network      +41.7   beats effort 8/10   D2 0.215  rho 0.305  AUC 0.778
+
+  P2 (2019, 2025), route response: 1151 routes, detections on 462; gain over effort only (effort only: D2 0.079  rho 0.084  AUC 0.583)
+    habitat amount       +134.8   beats effort 10/10   D2 0.313  rho 0.449  AUC 0.760
+    forest               +134.8   beats effort 10/10   D2 0.313  rho 0.449  AUC 0.760
+    network              +133.9   beats effort 10/10   D2 0.313  rho 0.448  AUC 0.759
+    network + ha         +132.4   beats effort 10/10   D2 0.309  rho 0.445  AUC 0.758
+    forest + network     +132.4   beats effort 10/10   D2 0.309  rho 0.445  AUC 0.758
+
+louwat done, 318 s

@@ -1,0 +1,39 @@
+acowoo: n=1623; habitat-amount scales d = ['11.25', '45', '90', '180']
+  [spatial blocks, 10 folds; gains vs A_ecoscape (log)]
+    B* + HA*                           vs A(log):    +24.8  folds beating A(log): 8/10
+    B* (network, smoothed inner CV)    vs A(log):    +15.7  folds beating A(log): 7/10
+    B default                          vs A(log):    +10.3  folds beating A(log): 8/10
+    HA* (habitat amount, inner CV)     vs A(log):    -19.3  folds beating A(log): 2/10
+    HA* picks most common d = 11.25 (4/10)
+  [states, 4 folds; gains vs A_ecoscape (log)]
+    HA* (habitat amount, inner CV)     vs A(log):     +2.4  folds beating A(log): 2/4
+    B* (network, smoothed inner CV)    vs A(log):    -50.7  folds beating A(log): 3/4
+    B default                          vs A(log):    -64.0  folds beating A(log): 2/4
+    B* + HA*                           vs A(log):    -76.5  folds beating A(log): 3/4
+    HA* picks most common d = 11.25 (4/4)
+pilwoo: n=9591; habitat-amount scales d = ['2.625', '5.25', '10.5', '42']
+  [spatial blocks, 10 folds; gains vs A_ecoscape (log)]
+    B* (network, smoothed inner CV)    vs A(log):    +67.7  folds beating A(log): 10/10
+    B* + HA*                           vs A(log):    +67.7  folds beating A(log): 10/10
+    HA* (habitat amount, inner CV)     vs A(log):    +62.9  folds beating A(log): 10/10
+    B default                          vs A(log):    +36.3  folds beating A(log): 8/10
+    HA* picks most common d = 2.625 (10/10)
+  [states, 35 folds; gains vs A_ecoscape (log)]
+    B* (network, smoothed inner CV)    vs A(log):    +78.0  folds beating A(log): 25/35
+    HA* (habitat amount, inner CV)     vs A(log):    +64.7  folds beating A(log): 23/35
+    B* + HA*                           vs A(log):    +60.8  folds beating A(log): 24/35
+    B default                          vs A(log):    +60.0  folds beating A(log): 18/35
+    HA* picks most common d = 2.625 (35/35)
+stejay: n=2308; habitat-amount scales d = ['5.5', '11', '22']
+  [spatial blocks, 10 folds; gains vs A_ecoscape (log)]
+    B* + HA*                           vs A(log):    +13.0  folds beating A(log): 6/10
+    B default                          vs A(log):     +4.5  folds beating A(log): 6/10
+    B* (network, smoothed inner CV)    vs A(log):     +3.7  folds beating A(log): 8/10
+    HA* (habitat amount, inner CV)     vs A(log):     -2.6  folds beating A(log): 3/10
+    HA* picks most common d = 5.5 (10/10)
+  [states, 11 folds; gains vs A_ecoscape (log)]
+    B* + HA*                           vs A(log):    +15.4  folds beating A(log): 7/11
+    B default                          vs A(log):    +13.3  folds beating A(log): 7/11
+    B* (network, smoothed inner CV)    vs A(log):    +10.1  folds beating A(log): 9/11
+    HA* (habitat amount, inner CV)     vs A(log):    -30.1  folds beating A(log): 3/11
+    HA* picks most common d = 5.5 (10/11)

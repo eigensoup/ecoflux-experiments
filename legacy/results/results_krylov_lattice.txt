@@ -1,0 +1,5 @@
+# d, closed-form rate t*d, fitted decay rate*d, bound holds, smallest m for eps = 1e-4 / 1e-6, (d/2) ln(1/eps)
+d=  4  t*d=2.140  fitted*d=2.140  bound holds=True  m(1e-4)=18  m(1e-6)=26  (d/2)ln: 18.4 / 27.6
+d=  8  t*d=2.083  fitted*d=2.083  bound holds=True  m(1e-4)=36  m(1e-6)=53  (d/2)ln: 36.8 / 55.3
+d= 16  t*d=2.071  fitted*d=2.070  bound holds=True  m(1e-4)=71  m(1e-6)=107  (d/2)ln: 73.7 / 110.5
+d= 32  t*d=2.068  fitted*d=2.067  bound holds=True  m(1e-4)=143  m(1e-6)=214  (d/2)ln: 147.4 / 221.0

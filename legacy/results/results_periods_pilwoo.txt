@@ -1,0 +1,94 @@
+# pilwoo: continental rasters (14859, 17666), loaded 2 s
+  BBS: 4097 routes run in (2012, 2018), 3840 in (2019, 2025); counts read 18 s
+  2881 routes with habitat within 20 km of the start; discs 23 s
+
+## 1. Scale sweep, (2012, 2018), 2726 routes, spatial blocks; gain over effort only
+ response start: detections on 367 routes
+  start, radius 1 km
+    pick          +50.8   beats effort 10/10
+    pick + ha     +50.4   beats effort 10/10
+    ha            +50.3   beats effort 10/10
+  start, radius 2 km
+    pick          +49.8   beats effort 10/10
+    pick + ha     +49.4   beats effort 10/10
+    ha            +48.3   beats effort 10/10
+  start, radius 3.5 km
+    pick          +45.1   beats effort 10/10
+    ha            +44.4   beats effort 10/10
+    pick + ha     +44.2   beats effort 10/10
+  start, radius 5 km
+    pick          +42.6   beats effort 10/10
+    ha            +42.1   beats effort 10/10
+    pick + ha     +41.9   beats effort 10/10
+  start, radius 10 km
+    pick          +37.0   beats effort 10/10
+    ha            +37.0   beats effort 10/10
+    pick + ha     +36.3   beats effort 10/10
+  start, radius 20 km
+    ha            +31.6   beats effort 10/10
+    pick + ha     +31.4   beats effort 10/10
+    pick          +30.9   beats effort 10/10
+  start, radius 40 km
+    pick + ha     +26.9   beats effort 8/10
+    ha            +26.5   beats effort 8/10
+    pick          +25.5   beats effort 8/10
+ response route: detections on 2116 routes
+  route, radius 1 km
+    ha           +277.7   beats effort 10/10
+    pick + ha    +277.5   beats effort 10/10
+    pick         +258.1   beats effort 10/10
+  route, radius 2 km
+    ha           +290.4   beats effort 10/10
+    pick + ha    +289.4   beats effort 10/10
+    pick         +283.6   beats effort 10/10
+  route, radius 3.5 km
+    ha           +292.0   beats effort 10/10
+    pick + ha    +291.0   beats effort 10/10
+    pick         +289.7   beats effort 10/10
+  route, radius 5 km
+    ha           +292.4   beats effort 10/10
+    pick         +292.1   beats effort 10/10
+    pick + ha    +291.7   beats effort 10/10
+  route, radius 10 km
+    pick         +276.5   beats effort 10/10
+    pick + ha    +276.3   beats effort 10/10
+    ha           +276.3   beats effort 10/10
+  route, radius 20 km
+    ha           +249.2   beats effort 10/10
+    pick + ha    +248.2   beats effort 10/10
+    pick         +242.9   beats effort 10/10
+  route, radius 40 km
+    pick + ha    +204.1   beats effort 10/10
+    ha           +201.7   beats effort 10/10
+    pick         +192.7   beats effort 10/10
+  sweep done 29 s
+
+## 2-3. 2381 routes run in both (2012, 2018) and (2019, 2025)
+ response start, radius 3.5 km: detections on 331 routes in P1, 310 in P2; count per run P1 0.040, P2 0.046
+  [start] fit (2012, 2018) -> score (2019, 2025): held-out P2 log-lik gain over effort only
+    pick          +24.4
+    ha            +26.0
+    pick + ha     +21.6
+  [start] fit (2019, 2025) -> score (2019, 2025) (same period): held-out P2 log-lik gain over effort only
+    pick          +27.8
+    ha            +28.8
+    pick + ha     +27.3
+  [start] population change: P2 counts, effort + P1 abundance, spatial blocks; gain over that
+    ha            +23.4   beats effort 10/10
+    pick + ha     +22.6   beats effort 9/10
+    pick          +22.5   beats effort 10/10
+ response route, radius 20 km: detections on 1883 routes in P1, 1885 in P2; count per run P1 1.502, P2 1.696
+  [route] fit (2012, 2018) -> score (2019, 2025): held-out P2 log-lik gain over effort only
+    pick         +171.7
+    ha           +180.4
+    pick + ha    +180.9
+  [route] fit (2019, 2025) -> score (2019, 2025) (same period): held-out P2 log-lik gain over effort only
+    pick         +187.1
+    ha           +194.9
+    pick + ha    +196.3
+  [route] population change: P2 counts, effort + P1 abundance, spatial blocks; gain over that
+    pick + ha    +117.8   beats effort 10/10
+    ha           +102.6   beats effort 8/10
+    pick          +93.2   beats effort 8/10
+
+pilwoo done, 32 s

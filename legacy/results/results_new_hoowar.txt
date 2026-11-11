@@ -1,0 +1,59 @@
+# hoowar: Hooded Warbler, AOU 6840; grid 7513x7883 = 59M px; counts read 17 s
+  range: 712 routes with P0 detections, +100 km; 11317332 habitat px, 17 s
+  solves at d 2.625 done, 45 s
+  solves at d 5.5 done, 83 s
+  solves at d 11.25 done, 138 s
+  solves at d 22.5 done, 257 s
+
+  P0 (2000, 2011) selection: 1252 routes, detections on 621; route response, spatial blocks
+    net t0.25 d5.5       +101.1   beats effort 9/10
+    net t0.5 d2.625       +97.6   beats effort 9/10
+    net t0.25 d2.625      +96.7   beats effort 9/10
+    net t1 d2.625         +96.0   beats effort 9/10
+    net t0.5 d5.5         +95.5   beats effort 9/10
+    ha d22.5              +94.7   beats effort 9/10
+    ha d11.25             +93.5   beats effort 9/10
+    ha d5.5               +92.5   beats effort 9/10
+    net t0.25 d11.25      +92.5   beats effort 9/10
+    ha d2.625             +92.0   beats effort 9/10
+    net t2 d2.625         +90.6   beats effort 9/10
+    net t1 d5.5           +86.0   beats effort 9/10
+    net t0.5 d11.25       +81.6   beats effort 9/10
+    net t0.25 d22.5       +79.9   beats effort 9/10
+    net t2 d5.5           +74.7   beats effort 9/10
+    net t1 d11.25         +70.5   beats effort 9/10
+    net t0.5 d22.5        +70.0   beats effort 8/10
+    net t1 d22.5          +61.0   beats effort 8/10
+    net t2 d11.25         +60.2   beats effort 8/10
+    net t2 d22.5          +52.8   beats effort 8/10
+  frozen: network net t0.25 d5.5, habitat amount ha d22.5
+
+  P1 (2012, 2018), start response: 1228 routes, detections on 178; gain over effort only (effort only: D2 0.028  rho -0.061  AUC 0.496)
+    forest + network      +42.1   beats effort 9/10   D2 0.137  rho 0.256  AUC 0.709
+    network + ha          +41.1   beats effort 9/10   D2 0.160  rho 0.249  AUC 0.704
+    network               +40.2   beats effort 9/10   D2 0.158  rho 0.245  AUC 0.701
+    forest                +34.7   beats effort 9/10   D2 0.141  rho 0.224  AUC 0.684
+    habitat amount        +34.0   beats effort 9/10   D2 0.142  rho 0.226  AUC 0.686
+
+  P1 (2012, 2018), route response: 1228 routes, detections on 601; gain over effort only (effort only: D2 0.042  rho -0.126  AUC 0.497)
+    network              +105.9   beats effort 9/10   D2 0.179  rho 0.426  AUC 0.751
+    forest + network     +105.4   beats effort 9/10   D2 0.160  rho 0.425  AUC 0.749
+    network + ha         +104.4   beats effort 9/10   D2 0.169  rho 0.424  AUC 0.750
+    habitat amount       +102.8   beats effort 9/10   D2 0.193  rho 0.420  AUC 0.752
+    forest                +98.4   beats effort 9/10   D2 0.197  rho 0.418  AUC 0.751
+
+  P2 (2019, 2025), start response: 1161 routes, detections on 161; gain over effort only (effort only: D2 0.015  rho -0.101  AUC 0.462)
+    forest + network      +50.4   beats effort 10/10   D2 0.154  rho 0.256  AUC 0.717
+    network + ha          +49.5   beats effort 10/10   D2 0.190  rho 0.251  AUC 0.717
+    network               +48.3   beats effort 9/10   D2 0.187  rho 0.245  AUC 0.710
+    habitat amount        +42.4   beats effort 9/10   D2 0.167  rho 0.222  AUC 0.691
+    forest                +41.8   beats effort 9/10   D2 0.163  rho 0.220  AUC 0.693
+
+  P2 (2019, 2025), route response: 1161 routes, detections on 549; gain over effort only (effort only: D2 0.036  rho -0.173  AUC 0.503)
+    forest + network     +117.8   beats effort 9/10   D2 0.164  rho 0.426  AUC 0.741
+    network              +117.0   beats effort 9/10   D2 0.185  rho 0.424  AUC 0.741
+    network + ha         +116.3   beats effort 9/10   D2 0.172  rho 0.425  AUC 0.740
+    habitat amount       +111.4   beats effort 8/10   D2 0.197  rho 0.415  AUC 0.741
+    forest               +109.7   beats effort 8/10   D2 0.200  rho 0.414  AUC 0.739
+
+hoowar done, 264 s

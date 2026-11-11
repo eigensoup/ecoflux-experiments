@@ -1,0 +1,13 @@
+# pilwoo US-NC shape=(1597, 3251) d=42 q=8.50e-04 device=mps eps=0.0001
+reference: 357 iterations, certified 1.0e-10, 25.2s (cpu float64)
+
+[1] certified CG: 180 sweeps (guarantee 241), 5.85s, certified rel. error 4.19e-04, true 9.79e-06
+[1b] refined, scale 1.0: 2 refinement steps, 224 float32 sweeps, 7.24s, certified 5.50e-06, true 3.64e-07 (float64-only CG: 357 sweeps to 1e-10)
+[1b] refined, scale 2.0: 2 refinement steps, 318 float32 sweeps, 10.37s, certified 2.16e-06, true 5.01e-08 (float64-only CG: 431 sweeps to 1e-10)
+
+[2] multi-shift: 240 sweeps, 8.98s for 3 scales; separate: 527 sweeps, 15.29s
+    scale 0.5: certified 1.25e-04 (separate 1.21e-04), multi vs separate 9.6e-06
+    scale 1.0: certified 4.41e-04 (separate 4.19e-04), multi vs separate 2.1e-05
+    scale 2.0: certified 1.88e-03 (separate 1.88e-03), multi vs separate 7.4e-06
+
+[3] tiling: 32 tiles of 400px with certified border 412px (9.8 d), 12.3s sequential; rel. error 5.30e-06, max pixel error / max 1.14e-05

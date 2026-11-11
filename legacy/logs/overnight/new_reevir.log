@@ -1,0 +1,60 @@
+terrain (7513, 7883), 0 s
+# reevir: Red-eyed Vireo, AOU 6240; grid 7513x7883 = 59M px; counts read 15 s
+  range: 2518 routes with P0 detections, +100 km; 18528536 habitat px, 16 s
+  solves at d 2.625 done, 36 s
+  solves at d 5.5 done, 68 s
+  solves at d 11.25 done, 117 s
+  solves at d 22.5 done, 197 s
+
+  P0 (2000, 2011) selection: 1484 routes, detections on 1434; route response, spatial blocks
+    net t0.25 d22.5      +493.7   beats effort 10/10
+    net t0.25 d11.25     +493.0   beats effort 10/10
+    net t0.5 d11.25      +491.7   beats effort 10/10
+    net t1 d11.25        +486.8   beats effort 10/10
+    net t0.5 d22.5       +485.6   beats effort 10/10
+    net t2 d5.5          +485.4   beats effort 10/10
+    net t1 d5.5          +484.8   beats effort 10/10
+    net t0.5 d5.5        +481.0   beats effort 10/10
+    net t2 d11.25        +480.0   beats effort 10/10
+    net t1 d22.5         +476.3   beats effort 10/10
+    net t0.25 d5.5       +474.2   beats effort 10/10
+    net t2 d2.625        +469.5   beats effort 10/10
+    net t2 d22.5         +466.8   beats effort 10/10
+    net t1 d2.625        +463.5   beats effort 10/10
+    net t0.5 d2.625      +456.8   beats effort 10/10
+    net t0.25 d2.625     +450.7   beats effort 10/10
+    ha d2.625            +438.8   beats effort 10/10
+    ha d5.5              +438.7   beats effort 10/10
+    ha d11.25            +438.3   beats effort 10/10
+    ha d22.5             +438.2   beats effort 10/10
+  frozen: network net t0.25 d22.5, habitat amount ha d2.625
+
+  P1 (2012, 2018), start response: 1459 routes, detections on 859; gain over effort only
+    network + ha         +335.9   beats effort 10/10
+    forest + network     +335.3   beats effort 10/10
+    network              +329.4   beats effort 10/10
+    habitat amount       +321.1   beats effort 10/10
+    forest               +318.5   beats effort 10/10
+
+  P1 (2012, 2018), route response: 1459 routes, detections on 1385; gain over effort only
+    network              +430.0   beats effort 10/10
+    forest + network     +426.6   beats effort 10/10
+    network + ha         +426.6   beats effort 10/10
+    forest               +373.7   beats effort 10/10
+    habitat amount       +373.6   beats effort 10/10
+
+  P2 (2019, 2025), start response: 1376 routes, detections on 854; gain over effort only
+    network + ha         +350.5   beats effort 10/10
+    forest + network     +350.3   beats effort 10/10
+    network              +343.5   beats effort 10/10
+    habitat amount       +335.8   beats effort 10/10
+    forest               +334.6   beats effort 10/10
+
+  P2 (2019, 2025), route response: 1376 routes, detections on 1313; gain over effort only
+    network              +448.8   beats effort 10/10
+    forest + network     +441.6   beats effort 10/10
+    network + ha         +441.5   beats effort 10/10
+    forest               +379.7   beats effort 9/10
+    habitat amount       +379.6   beats effort 9/10
+
+reevir done, 203 s

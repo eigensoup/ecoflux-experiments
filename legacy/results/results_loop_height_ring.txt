@@ -1,0 +1,5 @@
+m=5 laps=1: H=48 Lambda=2 K=11  H/(K*Lambda)=2.18  H/(K*(Lambda+1))=1.45
+m=10 laps=1: H=88 Lambda=2 K=21  H/(K*Lambda)=2.10  H/(K*(Lambda+1))=1.40
+m=10 laps=3: H=264 Lambda=2 K=63  H/(K*Lambda)=2.10  H/(K*(Lambda+1))=1.40
+m=50 laps=2: H=816 Lambda=2 K=202  H/(K*Lambda)=2.02  H/(K*(Lambda+1))=1.35
+m=200 laps=5: H=8040 Lambda=2 K=2005  H/(K*Lambda)=2.00  H/(K*(Lambda+1))=1.34

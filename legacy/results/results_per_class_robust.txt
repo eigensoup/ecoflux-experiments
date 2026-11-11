@@ -1,0 +1,26 @@
+  solved full fit
+  solved identified groups only
+  solved artificial only
+  solved other only
+  solved shrubland only
+  pilwoo BBS routes (1483)
+    [spatial blocks, 10 folds; held-out log-lik gain over effort only]
+      full fit                           +242.4   folds beating effort 10/10   beating EcoScape 10/10
+      identified groups only             +221.3   folds beating effort 10/10   beating EcoScape 10/10
+      artificial only                    +201.9   folds beating effort 9/10   beating EcoScape 9/10
+      shrubland only                     +172.4   folds beating effort 9/10   beating EcoScape 10/10
+      other only                         +172.4   folds beating effort 10/10   beating EcoScape 10/10
+      habitat amount                     +171.7   folds beating effort 9/10   beating EcoScape 10/10
+      network pick + habitat amount      +170.5   folds beating effort 9/10   beating EcoScape 10/10
+      network eBird pick                 +166.9   folds beating effort 9/10   beating EcoScape 10/10
+      EcoScape                           +144.2   folds beating effort 9/10   beating EcoScape 0/10
+    [states, 35 folds; held-out log-lik gain over effort only]
+      full fit                           +230.3   folds beating effort 28/35   beating EcoScape 32/35
+      identified groups only             +199.8   folds beating effort 29/35   beating EcoScape 32/35
+      artificial only                    +174.1   folds beating effort 29/35   beating EcoScape 29/35
+      other only                         +161.0   folds beating effort 27/35   beating EcoScape 29/35
+      shrubland only                     +160.1   folds beating effort 27/35   beating EcoScape 30/35
+      habitat amount                     +159.1   folds beating effort 28/35   beating EcoScape 27/35
+      network pick + habitat amount      +156.0   folds beating effort 28/35   beating EcoScape 25/35
+      network eBird pick                 +154.7   folds beating effort 27/35   beating EcoScape 28/35
+      EcoScape                           +129.5   folds beating effort 27/35   beating EcoScape 0/35

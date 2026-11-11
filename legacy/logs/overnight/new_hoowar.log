@@ -1,0 +1,60 @@
+terrain (7513, 7883), 0 s
+# hoowar: Hooded Warbler, AOU 6840; grid 7513x7883 = 59M px; counts read 15 s
+  range: 712 routes with P0 detections, +100 km; 11317332 habitat px, 16 s
+  solves at d 2.625 done, 36 s
+  solves at d 5.5 done, 66 s
+  solves at d 11.25 done, 116 s
+  solves at d 22.5 done, 196 s
+
+  P0 (2000, 2011) selection: 1252 routes, detections on 621; route response, spatial blocks
+    net t0.25 d5.5       +101.1   beats effort 9/10
+    net t0.5 d2.625       +97.6   beats effort 9/10
+    net t0.25 d2.625      +96.7   beats effort 9/10
+    net t1 d2.625         +96.0   beats effort 9/10
+    net t0.5 d5.5         +95.5   beats effort 9/10
+    ha d22.5              +94.7   beats effort 9/10
+    ha d11.25             +93.5   beats effort 9/10
+    ha d5.5               +92.5   beats effort 9/10
+    net t0.25 d11.25      +92.5   beats effort 9/10
+    ha d2.625             +92.0   beats effort 9/10
+    net t2 d2.625         +90.6   beats effort 9/10
+    net t1 d5.5           +86.0   beats effort 9/10
+    net t0.5 d11.25       +81.6   beats effort 9/10
+    net t0.25 d22.5       +79.9   beats effort 9/10
+    net t2 d5.5           +74.7   beats effort 9/10
+    net t1 d11.25         +70.5   beats effort 9/10
+    net t0.5 d22.5        +70.0   beats effort 8/10
+    net t1 d22.5          +61.0   beats effort 8/10
+    net t2 d11.25         +60.2   beats effort 8/10
+    net t2 d22.5          +52.8   beats effort 8/10
+  frozen: network net t0.25 d5.5, habitat amount ha d22.5
+
+  P1 (2012, 2018), start response: 1228 routes, detections on 178; gain over effort only
+    forest + network      +42.1   beats effort 9/10
+    network + ha          +41.1   beats effort 9/10
+    network               +40.2   beats effort 9/10
+    forest                +34.7   beats effort 9/10
+    habitat amount        +34.0   beats effort 9/10
+
+  P1 (2012, 2018), route response: 1228 routes, detections on 601; gain over effort only
+    network              +105.9   beats effort 9/10
+    forest + network     +105.4   beats effort 9/10
+    network + ha         +104.4   beats effort 9/10
+    habitat amount       +102.8   beats effort 9/10
+    forest                +98.4   beats effort 9/10
+
+  P2 (2019, 2025), start response: 1161 routes, detections on 161; gain over effort only
+    forest + network      +50.4   beats effort 10/10
+    network + ha          +49.5   beats effort 10/10
+    network               +48.3   beats effort 9/10
+    habitat amount        +42.4   beats effort 9/10
+    forest                +41.8   beats effort 9/10
+
+  P2 (2019, 2025), route response: 1161 routes, detections on 549; gain over effort only
+    forest + network     +117.8   beats effort 9/10
+    network              +117.0   beats effort 9/10
+    network + ha         +116.3   beats effort 9/10
+    habitat amount       +111.4   beats effort 8/10
+    forest               +109.7   beats effort 8/10
+
+hoowar done, 199 s

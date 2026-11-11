@@ -1,0 +1,16 @@
+# acowoo: killed walk at the eBird pick theta 0.0625, d 180 (q 0.0000); 21 mean-field configurations; device mps
+Traceback (most recent call last):
+  File "/Users/eigensoup/Academics/ecoscape-qs/numerics/exp_nl_species.py", line 235, in <module>
+    main()
+    ~~~~^^
+  File "/Users/eigensoup/Academics/ecoscape-qs/numerics/exp_nl_species.py", line 131, in main
+    out = mean_field(Model(p=p, h=h, q=q, s=s, K=K, C=C), device=DEVICE, dtype=DTYPE,
+          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     tail=TAIL).settled[0]
+                     ^^^^^^^^^^
+  File "/Users/eigensoup/Academics/ecoscape-qs/numerics/ecoqs/nonlinear.py", line 190, in mean_field
+    while steps < max_steps and float(n.sum()) > tail * start:
+                                ~~~~~^^^^^^^^^
+KeyboardInterrupt
+error: Failed to get PID of child process
+  Caused by: ESRCH: No such process

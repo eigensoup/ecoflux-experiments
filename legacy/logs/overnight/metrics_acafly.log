@@ -1,0 +1,60 @@
+terrain (7513, 7883), 0 s
+# acafly: Acadian Flycatcher, AOU 4650; grid 7513x7883 = 59M px; counts read 15 s
+  range: 950 routes with P0 detections, +100 km; 11760131 habitat px, 16 s
+  solves at d 2.625 done, 37 s
+  solves at d 5.5 done, 69 s
+  solves at d 11.25 done, 119 s
+  solves at d 22.5 done, 200 s
+
+  P0 (2000, 2011) selection: 1291 routes, detections on 821; route response, spatial blocks
+    ha d2.625            +107.6   beats effort 10/10
+    ha d5.5              +107.5   beats effort 10/10
+    ha d11.25            +107.0   beats effort 10/10
+    ha d22.5             +105.8   beats effort 10/10
+    net t0.25 d2.625     +105.5   beats effort 10/10
+    net t0.5 d2.625      +103.8   beats effort 10/10
+    net t1 d2.625        +101.5   beats effort 10/10
+    net t2 d2.625         +98.6   beats effort 10/10
+    net t0.25 d5.5        +98.5   beats effort 10/10
+    net t0.5 d5.5         +94.4   beats effort 10/10
+    net t1 d5.5           +89.9   beats effort 10/10
+    net t0.25 d11.25      +87.5   beats effort 10/10
+    net t2 d5.5           +85.3   beats effort 10/10
+    net t0.5 d11.25       +82.7   beats effort 10/10
+    net t1 d11.25         +78.0   beats effort 10/10
+    net t0.25 d22.5       +77.8   beats effort 10/10
+    net t0.5 d22.5        +73.9   beats effort 10/10
+    net t2 d11.25         +73.7   beats effort 10/10
+    net t1 d22.5          +70.3   beats effort 10/10
+    net t2 d22.5          +66.8   beats effort 10/10
+  frozen: network net t0.25 d2.625, habitat amount ha d2.625
+
+  P1 (2012, 2018), start response: 1274 routes, detections on 252; gain over effort only (effort only: D2 0.045  rho -0.007  AUC 0.532)
+    habitat amount        +52.5   beats effort 10/10   D2 0.161  rho 0.246  AUC 0.700
+    network               +52.4   beats effort 10/10   D2 0.160  rho 0.248  AUC 0.701
+    forest                +52.2   beats effort 10/10   D2 0.161  rho 0.247  AUC 0.700
+    network + ha          +49.8   beats effort 9/10   D2 0.155  rho 0.247  AUC 0.700
+    forest + network      +48.7   beats effort 9/10   D2 0.154  rho 0.247  AUC 0.700
+
+  P1 (2012, 2018), route response: 1274 routes, detections on 785; gain over effort only (effort only: D2 0.082  rho -0.057  AUC 0.510)
+    forest + network     +101.0   beats effort 9/10   D2 0.188  rho 0.302  AUC 0.655
+    network + ha         +101.0   beats effort 9/10   D2 0.188  rho 0.301  AUC 0.655
+    habitat amount        +95.7   beats effort 9/10   D2 0.172  rho 0.304  AUC 0.652
+    forest                +95.7   beats effort 9/10   D2 0.172  rho 0.304  AUC 0.652
+    network               +92.7   beats effort 9/10   D2 0.168  rho 0.303  AUC 0.651
+
+  P2 (2019, 2025), start response: 1205 routes, detections on 250; gain over effort only (effort only: D2 0.037  rho 0.018  AUC 0.563)
+    forest                +53.9   beats effort 9/10   D2 0.150  rho 0.281  AUC 0.713
+    habitat amount        +53.8   beats effort 9/10   D2 0.149  rho 0.281  AUC 0.713
+    network               +53.7   beats effort 10/10   D2 0.148  rho 0.281  AUC 0.713
+    network + ha          +49.1   beats effort 9/10   D2 0.142  rho 0.275  AUC 0.709
+    forest + network      +43.6   beats effort 9/10   D2 0.136  rho 0.274  AUC 0.707
+
+  P2 (2019, 2025), route response: 1205 routes, detections on 751; gain over effort only (effort only: D2 0.078  rho -0.093  AUC 0.519)
+    network + ha         +106.6   beats effort 9/10   D2 0.194  rho 0.315  AUC 0.650
+    forest + network     +106.4   beats effort 9/10   D2 0.194  rho 0.315  AUC 0.650
+    habitat amount       +103.8   beats effort 10/10   D2 0.184  rho 0.319  AUC 0.646
+    forest               +103.7   beats effort 10/10   D2 0.184  rho 0.319  AUC 0.646
+    network              +101.2   beats effort 10/10   D2 0.181  rho 0.317  AUC 0.645
+
+acafly done, 205 s
