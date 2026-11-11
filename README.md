@@ -3,8 +3,8 @@
 Numerical experiments for [ecoflux](https://github.com/eigensoup/ecoflux): validating the killed
 electrical network against EcoScape, Omniscape, eBird and the Breeding Bird Survey, plus solver,
 walker and theory checks. The proofs are in
-[ecoflux-proofs](https://github.com/eigensoup/ecoflux-proofs). The LaTeX note that reports these
-results is in `~/Academics/ecoscape-qs/tex`.
+[ecoflux-proofs](https://github.com/eigensoup/ecoflux-proofs), and the paper in
+[ecoflux-paper](https://github.com/eigensoup/ecoflux-paper).
 
 Experiments are run and inspected with the `efx` CLI (from ecoflux). Inputs come from
 `efx data`, and every run is recorded in the data root, never in this checkout.
@@ -70,7 +70,6 @@ terminal closing. Steps run with `nice 15`, 4 BLAS threads and capped MPS memory
 `legacy/results/` holds the result files and `legacy/logs/` the queue logs from before this
 repository existed (when the scripts lived in `ecoscape-qs/numerics` and wrote next to
 themselves). `legacy/runners/` holds the old queue scripts; their jobs are now registry entries.
-The note cites the legacy files by name.
 
 ## Pending runs
 
