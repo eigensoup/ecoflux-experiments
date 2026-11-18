@@ -296,6 +296,20 @@ keep_going = true
 [[experiment.then]]
 script = "scripts/summarize_layers.py"
 args = ["{data:ecoscape-qs-derived}/layers", "{species}"]
+
+[[experiment]]
+name = "bbs-layers"
+description = "C: BBS accuracy on the 50-species layers (network on both transmission tables vs habitat amount vs habitat fraction; select 2000-2011, test 2012-2018, 2019-2025)"
+script = "scripts/exp_bbs_layers.py"
+args = ["{data:ecoscape-qs-derived}/layers", "{BBS}", "{repo}/species/species.csv", "{species}"]
+params = { species = "wrenti", thetas = "0.25,0.5,1,2,4", ds = "2.625,5.5,11.25,22.5,45", coarsen = "1" }
+foreach = ["species"]
+env = { THETAS = "{thetas}", DS = "{ds}", COARSEN = "{coarsen}" }
+timeout = "3h"
+cooldown = "2m"
+keep_going = true
+nice = 19
+inputs = ["bbs-routes"]
 stdout = "results_layers.txt"
 
 [[experiment]]
