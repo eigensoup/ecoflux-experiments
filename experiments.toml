@@ -219,6 +219,86 @@ args = ["{CONFORM}"]
 # Solvers, walkers and theory checks
 
 [[experiment]]
+name = "speed-published"
+description = "Wall-clock solve time on EcoScape's timed rasters vs its published EcoScape and Omniscape times"
+script = "scripts/exp_speed_published.py"
+args = ["{CONFORM}"]
+stdout = "results_speed_published.txt"
+
+[[experiment]]
+name = "speed-ecoscape"
+description = "EcoScape 0.2.3 timed on this machine on the speed-published rasters (env: envs/ecoscape/setup.sh)"
+script = "scripts/exp_speed_baselines.py"
+args = ["{CONFORM}", "ecoscape", "{cases}", "{device}"]
+params = { cases = "acowoo:US-CA:22,acowoo:US-CA:45,acowoo:US-CA:90,pilwoo:US-NC:21,pilwoo:US-NC:42,pilwoo:US-NC:84", device = "mps" }
+foreach = ["cases", "device"]
+timeout = "2h"
+cooldown = "1m"
+keep_going = true
+
+[[experiment]]
+name = "speed-omniscape"
+description = "Omniscape.jl timed on this machine on the speed-published rasters (env: envs/omniscape)"
+script = "scripts/exp_speed_baselines.py"
+args = ["{CONFORM}", "omniscape", "{cases}", "{threads}"]
+params = { cases = "acowoo:US-CA:22,acowoo:US-CA:45,acowoo:US-CA:90,pilwoo:US-NC:21,pilwoo:US-NC:42,pilwoo:US-NC:84", threads = "14" }
+foreach = ["cases", "threads"]
+timeout = "3h"
+cooldown = "2m"
+keep_going = true
+
+[[experiment]]
+name = "omniscape-check"
+description = "Omniscape here vs the archive's published map and time (default: acowoo US-OR, published 40.5 s)"
+script = "scripts/exp_speed_baselines.py"
+args = ["{CONFORM}", "omniscape", "{species}:{state}:{radius}", "{threads}"]
+params = { species = "acowoo", state = "US-OR", radius = "45", threads = "10" }
+timeout = "1h"
+
+[[experiment.then]]
+script = "scripts/check_omniscape_published.py"
+args = ["{CONFORM}", "{species}", "{state}", "{radius}", "{threads}"]
+stdout = "results_omniscape_check.txt"
+
+[[experiment]]
+name = "omniscape-all"
+description = "Omniscape on all 51 archive rasters at the published radius, each checked against the published map and time"
+script = "scripts/exp_speed_baselines.py"
+args = ["{CONFORM}", "omniscape", "{cases}", "{threads}"]
+params = { cases = "stejay:US-AZ:22,pilwoo:US-ND:42,acowoo:US-OR:45,stejay:US-NV:22,acowoo:US-NM:45,stejay:US-UT:22,acowoo:US-NV:45,stejay:US-WY:22,stejay:US-NM:22,stejay:US-CO:22,acowoo:US-AZ:45,stejay:US-CA:22,pilwoo:US-KS:42,stejay:US-MT:22,stejay:US-OR:22,stejay:US-WA:22,stejay:US-ID:22,pilwoo:US-MA:42,pilwoo:US-IA:42,pilwoo:US-VT:42,pilwoo:US-NH:42,acowoo:US-CA:45,pilwoo:US-OK:42,pilwoo:US-CA:42,pilwoo:US-IN:42,pilwoo:US-MT:42,pilwoo:US-FL:42,pilwoo:US-OR:42,pilwoo:US-OH:42,pilwoo:US-WA:42,pilwoo:US-SC:42,pilwoo:US-WI:42,pilwoo:US-PA:42,pilwoo:US-IL:42,pilwoo:US-ME:42,pilwoo:US-MS:42,pilwoo:US-AR:42,pilwoo:US-ID:42,pilwoo:US-AL:42,pilwoo:US-LA:42,pilwoo:US-MO:42,pilwoo:US-TN:42,pilwoo:US-WV:42,pilwoo:US-KY:42,pilwoo:US-TX:42,pilwoo:US-MN:42,pilwoo:US-NC:42,pilwoo:US-VA:42,pilwoo:US-GA:42,pilwoo:US-MI:42,pilwoo:US-NY:42", threads = "10" }
+foreach = ["cases"]
+timeout = "2h"
+cooldown = "30s"
+keep_going = true
+
+[[experiment.then]]
+script = "scripts/check_omniscape_published.py"
+args = ["{CONFORM}", "{cases}", "{threads}"]
+stdout = "results_omniscape_check.txt"
+
+[[experiment]]
+name = "speed-synthetic"
+description = "ecoflux time and iterations on synthetic landscapes over size and dispersal distance (scaling figure)"
+script = "scripts/exp_speed_synthetic.py"
+stdout = "results_speed_synthetic.tsv"
+
+[[experiment]]
+name = "layers"
+description = "EcoScape-style layers (range, land cover, habitat, IUCN resistance, refined transmission) for species/species.csv"
+script = "scripts/exp_layers.py"
+args = ["{repo}/species/species.csv", "{species}", "{data:iucn-habitat}/iucn_habitatclassification_composite_lvl2_ver004.tif", "{data:ecoscape-qs-derived}/layers"]
+params = { species = "acowoo,pilwoo,stejay,acafly,bawwar,blujay,btnwar,carchi,cerwar,dowwoo,eawpew,grcfly,haiwoo,hoowar,kenwar,louwat,ovenbi,rebwoo,reevir,scatan,tuftit,veery,wewwar,whbnut,woothr,yetvir,boboli,dickci,easmea,graspa,horlar,larbun,savspa,wesmea,brespa,brnthr,fiespa,prawar,sagthr,spotow,wrenti,yebcha,hamfly,herthr,mouchi,pygnut,towwar,westan,comyel,swaspa" }
+foreach = ["species"]
+timeout = "1h"
+cooldown = "10s"
+keep_going = true
+
+[[experiment.then]]
+script = "scripts/summarize_layers.py"
+args = ["{data:ecoscape-qs-derived}/layers", "{species}"]
+stdout = "results_layers.txt"
+
+[[experiment]]
 name = "e1"
 description = "E1: unbiasedness and variance of the split schemes"
 script = "scripts/exp_e1_variance.py"

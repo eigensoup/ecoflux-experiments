@@ -19,6 +19,27 @@ efx data fetch --all                      # inputs; some datasets need manual st
 uv run pytest -q tests
 ```
 
+## Baselines on this machine (EcoScape and Omniscape)
+
+`speed-ecoscape` and `speed-omniscape` time the two published methods here, on the rasters and
+settings of the EcoScape reproduction archive's own speed tests, for comparison with
+`speed-published` (ecoflux). Each runs in its own environment, which `scripts/exp_speed_baselines.py`
+launches:
+
+```sh
+brew install gdal juliaup && juliaup add 1.11 && juliaup default 1.11
+envs/ecoscape/setup.sh                                   # EcoScape 0.2.3 venv + requirements.lock
+julia --project=envs/omniscape -e 'using Pkg; Pkg.instantiate()'   # Omniscape 0.6.2, Manifest.toml
+efx exp run speed-ecoscape --set device=mps,cpu         # 6 cases x 2 devices
+efx exp run speed-omniscape --set threads=14            # 6 cases; the largest took ~1 h on 16 threads
+efx exp run speed-omniscape --set cases=pilwoo:US-NC:21 # one case, as a smoke test
+```
+
+EcoScape follows `Notebooks/Analysis/Speed_test.ipynb` (n = (2d+1)^2/36 simulations, tiles of 500,
+batches of 20); Omniscape follows `Notebooks/Omniscape/PrepareRuns.ipynb` (conductance =
+`transmission.tif`, block size 3) and is timed after a warm-up on a crop, so Julia compilation is
+excluded. Results go to `results_speed_<method>.tsv`, headed by the versions used.
+
 ## Running
 
 ```sh
@@ -73,22 +94,23 @@ themselves). `legacy/runners/` holds the old queue scripts; their jobs are now r
 
 ## Pending runs
 
-The follow-up queue deferred on 2026-11-10 (`legacy/runners/run_followup.sh`), as `efx exp` runs.
-Each run writes into its own `out/`, so the old "skip species that already have metrics" logic no
-longer applies: name the species explicitly.
+`queues/accuracy.sh` runs the pending accuracy work one job at a time at background priority
+(`taskpolicy -b queues/accuracy.sh`; progress with `efx exp runs`):
 
-```sh
-# 1. Metrics backfill (D2, rho, AUC) for species whose legacy results lack them (~40 min).
-efx exp run bbs-newspecies --set species=carchi,pilwoo,rebwoo,reevir,scatan,tuftit,wewwar,whbnut,woothr \
-    --note "metrics backfill"
-# 2. Extended grid for species whose frozen pick was on the grid edge (~1-2 h); pick the species
-#    from the legacy results (grep -lE "frozen: network net (t2 d|t[0-9.]+ d22\.5)|habitat amount ha d22\.5" legacy/results/results_new_*.txt).
-efx exp run bbs-newspecies --set species=<edge species> --set thetas=0.25,0.5,1,2,4 \
-    --set ds=2.625,5.5,11.25,22.5,45 --note "extended grid"
-# 3. Nonlinear settlement at low s (up to 2.5 h).
-efx exp run nl-species --set species=pilwoo,stejay --set s_values=0.005,0.01,0.02,0.05 --timeout 75m
-```
+1. `layers`: EcoScape-style inputs for the 50 species in `species/species.csv` (see
+   `envs/ecoscape/make_layers.py`). Needs the IUCN Red List token and eBird Status & Trends key in
+   the macOS Keychain (`security add-generic-password -a "$USER" -s iucn-redlist-api -w`, and
+   `-s ebird-st`). Built so far: acowoo, stejay (land cover only), pilwoo.
+2. `bbs-newspecies` metrics backfill (D2, rho, AUC) for 9 species.
+3. `bbs-newspecies` extended (theta, d) grid for the 13 species whose frozen pick was on the grid edge.
+4. `nl-species` nonlinear settlement at low s for pilwoo and stejay.
 
-Not queued: acowoo nonlinear (d = 180, q ≈ 5e-5: CG did not finish the first state in 14 min; it
+Done: `bbs-compare/20261117-161408` re-records the legacy `results_compare_*` (identical summary).
+
+Next to build: the 50-species accuracy experiment (killed network vs habitat amount vs EcoScape on
+the new layers, selected on BBS 2000-2011 and scored on 2012-2018 and 2019-2025, as in
+`exp_bbs_newspecies.py`), tested first on Wrentit.
+
+Not queued: acowoo nonlinear (d = 180, q ~ 5e-5: CG did not finish the first state in 14 min; it
 needs a looser tail tolerance or a different solver), and the absolute metrics in
 `exp_bbs_periods.py` and the continental experiments.
