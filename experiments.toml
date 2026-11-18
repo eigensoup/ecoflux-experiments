@@ -298,6 +298,31 @@ script = "scripts/summarize_layers.py"
 args = ["{data:ecoscape-qs-derived}/layers", "{species}"]
 
 [[experiment]]
+name = "ecoscape-paper-check"
+description = "Rerun EcoScape's paper configuration (Cv4: half-Cauchy, 1000 simulations, border 4d) on archive states; compare with the published repopulation and time it"
+script = "scripts/check_ecoscape_paper.py"
+args = ["{CONFORM}", "{case}", "mps"]
+params = { case = "stejay:US-WY:22,acowoo:US-OR:45,pilwoo:US-VT:42" }
+foreach = ["case"]
+timeout = "4h"
+cooldown = "2m"
+keep_going = true
+nice = 19
+
+[[experiment]]
+name = "ecoscape-new"
+description = "EcoScape (paper configuration, rerun) vs killed network on new species, state tiles from the 50-species layers, scored on BBS with bootstrap CIs"
+script = "scripts/exp_ecoscape_newspecies.py"
+args = ["{data:ecoscape-qs-derived}/layers", "{data:ecoscape-qs-derived}/ecoscape-new", "{BBS}", "{TIGER}", "{repo}/species/species.csv", "{c_run}", "{case}"]
+params = { case = "reevir:VT+NH", c_run = "/Users/eigensoup/Data/ecoflux-data/runs/bbs-layers/20261118-045443/out" }
+foreach = ["case"]
+timeout = "24h"
+cooldown = "2m"
+keep_going = true
+nice = 19
+inputs = ["bbs-routes", "tiger-states"]
+
+[[experiment]]
 name = "bbs-layers"
 description = "C: BBS accuracy on the 50-species layers (network on both transmission tables vs habitat amount vs habitat fraction; select 2000-2011, test 2012-2018, 2019-2025)"
 script = "scripts/exp_bbs_layers.py"

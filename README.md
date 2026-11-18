@@ -94,22 +94,34 @@ themselves). `legacy/runners/` holds the old queue scripts; their jobs are now r
 
 ## Pending runs
 
-`queues/accuracy.sh` runs the pending accuracy work one job at a time at background priority
-(`taskpolicy -b queues/accuracy.sh`; progress with `efx exp runs`):
+Done (2026-11-17/18, `queues/accuracy.sh`): `layers/20261117-203044` (50 species; stejay rebuilt in
+`layers/20261118-034639` after a stale empty land cover), `bbs-newspecies` metrics backfill and
+extended grid, `nl-species/20261118-021801` (low s: nonlinear = linear). `bbs-compare/20261117-161408`
+re-records the legacy `results_compare_*` (identical summary).
 
-1. `layers`: EcoScape-style inputs for the 50 species in `species/species.csv` (see
-   `envs/ecoscape/make_layers.py`). Needs the IUCN Red List token and eBird Status & Trends key in
-   the macOS Keychain (`security add-generic-password -a "$USER" -s iucn-redlist-api -w`, and
-   `-s ebird-st`). Built so far: acowoo, stejay (land cover only), pilwoo.
-2. `bbs-newspecies` metrics backfill (D2, rho, AUC) for 9 species.
-3. `bbs-newspecies` extended (theta, d) grid for the 13 species whose frozen pick was on the grid edge.
-4. `nl-species` nonlinear settlement at low s for pilwoo and stejay.
+Done: `bbs-layers/20261118-045443`, experiment C on all 50 species at 600 m (`--set coarsen=2`).
+`ecoscape-paper-check/20261118-132811`: the paper's Cv4 configuration rerun on stejay WY, acowoo OR
+and pilwoo VT matches the published rasters on habitat (Pearson 0.988-0.990, rel L1 0.016-0.049;
+compared on the grid intersection, since the published rasters are trimmed 100 px, not 4d).
 
-Done: `bbs-compare/20261117-161408` re-records the legacy `results_compare_*` (identical summary).
+Running: `ecoscape-new`, EcoScape (paper configuration, rerun) vs the killed network on 10 species
+x 3 states chosen by the fixed rule in `select_ecoscape_cases.py` (P0 detections only).
 
-Next to build: the 50-species accuracy experiment (killed network vs habitat amount vs EcoScape on
-the new layers, selected on BBS 2000-2011 and scored on 2012-2018 and 2019-2025, as in
-`exp_bbs_newspecies.py`), tested first on Wrentit.
+To redo: the speed charts, with fixed compute resources (quiet machine, pinned device and threads),
+so that timings are comparable across methods and runs.
+
+To add for experiment C (framing: the paper's claim is speed at matched accuracy, so these test
+parity, not superiority):
+
+1. Cluster bootstrap intervals (1-degree cells, as in `bbs-compare`) for each species' gains, plus a
+   pooled estimate across species, in a summary script that reads `bbs_cov_600m.csv` (no re-solves).
+2. EcoScape as an arm on a subset of small-range species, giving a direct non-inferiority comparison
+   of the network against EcoScape with the same inputs, with time to solution recorded as an outcome
+   (accuracy runs stay at nice 19; speed is measured separately when the machine is quiet).
+3. 300 m confirmation for the species with clear effects (reevir, ovenbi, haiwoo, hoowar, bawwar).
+4. A wider grid (theta > 4, d > 45) where picks land on the edge.
+5. Investigate why scatan differs between `bbs-newspecies` (forest land cover, eastern region) and
+   `bbs-layers` (own range and habitat).
 
 Not queued: acowoo nonlinear (d = 180, q ~ 5e-5: CG did not finish the first state in 14 min; it
 needs a looser tail tolerance or a different solver), and the absolute metrics in
