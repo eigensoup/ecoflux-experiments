@@ -17,6 +17,11 @@ For each species and state:
    and P2 = 2019-2025, held-out NB log-likelihood, D2, rho, AUC, 2000-resample block bootstrap of
    each arm's difference from EcoScape and from habitat fraction.
 
+With ``TRUNC_K`` set (e.g. ``20,40,80``), both network arms are also solved with CG stopped after
+k iterations (``network default k20`` ...), and the iterations of the production solve (rtol 1e-5)
+are logged, giving accuracy against cost in CG iterations; results go to
+``results_ecoscape_trunc_<sp>.txt``.
+
 Runs are resumable: tiles and EcoScape rasters already on disk are reused. Timings are recorded
 for information only; these runs are at background priority and are not speed measurements.
 
@@ -25,6 +30,7 @@ Usage: ``exp_ecoscape_newspecies.py <layers dir> <tiles root> <bbs dir> <tiger s
 """
 
 import csv
+import os
 import re
 import subprocess
 import sys
@@ -40,6 +46,9 @@ from ecoqs.arm_b import load_state
 from ecoqs.bbs import load_routes, runs, stop_counts
 from ecoqs.out import out_path, progress
 from ecoqs.validation import ECOSCAPE_DIR
+import torch
+
+from ecoqs.solvers import StencilOperator, conjugate_gradient
 from exp_bbs import visits, window_mean
 from exp_bbs_compare import read
 
@@ -50,6 +59,28 @@ C.PAIRS = {"network pick + ha": ("network eBird pick", "habitat amount"),
            "EcoScape + ha": ("EcoScape", "habitat amount")}
 C.SUMMARY = ("habitat fraction", "network default", "network eBird pick", "network pick + ha", "EcoScape",
              "EcoScape + ha")
+# Variants of the network solve: ("k20", 20, None) stops CG after 20 iterations, ("r1e-3", None, 1e-3) at rtol 1e-3.
+KS = [(f"k{k}", int(k), None) for k in os.environ.get("TRUNC_K", "").split(",") if k] + \
+     [(f"r{r}", None, float(r)) for r in os.environ.get("TRUNC_RTOL", "").split(",") if r]
+SEED = os.environ.get("ECOSCAPE_SEED")  # rerun EcoScape with this seed into Output/<ECOSCAPE_DIR>_seed<SEED>
+ES_DIR = ECOSCAPE_DIR + (f"_seed{SEED}" if SEED else "")
+TAG = "trunc" if os.environ.get("TRUNC_K") else "rtol" if KS else f"seed{SEED}" if SEED else "new"
+if KS:
+    C.SINGLE = ("habitat fraction", "EcoScape", "network default", "network eBird pick",
+                *(f"network {a} {v[0]}" for a in ("default", "eBird pick") for v in KS))
+    C.PAIRS = {}
+    C.SUMMARY = C.SINGLE
+
+
+def visits_k(p: np.ndarray, habitat: np.ndarray, d: float, k: int | None,
+             rtol: float = 1e-5) -> tuple[np.ndarray, int]:
+    """``visits`` with CG stopped after k iterations, else at ``rtol`` (production 1e-5); iterations."""
+    device = "mps" if torch.backends.mps.is_available() else "cpu"
+    dtype = torch.float32 if device == "mps" else torch.float64
+    op = StencilOperator(p, 1.5 / d**2, device=device, dtype=dtype)
+    phi, it = conjugate_gradient(op, habitat, rtol=rtol) if k is None else \
+        conjugate_gradient(op, habitat, rtol=0.0, max_iter=k)
+    return p * phi, it
 
 
 def frozen_pick(c_out: Path, sp: str) -> tuple[str, float, float, float]:
@@ -73,19 +104,36 @@ def permeability(sd: Path, table: str, theta: float, habitat: np.ndarray) -> np.
 
 
 def ecoscape(sd: Path, d: int, emit) -> None:
-    out = sd / "Output" / ECOSCAPE_DIR / "repopulation.tif"
+    out = sd / "Output" / ES_DIR / "repopulation.tif"
     if out.exists():
         emit(f"    EcoScape: reusing {out.relative_to(sd.parent.parent)}")
         return
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_suffix(".partial.tif")
     cmd = [ENV / ".venv/bin/python", "-u", ENV / "run_ecoscape_paper.py", sd / "habitat.tif", sd / "terrain.tif",
-           sd / "transmission_refined_1.csv", d, "mps", tmp]
+           sd / "transmission_refined_1.csv", d, "mps", tmp] + ([SEED] if SEED else [])
     res = subprocess.run([str(c) for c in cmd], capture_output=True, text=True)
     if res.returncode:
         raise RuntimeError(f"EcoScape failed on {sd}: {res.stderr[-2000:]}")
     tmp.rename(out)
     emit(f"    EcoScape (paper configuration, d {d}): {res.stdout.strip().splitlines()[-1]}")
+
+
+def write_routes(path: Path, rows) -> None:
+    """Per-route table for pooling (``pool_bbs.py``): counts and covariates over the stops valid in every arm,
+    as ``exp_bbs_compare.evaluate`` uses them (it also requires >= 40 valid stops and habitat on some stop)."""
+    with path.open("w", newline="") as fh:
+        wr = csv.writer(fh)
+        wr.writerow(["route", "state", "lat", "lng", "n_valid", "hab_max"] + [f"runs_{p}" for p in C.PERIODS]
+                    + [f"y_{p}" for p in C.PERIODS] + list(C.SINGLE))
+        for r, st, nruns, tot, per in rows:
+            valid = np.all([~np.isnan(v) for v in per.values()], axis=0)
+            if not valid.any():
+                continue
+            wr.writerow([r.rteno, st, r.lat, r.lng, int(valid.sum()), float(np.max(per["habitat fraction"][valid]))]
+                        + [nruns.get(p, "") for p in C.PERIODS]
+                        + [float(tot[p][valid].sum()) if p in tot else "" for p in C.PERIODS]
+                        + [float(np.mean(per[n][valid])) for n in C.SINGLE])
 
 
 def main() -> None:
@@ -96,7 +144,7 @@ def main() -> None:
     d = int(float(row["dispersal_px"]))  # the archive's int() of the HWI dispersal
     tab, th, d_pick, d_ha = frozen_pick(c_out, sp)
     lines: list[str] = []
-    out = out_path(f"results_ecoscape_new_{sp}.txt")
+    out = out_path(f"results_ecoscape_{TAG}_{sp}.txt")
 
     def emit(s: str) -> None:
         print(s, flush=True)
@@ -127,13 +175,27 @@ def main() -> None:
         ecoscape(sd, d, emit)
         te = time.time()
         p1, habitat, aff, crs = load_state(sd, 1.0)
-        surf = {"network default": visits(p1, habitat, float(d))}
         p_pick = permeability(sd, "transmission_refined_1.csv" if tab == "st" else "transmission_iucn.csv", th, habitat)
-        surf["network eBird pick"] = visits(p_pick, habitat, d_pick)
+        if KS:
+            surf, its = {}, {}
+            for name, pp, dd in (("default", p1, float(d)), ("eBird pick", p_pick, d_pick)):
+                ref, its[name] = visits_k(pp, habitat, dd, None)
+                surf[f"network {name}"] = ref
+                h = habitat > 0
+                parts = []
+                for tag, k, r in KS:
+                    v, it = visits_k(pp, habitat, dd, k, r if r else 1e-5)
+                    surf[f"network {name} {tag}"] = v
+                    err = float(np.linalg.norm(v[h] - ref[h]) / np.linalg.norm(ref[h]))
+                    parts.append(f"{tag}: {it} it, field error {err:.4f}")
+                emit(f"    {name}: production {its[name]} it; " + "; ".join(parts))
+        else:
+            surf = {"network default": visits(p1, habitat, float(d)),
+                    "network eBird pick": visits(p_pick, habitat, d_pick)}
         surf["habitat amount"] = visits(np.ones_like(p1), habitat, d_ha)
         surf["habitat fraction"] = habitat.astype(float)
-        a, aff_e, _ = read(sd / "Output" / ECOSCAPE_DIR / "repopulation.tif")
-        emit(f"    killed network: 3 solves in {time.time() - te:.0f} s (EcoScape step {te - ts:.0f} s)")
+        a, aff_e, _ = read(sd / "Output" / ES_DIR / "repopulation.tif")
+        emit(f"    killed network: {len(surf) - 2} solves in {time.time() - te:.0f} s (EcoScape step {te - ts:.0f} s)")
         for r in mine:
             ok = ~np.isnan(r.stops[:, 0])
             xs, ys = transform("EPSG:4326", crs, list(r.stops[ok, 0]), list(r.stops[ok, 1]))
@@ -147,6 +209,7 @@ def main() -> None:
             rows.append((r, f"US-{st}", {p: len(rr[p][r.rteno]) for p in tot}, tot, per))
         del surf, p1, p_pick, habitat, a
 
+    write_routes(out_path(f"routes_ecoscape_{TAG}_{sp}.csv"), rows)
     summary: list = []
     for p in C.PERIODS:
         try:

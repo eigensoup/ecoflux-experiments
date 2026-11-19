@@ -107,8 +107,19 @@ compared on the grid intersection, since the published rasters are trimmed 100 p
 Running: `ecoscape-new`, EcoScape (paper configuration, rerun) vs the killed network on 10 species
 x 3 states chosen by the fixed rule in `select_ecoscape_cases.py` (P0 detections only).
 
-To redo: the speed charts, with fixed compute resources (quiet machine, pinned device and threads),
-so that timings are comparable across methods and runs.
+Done: `ecoscape-new/20261118-134206` (network >= EcoScape in 17/20 species-periods, never
+significantly below) and `ecoscape-trunc/20261118-182745` (CG stopped at k = 80 is indistinguishable
+on BBS; k = 40 keeps the comparison; k = 20 gives negative iterates).
+
+Overnight 2026-11-18 (`queues/overnight.sh`, log `runs/overnight-20261118.log`):
+
+* speed with fixed compute resources (quiet machine, normal priority, ecoflux Metal and EcoScape mps
+  on the GPU, CPU methods at 10 threads = the P-cores): `speed-published` with an rtol sweep,
+  `speed-tiles` (EcoScape paper configuration vs ecoflux on ecoscape-new tiles), `speed-ecoscape`,
+  `speed-omniscape`, `speed-synthetic`;
+* accuracy at nice 19: `pooled-layers`, `ecoscape-new` rerun with per-route tables then
+  `pooled-ecoscape`, `ecoscape-rtol` (BBS at rtol 1e-3 to 1e-1), `ecoscape-seed` (EcoScape seed 2),
+  each pooled; `bbs-layers` at 300 m for reevir, ovenbi, haiwoo, hoowar, bawwar.
 
 To add for experiment C (framing: the paper's claim is speed at matched accuracy, so these test
 parity, not superiority):

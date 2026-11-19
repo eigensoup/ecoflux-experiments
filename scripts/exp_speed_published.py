@@ -34,16 +34,17 @@ PUBLISHED = [
 ]
 BACKENDS = ["metal", "cpu"]
 REPEATS = int(os.environ.get("REPEATS", "3"))
+RTOLS = os.environ.get("RTOLS", "1e-6").split(",")  # CG relative-residual tolerances (the accuracy knob)
 LINE = re.compile(r"(\d+) iterations, relative residual ([\d.e+-]+); read ([\d.]+) s, solve ([\d.]+) s")
 
 
-def solve(conform: Path, sp: str, st: str, d: float, backend: str) -> tuple[int, float, float]:
+def solve(conform: Path, sp: str, st: str, d: float, backend: str, rtol: str = "1e-6") -> tuple[int, float, float]:
     """One ecoflux solve; returns (iterations, relative residual, solve seconds)."""
     s = conform / sp / st
     out = out_path(f"visits_{sp}_{st}_d{d}_{backend}.tif")
     cmd = ["ecoflux", "solve", "--habitat", s / "habitat.tif", "--terrain", s / "terrain.tif",
            "--table", s / "transmission_refined_1.csv", "--theta", "1", "-d", str(d),
-           "--backend", backend, "-o", out]
+           "--backend", backend, "--rtol", rtol, "-o", out]
     text = subprocess.run([str(c) for c in cmd], check=True, capture_output=True, text=True)
     text = text.stdout + text.stderr
     m = LINE.search(text)
@@ -57,21 +58,22 @@ def main() -> None:
     version = subprocess.run(["ecoflux", "--version"], capture_output=True, text=True).stdout.strip()
     devices = subprocess.run(["ecoflux", "devices"], capture_output=True, text=True).stdout.strip()
     print(f"# {version}; devices: {devices.replace(chr(10), '; ')}")
-    print(f"# median of {REPEATS} solves (after one warm-up), tolerance 1e-6, theta = 1")
+    print(f"# median of {REPEATS} solves (after one warm-up), theta = 1, tolerances {', '.join(RTOLS)}; "
+          f"RAYON_NUM_THREADS={os.environ.get('RAYON_NUM_THREADS', 'default')}")
     print("# published: EcoScape Mac (big tiles / 500 tiles), EcoScape A100, Omniscape 16 threads")
-    print("species state     d   iters  metal_s  cpu_s | ecoscape_mac  ecoscape_mac500  "
+    print("species state     d   rtol   iters  metal_s  cpu_s | ecoscape_mac  ecoscape_mac500  "
           "ecoscape_a100  omniscape | x vs A100  x vs omniscape")
-    total, done = len(PUBLISHED) * len(BACKENDS), 0
-    for sp, st, d, mac, mac500, a100, omni in PUBLISHED:
+    total, done = len(PUBLISHED) * len(BACKENDS) * len(RTOLS), 0
+    for (sp, st, d, mac, mac500, a100, omni), rtol in ((c, r) for c in PUBLISHED for r in RTOLS):
         t, iters = {}, None
         for be in BACKENDS:
-            solve(conform, sp, st, d, be)  # warm-up (Metal pipeline compile, file cache)
-            runs = [solve(conform, sp, st, d, be) for _ in range(REPEATS)]
+            solve(conform, sp, st, d, be, rtol)  # warm-up (Metal pipeline compile, file cache)
+            runs = [solve(conform, sp, st, d, be, rtol) for _ in range(REPEATS)]
             iters = runs[0][0]
             t[be] = statistics.median(r[2] for r in runs)
             done += 1
-            progress(done, total, f"{sp} {st} d={d} {be}")
-        print(f"{sp:7} {st:6} {d:5} {iters:6} {t['metal']:8.2f} {t['cpu']:6.2f} | "
+            progress(done, total, f"{sp} {st} d={d} rtol {rtol} {be}")
+        print(f"{sp:7} {st:6} {d:5} {rtol:>6} {iters:6} {t['metal']:8.2f} {t['cpu']:6.2f} | "
               f"{mac:12.2f} {mac500:16.2f} {a100:14.2f} {omni:10.2f} | "
               f"{a100 / t['metal']:9.0f} {omni / t['metal']:15.0f}", flush=True)
 

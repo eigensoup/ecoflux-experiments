@@ -223,7 +223,18 @@ name = "speed-published"
 description = "Wall-clock solve time on EcoScape's timed rasters vs its published EcoScape and Omniscape times"
 script = "scripts/exp_speed_published.py"
 args = ["{CONFORM}"]
+params = { rtols = "1e-6", threads = "10", repeats = "3" }
+env = { RTOLS = "{rtols}", RAYON_NUM_THREADS = "{threads}", REPEATS = "{repeats}" }
 stdout = "results_speed_published.txt"
+
+[[experiment]]
+name = "speed-tiles"
+description = "Time to solution on ecoscape-new tiles: EcoScape paper configuration (1000 sims) vs ecoflux at several CG tolerances"
+script = "scripts/exp_speed_tiles.py"
+args = ["{data:ecoscape-qs-derived}/ecoscape-new", "{cases}"]
+params = { cases = "reevir:PA:49,herthr:ME:44,wesmea:CO:46,westan:OR:47,westan:CA:47", rtols = "1e-6,1e-4,1e-3,1e-2", threads = "10", repeats = "5" }
+env = { RTOLS = "{rtols}", RAYON_NUM_THREADS = "{threads}", REPEATS = "{repeats}" }
+timeout = "4h"
 
 [[experiment]]
 name = "speed-ecoscape"
@@ -280,6 +291,8 @@ stdout = "results_omniscape_check.txt"
 name = "speed-synthetic"
 description = "ecoflux time and iterations on synthetic landscapes over size and dispersal distance (scaling figure)"
 script = "scripts/exp_speed_synthetic.py"
+params = { threads = "10" }
+env = { RAYON_NUM_THREADS = "{threads}" }
 stdout = "results_speed_synthetic.tsv"
 
 [[experiment]]
@@ -321,6 +334,66 @@ cooldown = "2m"
 keep_going = true
 nice = 19
 inputs = ["bbs-routes", "tiger-states"]
+
+[[experiment]]
+name = "ecoscape-trunc"
+description = "ecoscape-new cases with the network solved by CG stopped at k iterations (accuracy vs cost in iterations; EcoScape rasters and tiles reused)"
+script = "scripts/exp_ecoscape_newspecies.py"
+args = ["{data:ecoscape-qs-derived}/layers", "{data:ecoscape-qs-derived}/ecoscape-new", "{BBS}", "{TIGER}", "{repo}/species/species.csv", "{c_run}", "{case}"]
+params = { case = "blujay:PA+NY+WI,reevir:PA+NY+WI,westan:CA+OR+WA,herthr:NY+ME+CA,easmea:TX+IL+PA,wesmea:CO+CA+WY,spotow:CA+OR+WA,fiespa:PA+IL+NY,pilwoo:PA+NY+AL,stejay:CA+OR+WA", c_run = "/Users/eigensoup/Data/ecoflux-data/runs/bbs-layers/20261118-045443/out", k = "20,40,80" }
+env = { TRUNC_K = "{k}" }
+foreach = ["case"]
+timeout = "6h"
+cooldown = "1m"
+keep_going = true
+nice = 19
+inputs = ["bbs-routes", "tiger-states"]
+
+[[experiment]]
+name = "ecoscape-rtol"
+description = "ecoscape-new cases with the network solved at looser CG tolerances (BBS accuracy and iterations per tolerance; EcoScape rasters reused)"
+script = "scripts/exp_ecoscape_newspecies.py"
+args = ["{data:ecoscape-qs-derived}/layers", "{data:ecoscape-qs-derived}/ecoscape-new", "{BBS}", "{TIGER}", "{repo}/species/species.csv", "{c_run}", "{case}"]
+params = { case = "blujay:PA+NY+WI,reevir:PA+NY+WI,westan:CA+OR+WA,herthr:NY+ME+CA,easmea:TX+IL+PA,wesmea:CO+CA+WY,spotow:CA+OR+WA,fiespa:PA+IL+NY,pilwoo:PA+NY+AL,stejay:CA+OR+WA", c_run = "/Users/eigensoup/Data/ecoflux-data/runs/bbs-layers/20261118-045443/out", rtols = "1e-3,1e-2,3e-2,1e-1" }
+env = { TRUNC_RTOL = "{rtols}" }
+foreach = ["case"]
+timeout = "6h"
+cooldown = "1m"
+keep_going = true
+nice = 19
+inputs = ["bbs-routes", "tiger-states"]
+
+[[experiment]]
+name = "ecoscape-seed"
+description = "ecoscape-new with EcoScape rerun at another seed (Monte Carlo noise of the EcoScape arm), species with significant network leads"
+script = "scripts/exp_ecoscape_newspecies.py"
+args = ["{data:ecoscape-qs-derived}/layers", "{data:ecoscape-qs-derived}/ecoscape-new", "{BBS}", "{TIGER}", "{repo}/species/species.csv", "{c_run}", "{case}"]
+params = { case = "reevir:PA+NY+WI,westan:CA+OR+WA,wesmea:CO+CA+WY,fiespa:PA+IL+NY,stejay:CA+OR+WA", c_run = "/Users/eigensoup/Data/ecoflux-data/runs/bbs-layers/20261118-045443/out", seed = "2" }
+env = { ECOSCAPE_SEED = "{seed}" }
+foreach = ["case"]
+timeout = "8h"
+cooldown = "1m"
+keep_going = true
+nice = 19
+inputs = ["bbs-routes", "tiger-states"]
+
+[[experiment]]
+name = "pooled-ecoscape"
+description = "Pooled BBS accuracy across species for an ecoscape-new/-rtol/-seed run (cluster bootstrap over 1-degree cells)"
+script = "scripts/pool_bbs.py"
+args = ["ecoscape", "{run_out}"]
+params = { run_out = "" }
+timeout = "2h"
+nice = 19
+
+[[experiment]]
+name = "pooled-layers"
+description = "Pooled BBS accuracy across the 50 species of experiment C, overall and per habitat group"
+script = "scripts/pool_bbs.py"
+args = ["layers", "{data:ecoscape-qs-derived}/layers", "{c_run}", "{repo}/species/species.csv"]
+params = { c_run = "/Users/eigensoup/Data/ecoflux-data/runs/bbs-layers/20261118-045443/out" }
+timeout = "2h"
+nice = 19
 
 [[experiment]]
 name = "bbs-layers"
