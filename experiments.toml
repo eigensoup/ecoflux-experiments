@@ -587,3 +587,27 @@ timeout = "1h"
 cooldown = "1m"
 keep_going = true
 nice = 19
+
+[[experiment]]
+name = "ecoscape-theta"
+description = "ecoscape-new cases with the default network (EcoScape's table and d) at theta 0.25..32: does accuracy move towards EcoScape's as theta grows (best-path limit), and Spearman correlation with EcoScape's map at the stops (EcoScape rasters reused)"
+script = "scripts/exp_ecoscape_newspecies.py"
+args = ["{data:ecoscape-qs-derived}/layers", "{data:ecoscape-qs-derived}/ecoscape-new", "{BBS}", "{TIGER}", "{repo}/species/species.csv", "{c_run}", "{case}"]
+params = { case = "blujay:PA+NY+WI,reevir:PA+NY+WI,westan:CA+OR+WA,herthr:NY+ME+CA,easmea:TX+IL+PA,wesmea:CO+CA+WY,spotow:CA+OR+WA,fiespa:PA+IL+NY,pilwoo:PA+NY+AL,stejay:CA+OR+WA", c_run = "/Users/eigensoup/Data/ecoflux-data/runs/bbs-layers/20261118-045443/out", thetas = "0.25,0.5,1,2,4,8,16,32" }
+env = { THETA_SWEEP = "{thetas}", OMP_NUM_THREADS = "4", VECLIB_MAXIMUM_THREADS = "4", PYTORCH_MPS_HIGH_WATERMARK_RATIO = "0.4", PYTORCH_MPS_LOW_WATERMARK_RATIO = "0.3" }
+foreach = ["case"]
+timeout = "2h"
+cooldown = "1m"
+keep_going = true
+nice = 19
+inputs = ["bbs-routes", "tiger-states"]
+
+[[experiment]]
+name = "iterations-geometry"
+description = "CG iterations (ecoflux solve, rtol 1e-6) on the 50 species' 600 m grids at the default and frozen picks, against the bound and the geometry of fully permeable terrain"
+script = "scripts/exp_iterations_geometry.py"
+args = ["{data:ecoscape-qs-derived}/layers", "{repo}/species/species.csv", "{c_run}", "{species}"]
+params = { species = "acowoo,pilwoo,stejay,acafly,bawwar,blujay,btnwar,carchi,cerwar,dowwoo,eawpew,grcfly,haiwoo,hoowar,kenwar,louwat,ovenbi,rebwoo,reevir,scatan,tuftit,veery,wewwar,whbnut,woothr,yetvir,boboli,dickci,easmea,graspa,horlar,larbun,savspa,wesmea,brespa,brnthr,fiespa,prawar,sagthr,spotow,wrenti,yebcha,hamfly,herthr,mouchi,pygnut,towwar,westan,comyel,swaspa", c_run = "/Users/eigensoup/Data/ecoflux-data/runs/bbs-layers/20261118-045443/out", rtol = "1e-6" }
+env = { RTOL = "{rtol}", RAYON_NUM_THREADS = "4", COARSEN = "2" }
+timeout = "3h"
+nice = 19

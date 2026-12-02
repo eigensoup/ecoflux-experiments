@@ -154,6 +154,22 @@ def per_species(recs, arms, emit, by_state=False):
         emit(f"  {' '.join(k):24s} {n[k]:5d}" + "".join(f"{acc[k][a] - acc[k]['effort only']:+26.1f}" for a in arms))
 
 
+def per_species_ci(recs, comparisons, emit):
+    """Each species' total dLL for each comparison, P1+P2, with its own 95% cluster-bootstrap interval."""
+    emit("\n## per species, P1+P2: total dLL [95% CI], cluster bootstrap over 1-degree cells; * = interval excludes 0")
+    emit(f"  {'species':8s} {'routes':>6s}" + "".join(f"{a + ' - ' + ref:>40s}" for a, ref in comparisons))
+    by = defaultdict(list)
+    for r in recs:
+        by[r[0]].append(r)
+    for sp in sorted(by):
+        cells = []
+        for a, ref in comparisons:
+            (t, tci), _, _, nr = pooled(by[sp], a, ref)
+            star = "*" if tci[0] > 0 or tci[1] < 0 else " "
+            cells.append(f"{t:+9.1f} [{tci[0]:+8.1f}, {tci[1]:+8.1f}]{star}")
+        emit(f"  {sp:8s} {len(by[sp]):6d}" + "".join(f"{c:>40s}" for c in cells))
+
+
 def main() -> None:
     mode = sys.argv[1]
     lines: list[str] = []
@@ -175,6 +191,7 @@ def main() -> None:
         report(recs, comps, emit)
         per_species(recs, arms, emit)
         per_species(recs, ["network default", "network eBird pick", "EcoScape", "habitat fraction"], emit, by_state=True)
+        per_species_ci(recs, [("network default", "EcoScape"), ("EcoScape", "habitat fraction")], emit)
     elif mode == "layers":
         layers, c_out, table = (Path(a) for a in sys.argv[2:5])
         recs, group = load_layers(layers, c_out, table)
@@ -186,6 +203,7 @@ def main() -> None:
         for g in sorted(set(group.values())):
             report([r for r in recs if group[r[0]] == g], comps[:3], emit, label=f"{g}: ")
         per_species(recs, ["habitat fraction", "habitat amount", "network", "network default"], emit)
+        per_species_ci(recs, [("network", "habitat fraction"), ("network default", "habitat fraction")], emit)
     else:
         sys.exit(f"unknown mode {mode}")
 

@@ -64,10 +64,19 @@ KS = [(f"k{k}", int(k), None) for k in os.environ.get("TRUNC_K", "").split(",") 
      [(f"r{r}", None, float(r)) for r in os.environ.get("TRUNC_RTOL", "").split(",") if r]
 SEED = os.environ.get("ECOSCAPE_SEED")  # rerun EcoScape with this seed into Output/<ECOSCAPE_DIR>_seed<SEED>
 ES_DIR = ECOSCAPE_DIR + (f"_seed{SEED}" if SEED else "")
-TAG = "trunc" if os.environ.get("TRUNC_K") else "rtol" if KS else f"seed{SEED}" if SEED else "new"
+# THETA_SWEEP (e.g. "0.25,1,4,16"): the default network (EcoScape's table and d) at each theta, against EcoScape,
+# testing whether accuracy moves towards EcoScape's as theta grows (the best-path limit, prop:theta-limit), and the
+# Spearman correlation with EcoScape's map at the route stops.
+THETAS = [float(t) for t in os.environ.get("THETA_SWEEP", "").split(",") if t]
+TAG = ("theta" if THETAS else "trunc" if os.environ.get("TRUNC_K") else "rtol" if KS else f"seed{SEED}" if SEED
+       else "new")
 if KS:
     C.SINGLE = ("habitat fraction", "EcoScape", "network default", "network eBird pick",
                 *(f"network {a} {v[0]}" for a in ("default", "eBird pick") for v in KS))
+    C.PAIRS = {}
+    C.SUMMARY = C.SINGLE
+if THETAS:
+    C.SINGLE = ("habitat fraction", "EcoScape", *(f"network t{t:g}" for t in THETAS))
     C.PAIRS = {}
     C.SUMMARY = C.SINGLE
 
@@ -176,7 +185,13 @@ def main() -> None:
         te = time.time()
         p1, habitat, aff, crs = load_state(sd, 1.0)
         p_pick = permeability(sd, "transmission_refined_1.csv" if tab == "st" else "transmission_iucn.csv", th, habitat)
-        if KS:
+        if THETAS:
+            surf = {}
+            for t in THETAS:
+                pt, *_ = load_state(sd, t)
+                surf[f"network t{t:g}"] = visits(pt, habitat, float(d))
+                del pt
+        elif KS:
             surf, its = {}, {}
             for name, pp, dd in (("default", p1, float(d)), ("eBird pick", p_pick, d_pick)):
                 ref, its[name] = visits_k(pp, habitat, dd, None)
@@ -192,7 +207,8 @@ def main() -> None:
         else:
             surf = {"network default": visits(p1, habitat, float(d)),
                     "network eBird pick": visits(p_pick, habitat, d_pick)}
-        surf["habitat amount"] = visits(np.ones_like(p1), habitat, d_ha)
+        if not THETAS:
+            surf["habitat amount"] = visits(np.ones_like(p1), habitat, d_ha)
         surf["habitat fraction"] = habitat.astype(float)
         a, aff_e, _ = read(sd / "Output" / ES_DIR / "repopulation.tif")
         emit(f"    killed network: {len(surf) - 2} solves in {time.time() - te:.0f} s (EcoScape step {te - ts:.0f} s)")
@@ -210,6 +226,14 @@ def main() -> None:
         del surf, p1, p_pick, habitat, a
 
     write_routes(out_path(f"routes_ecoscape_{TAG}_{sp}.csv"), rows)
+    if THETAS:
+        from scipy.stats import spearmanr
+        emit("\n  Spearman correlation with EcoScape at route stops (all states):")
+        es = np.concatenate([r[4]["EcoScape"] for r in rows])
+        for t in THETAS:
+            v = np.concatenate([r[4][f"network t{t:g}"] for r in rows])
+            ok = np.isfinite(es) & np.isfinite(v)
+            emit(f"    theta {t:6g}: rho {spearmanr(es[ok], v[ok]).statistic:.4f} ({int(ok.sum())} stops)")
     summary: list = []
     for p in C.PERIODS:
         try:
