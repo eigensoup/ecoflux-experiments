@@ -582,7 +582,7 @@ script = "scripts/exp_bbs_distinct.py"
 args = ["{data:ecoscape-qs-derived}/layers", "{repo}/species/species.csv", "{c_run}", "{species}"]
 params = { species = "acowoo,pilwoo,stejay,acafly,bawwar,blujay,btnwar,carchi,cerwar,dowwoo,eawpew,grcfly,haiwoo,hoowar,kenwar,louwat,ovenbi,rebwoo,reevir,scatan,tuftit,veery,wewwar,whbnut,woothr,yetvir,boboli,dickci,easmea,graspa,horlar,larbun,savspa,wesmea,brespa,brnthr,fiespa,prawar,sagthr,spotow,wrenti,yebcha,hamfly,herthr,mouchi,pygnut,towwar,westan,comyel,swaspa", c_run = "/Users/eigensoup/Data/ecoflux-data/runs/bbs-layers/20261118-045443/out", parts = "distinct,power", betas = "0.5,1", j = "16", gap_tol = "1e-2" }
 foreach = ["species"]
-env = { PARTS = "{parts}", BETAS = "{betas}", J = "{j}", GAP_TOL = "{gap_tol}", COARSEN = "2" }
+env = { PARTS = "{parts}", BETAS = "{betas}", J = "{j}", GAP_TOL = "{gap_tol}", COARSEN = "2", RAYON_NUM_THREADS = "4", OMP_NUM_THREADS = "4", VECLIB_MAXIMUM_THREADS = "4", PYTORCH_MPS_HIGH_WATERMARK_RATIO = "0.4", PYTORCH_MPS_LOW_WATERMARK_RATIO = "0.3" }
 timeout = "1h"
 cooldown = "1m"
 keep_going = true

@@ -5,7 +5,7 @@
 #   nohup caffeinate -is queues/tonight-20261202.sh > ~/Data/ecoflux-data/runs/tonight-20261202.log 2>&1 &
 #
 # One run, 50 species in sequence (EcoScape species first): GPU visit solves plus CPU tiled
-# self-visits on the route discs; nice 19 and background QoS. Expected total: about 4-7 hours.
+# self-visits on the route discs (4 threads); nice 19 and background QoS. Expected total: about 5-8 hours.
 set -u
 cd "$(dirname "$0")/.."
 RUNS=$(efx exp path)
