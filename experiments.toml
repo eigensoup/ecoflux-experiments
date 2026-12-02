@@ -543,3 +543,34 @@ name = "moments"
 description = "Moments: moments"
 script = "scripts/exp_moments.py"
 stdout = "results_moments.txt"
+
+
+# ----------------------------------------------------------------------------------------------
+# Distinct visitors and step weighting: the draft "Dispersal by random walk: two approaches"
+# (26 Nov 2026) against exact solves, on small synthetic rasters (ecoqs/dispersal.py).
+
+[[experiment]]
+name = "draft-check"
+description = "E3: draft Approach 1 extrapolation and Approach 2 kernel table vs exact; power-law mixture quadrature; ecoflux --distinct vs exact"
+script = "scripts/exp_draft_check.py"
+args = ["{parts}"]
+params = { parts = "extrap,kernel,quad,cli" }
+timeout = "6h"
+
+[[experiment]]
+name = "patches"
+description = "E1: isolated n x n habitat patches; visits, self-visits, distinct visitors, draft S1, Approach 2 and power-law mixtures"
+script = "scripts/exp_patches.py"
+args = ["{sizes}", "{ds}", "{m}"]
+params = { sizes = "1,2,4,8,16,32,64", ds = "10,20,50", m = "20", matrix_r = "10,100,10000", matrix_p = "0.5,0.1,0.01", j = "24" }
+env = { MATRIX_R = "{matrix_r}", MATRIX_P = "{matrix_p}", J = "{j}" }
+timeout = "8h"
+
+[[experiment]]
+name = "two-patches"
+description = "E2: two patches across a gap; distinct visitors from the other patch (S_ext) and the arrival probability"
+script = "scripts/exp_two_patches.py"
+args = ["{sizes}", "{gaps}", "{ds}"]
+params = { sizes = "8,16", gaps = "1,2,4,8,16,32,64", ds = "10,20,50", matrix_r = "10,100,10000", matrix_p = "0.5,0.1,0.01" }
+env = { MATRIX_R = "{matrix_r}", MATRIX_P = "{matrix_p}" }
+timeout = "4h"
