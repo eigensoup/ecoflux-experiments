@@ -574,3 +574,16 @@ args = ["{sizes}", "{gaps}", "{ds}"]
 params = { sizes = "8,16", gaps = "1,2,4,8,16,32,64", ds = "10,20,50", matrix_r = "10,100,10000", matrix_p = "0.5,0.1,0.01" }
 env = { MATRIX_R = "{matrix_r}", MATRIX_P = "{matrix_p}" }
 timeout = "4h"
+
+[[experiment]]
+name = "bbs-distinct"
+description = "Distinct visitors S and power-law visits (beta 0.5, 1) at each species' frozen network pick from the C run (600 m), scored on BBS against psi and habitat fraction"
+script = "scripts/exp_bbs_distinct.py"
+args = ["{data:ecoscape-qs-derived}/layers", "{repo}/species/species.csv", "{c_run}", "{species}"]
+params = { species = "acowoo,pilwoo,stejay,acafly,bawwar,blujay,btnwar,carchi,cerwar,dowwoo,eawpew,grcfly,haiwoo,hoowar,kenwar,louwat,ovenbi,rebwoo,reevir,scatan,tuftit,veery,wewwar,whbnut,woothr,yetvir,boboli,dickci,easmea,graspa,horlar,larbun,savspa,wesmea,brespa,brnthr,fiespa,prawar,sagthr,spotow,wrenti,yebcha,hamfly,herthr,mouchi,pygnut,towwar,westan,comyel,swaspa", c_run = "/Users/eigensoup/Data/ecoflux-data/runs/bbs-layers/20261118-045443/out", parts = "distinct,power", betas = "0.5,1", j = "16", gap_tol = "1e-2" }
+foreach = ["species"]
+env = { PARTS = "{parts}", BETAS = "{betas}", J = "{j}", GAP_TOL = "{gap_tol}", COARSEN = "2" }
+timeout = "1h"
+cooldown = "1m"
+keep_going = true
+nice = 19
