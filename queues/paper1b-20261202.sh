@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Second queue for paper 1, chained after queues/paper1-20261202.sh (waits for its "queue done"):
 #
+# Order: speed runs first (they need the quiet night hours), then 300 m, then the wider grid.
+#
 # 1. 300 m confirmation of experiment C on the five species with clear network effects, solved with the
 #    ecoflux CLI (the PyTorch MPS solver ran out of GPU memory on these 152M-pixel grids). nice 19,
 #    background QoS, 4 threads. About 1 h per species.
@@ -29,10 +31,6 @@ fast() { local name=$1; shift; efx exp run "$name" "$@" | grep started; wait_run
 until grep -q "queue done" "$RUNS/paper1-20261202.log" 2>/dev/null; do sleep 300; done
 echo "$(date '+%F %T') queue start (after paper1-20261202); $(ecoflux --version); $(git rev-parse --short HEAD)"
 
-acc bbs-layers --set species=reevir,ovenbi,haiwoo,hoowar,bawwar --set coarsen=1 --set solver=cli --timeout 4h \
-    --note "300 m confirmation of experiment C via the ecoflux CLI (replaces 20261119-020540, MPS out of memory)"
-acc pooled-layers --set c_run="$(latest bbs-layers)/out" --set suffix= --note "pooled 300 m confirmation (5 species)"
-
 until [ "$(date +%H%M)" -ge 0030 ] && [ "$(date +%H)" -lt 12 ]; do sleep 300; done
 echo "$(date '+%F %T') speed runs start; load $(sysctl -n vm.loadavg)"
 fast speed-ecoscape --note "fixed resources: quiet machine, mps; rerun after the os.nice fix"
@@ -40,6 +38,10 @@ fast speed-omniscape --set threads=10 --note "fixed resources: quiet machine, 10
 fast speed-omniscape --set threads=10 --set solver=cholmod --set cases=acowoo:US-CA:90,pilwoo:US-NC:84 \
     --note "fixed resources: quiet machine, 10 threads; cholmod for the two cases where cg+amg fails"
 fast speed-synthetic --note "fixed resources: quiet machine, 10 threads; full CPU grid"
+
+acc bbs-layers --set species=reevir,ovenbi,haiwoo,hoowar,bawwar --set coarsen=1 --set solver=cli --timeout 4h \
+    --note "300 m confirmation of experiment C via the ecoflux CLI (replaces 20261119-020540, MPS out of memory)"
+acc pooled-layers --set c_run="$(latest bbs-layers)/out" --set suffix= --note "pooled 300 m confirmation (5 species)"
 
 acc bbs-layers --set species=$SPECIES --set coarsen=2 --set thetas=0.0625,0.125,0.25,0.5,1,2,4,8,16 \
     --set ds=2.625,5.5,11.25,22.5,45,64,90 --set tag=wide --set reuse=_600m \
