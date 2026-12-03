@@ -10,7 +10,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 pkgs="$(efx data path ecoscape-reproduction)/packages"
 gdal_version="$(gdal-config --version)"
 
-uv venv --python 3.12 "$here/.venv"
+uv venv --clear --python cpython-3.12-macos-aarch64-none "$here/.venv"  # uv may otherwise pick an installed x86_64 build
 py="$here/.venv/bin/python"
 uv pip install --python "$py" numpy setuptools wheel
 # GDAL's Python bindings must match the C library, and need numpy at build time for array I/O.

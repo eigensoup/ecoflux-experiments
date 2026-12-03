@@ -100,8 +100,8 @@ def run(name: str, p: np.ndarray, h: np.ndarray, r: int, out) -> None:
 
 
 def main() -> None:
-    out_path = out_path("results_omniscape.txt")
-    with out_path.open("w") as out:
+    path = out_path("results_omniscape.txt")
+    with path.open("w") as out:
         p, h = synthetic_landscape(128, 128, seed=0)
         run("synthetic 128x128", p, h, 12, out)
         if len(sys.argv) > 1:
@@ -116,7 +116,7 @@ def main() -> None:
             pc, hc = p[r0:r0 + 200, c0:c0 + 200], h[r0:r0 + 200, c0:c0 + 200]
             run(f"pilwoo US-NC crop [{r0}:{r0 + 200}, {c0}:{c0 + 200}]", pc, (hc > 0) * 1.0, 20,
                 out)
-    print(out_path.read_text())
+    print(path.read_text())
 
 
 if __name__ == "__main__":

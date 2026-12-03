@@ -192,8 +192,11 @@ def main() -> None:
                 [(a, "habitat fraction") for a in arms if a not in ("habitat fraction",)]
         report(recs, comps, emit)
         per_species(recs, arms, emit)
-        per_species(recs, ["network default", "network eBird pick", "EcoScape", "habitat fraction"], emit, by_state=True)
-        per_species_ci(recs, [("network default", "EcoScape"), ("EcoScape", "habitat fraction")], emit)
+        # ecoscape-new runs have "network default"/"network eBird pick"; the theta sweep has "network t<theta>".
+        nets = [a for a in ("network default", "network eBird pick") if a in arms] or \
+               [a for a in arms if a.startswith("network")]
+        per_species(recs, [a for a in nets + ["EcoScape", "habitat fraction"] if a in arms], emit, by_state=True)
+        per_species_ci(recs, [(a, "EcoScape") for a in (nets[:1] if "network default" in arms else nets)] + [("EcoScape", "habitat fraction")], emit)
     elif mode == "layers":
         layers, c_out, table = (Path(a) for a in sys.argv[2:5])
         recs, group = load_layers(layers, c_out, table)
