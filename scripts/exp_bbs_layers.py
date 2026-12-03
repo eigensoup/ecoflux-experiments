@@ -26,13 +26,27 @@ Protocol, as in ``exp_bbs_newspecies.py``:
 2. P1 (2012-2018) and P2 (2019-2025): held-out gains and D2/AUC of habitat fraction, habitat amount,
    the frozen network, network + habitat amount, and the unselected default network (IUCN table,
    theta 1, AVONET d), for the route and start responses.
+
+Options (environment):
+
+* ``SOLVER=cli`` solves with the ``ecoflux solve`` CLI (Rust, tiled Metal/CPU) instead of the PyTorch
+  MPS solver, which runs out of GPU memory on the 300 m grids. Same model, same rtol (1e-5).
+* ``TAG`` is appended to the output suffix (e.g. ``wide``: ``results_layers_<sp>_600m_wide.txt`` and
+  ``bbs_cov_600m_wide.csv``), so a run with another grid never overwrites the covariates of experiment C.
+* ``REUSE`` names a suffix (e.g. ``_600m``) whose ``bbs_cov<REUSE>.csv`` supplies the disc means of
+  candidates already solved there; only candidates missing from it are solved.
+
+A species that fails exits the script with status 1 after the remaining species, so the runner records
+the step as failed.
 """
 
 import csv
 import json
 import os
 import sqlite3
+import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -59,7 +73,9 @@ TABLES = ("iucn", "st")
 # (nearest); habitat: block fraction, source where >= 0.5. d stays in 300 m pixels in labels and is
 # divided by f for the solve. Output files get the suffix _<300 f>m.
 COARSEN = int(os.environ.get("COARSEN", "1"))
-SUFFIX = "" if COARSEN == 1 else f"_{300 * COARSEN}m"
+SUFFIX = ("" if COARSEN == 1 else f"_{300 * COARSEN}m") + (f"_{os.environ['TAG']}" if os.environ.get("TAG") else "")
+SOLVER = os.environ.get("SOLVER", "torch")
+REUSE = os.environ.get("REUSE")
 START_KM, ROUTE_KM = 3.5, 20.0
 STOPS = {"start": slice(0, 5), "route": slice(0, 50)}
 MIN_P0_DETECTIONS = 30
@@ -85,12 +101,53 @@ def lut(path: Path) -> np.ndarray:
     return t
 
 
+class CliSolver:
+    """``ecoflux solve`` on rasters written once per species: habitat, land-cover codes and an all-ones
+    permeability (habitat amount). The CLI sets p = table[code]^theta off habitat and p = 1 on it, as
+    here; its output is the expected visits p phi."""
+
+    def __init__(self, lc, hab, aff, crs):
+        self.tmp = tempfile.TemporaryDirectory(prefix="bbs-layers-")
+        self.dir = Path(self.tmp.name)
+        prof = dict(driver="GTiff", height=lc.shape[0], width=lc.shape[1], count=1, crs=crs, transform=aff,
+                    compress="deflate", tiled=True, BIGTIFF="IF_SAFER")
+        for name, a, dt in (("h", hab, "float32"), ("lc", lc, "uint16"), ("ones", np.ones(lc.shape, np.float32), "float32")):
+            with rasterio.open(self.dir / f"{name}.tif", "w", dtype=dt, **prof) as dst:
+                dst.write(a.astype(dt), 1)
+        self.iterations = []
+
+    def __call__(self, ell, table=None, theta=None):
+        src = ["--permeability", self.dir / "ones.tif"] if table is None else \
+              ["--terrain", self.dir / "lc.tif", "--table", table, "--theta", f"{theta:g}"]
+        out = self.dir / "v.tif"
+        r = subprocess.run(["ecoflux", "solve", "--habitat", self.dir / "h.tif", *src, "-d", f"{ell:.6g}",
+                            "--rtol", "1e-5", "-o", out], capture_output=True, text=True)
+        if r.returncode:
+            raise RuntimeError(f"ecoflux solve failed ({r.returncode}): {r.stderr[-2000:]}")
+        with rasterio.open(out) as f:
+            v = f.read(1)
+        out.unlink()
+        return v
+
+
+def reused(d_dir, keys):
+    """Disc means per candidate from ``bbs_cov<REUSE>.csv``, for the routes in ``keys``."""
+    if not REUSE:
+        return {}
+    with (d_dir / f"bbs_cov{REUSE}.csv").open() as fh:
+        rows = {int(r["route"]): r for r in csv.DictReader(fh)}
+    cols = {c.rsplit("|", 1)[0] for c in next(iter(rows.values())) if "|" in c}
+    if missing := [k for k in keys if k not in rows]:
+        raise LookupError(f"{len(missing)} routes missing from bbs_cov{REUSE}.csv")
+    return {c: {k: {s: float(rows[k][f"{c}|{s}"]) for s in STOPS} for k in keys} for c in cols}
+
+
 def run_species(row, d_dir, bbs, starts, rr, emit):
     t0 = time.time()
     sp, aou = row["key"], int(row["aou"])
     meta = json.loads((d_dir / "meta.json").read_text())
     with rasterio.open(d_dir / "landcover.tif") as src:
-        lc, aff, shape = src.read(1), src.transform, (src.height, src.width)
+        lc, aff, shape, crs = src.read(1), src.transform, (src.height, src.width), src.crs
     with rasterio.open(d_dir / "habitat.tif") as src:
         hab = src.read(1) > 0
     frac = hab.astype(np.float32)
@@ -136,19 +193,38 @@ def run_species(row, d_dir, bbs, starts, rr, emit):
         emit(f"  fewer than {MIN_P0_DETECTIONS} routes with P0 detections; skipped")
         return
 
-    luts = {t: lut(d_dir / f"transmission_{t}.csv")[lc] for t in TABLES}
-    del lc
+    old = reused(d_dir, keys)
+    if REUSE:
+        emit(f"  reusing {len(old)} candidates from bbs_cov{REUSE}.csv")
+    if SOLVER == "cli":
+        cli = CliSolver(lc, hab, aff, crs)
+        del lc
+        ha = lambda d: cli(d / COARSEN)  # noqa: E731
+        net = lambda t, th, d: cli(d / COARSEN, d_dir / f"transmission_{t}.csv", th)  # noqa: E731
+    else:
+        luts = {t: lut(d_dir / f"transmission_{t}.csv")[lc] for t in TABLES}
+        del lc
+        ha = lambda d: visits(np.ones(shape, dtype=np.float32), hab, d / COARSEN)  # noqa: E731
+
+        def net(t, th, d):
+            p = luts[t] ** th
+            p[hab] = 1.0
+            return visits(p, hab, d / COARSEN)
+    solved = 0
     for d in ds:
-        cov[f"ha d{d:g}"] = discs(visits(np.ones(shape, dtype=np.float32), hab, d / COARSEN))
-        for t in TABLES:
-            for th in THETAS:
-                p = luts[t] ** th
-                p[hab] = 1.0
-                cov[f"net {t} t{th:g} d{d:g}"] = discs(visits(p, hab, d / COARSEN))
-                del p
-        emit(f"  solves at d {d:g} done, {time.time() - t0:.0f} s")
+        cands = [(f"ha d{d:g}", None, None)] + [(f"net {t} t{th:g} d{d:g}", t, th) for t in TABLES for th in THETAS]
+        for c, t, th in cands:
+            if c in old:
+                cov[c] = old[c]
+                continue
+            cov[c] = discs(ha(d) if t is None else net(t, th, d))
+            solved += 1
+        emit(f"  solves at d {d:g} done ({solved} solved so far), {time.time() - t0:.0f} s")
     default = f"net iucn t1 d{round(d_avonet, 2):g}"
-    del luts
+    if SOLVER == "cli":
+        del cli
+    else:
+        del luts
 
     def table(period, s, ks, arms, with_metrics=False):
         y = np.array([total(k, period, s) for k in ks])
@@ -211,6 +287,7 @@ def main() -> None:
     rows = {r["key"]: r for r in csv.DictReader(table.open())}
     species = sys.argv[4].split(",") if len(sys.argv) > 4 else list(rows)
     starts = load_starts(bbs, ("840",))
+    failed = []
     rr = {"P0": runs(bbs, P0), "P1": runs(bbs, P1), "P2": runs(bbs, P2)}
     for i, sp in enumerate(species):
         progress(i, len(species), sp)
@@ -229,8 +306,11 @@ def main() -> None:
             run_species(rows[sp], layers / sp, bbs, starts, rr, emit)
         except Exception as e:  # keep going with the next species
             emit(f"{sp}: FAILED {type(e).__name__}: {e}")
+            failed.append(sp)
+    progress(1, 1, "done")
+    if failed:
+        sys.exit(f"failed: {', '.join(failed)}")
 
 
 if __name__ == "__main__":
     main()
-    progress(1, 1, "done")

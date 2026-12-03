@@ -24,6 +24,7 @@ Writes results_pooled_<mode>.txt in out/.
 """
 
 import csv
+import os
 import re
 import sys
 from collections import defaultdict
@@ -74,8 +75,9 @@ def load_layers(layers: Path, c_out: Path, table: Path):
     recs, group = [], {}
     for row in csv.DictReader(table.open()):
         sp = row["key"]
-        f = layers / sp / "bbs_cov_600m.csv"
-        res = list(c_out.glob(f"results_layers_{sp}*.txt"))
+        suffix = os.environ.get("COV_SUFFIX", "_600m")  # "" for 300 m, "_600m_wide" for the wider grid
+        f = layers / sp / f"bbs_cov{suffix}.csv"
+        res = list(c_out.glob(f"results_layers_{sp}{suffix}.txt"))
         if not f.exists() or not res:
             continue
         m = re.search(r"frozen: network (net \S+ t[\d.]+ d[\d.]+), habitat amount (ha d[\d.]+)", res[0].read_text())

@@ -252,7 +252,9 @@ name = "speed-omniscape"
 description = "Omniscape.jl timed on this machine on the speed-published rasters (env: envs/omniscape)"
 script = "scripts/exp_speed_baselines.py"
 args = ["{CONFORM}", "omniscape", "{cases}", "{threads}"]
-params = { cases = "acowoo:US-CA:22,acowoo:US-CA:45,acowoo:US-CA:90,pilwoo:US-NC:21,pilwoo:US-NC:42,pilwoo:US-NC:84", threads = "14" }
+# solver: Circuitscape's cg+amg (as published) or cholmod (direct; for the windows where cg+amg fails).
+params = { cases = "acowoo:US-CA:22,acowoo:US-CA:45,acowoo:US-CA:90,pilwoo:US-NC:21,pilwoo:US-NC:42,pilwoo:US-NC:84", threads = "14", solver = "cg+amg" }
+env = { OMNISCAPE_SOLVER = "{solver}" }
 foreach = ["cases", "threads"]
 timeout = "3h"
 cooldown = "2m"
@@ -391,7 +393,8 @@ name = "pooled-layers"
 description = "Pooled BBS accuracy across the 50 species of experiment C, overall and per habitat group"
 script = "scripts/pool_bbs.py"
 args = ["layers", "{data:ecoscape-qs-derived}/layers", "{c_run}", "{repo}/species/species.csv"]
-params = { c_run = "/Users/eigensoup/Data/ecoflux-data/runs/bbs-layers/20261118-045443/out" }
+params = { c_run = "/Users/eigensoup/Data/ecoflux-data/runs/bbs-layers/20261118-045443/out", suffix = "_600m" }
+env = { COV_SUFFIX = "{suffix}" }
 timeout = "2h"
 nice = 19
 
@@ -400,9 +403,11 @@ name = "bbs-layers"
 description = "C: BBS accuracy on the 50-species layers (network on both transmission tables vs habitat amount vs habitat fraction; select 2000-2011, test 2012-2018, 2019-2025)"
 script = "scripts/exp_bbs_layers.py"
 args = ["{data:ecoscape-qs-derived}/layers", "{BBS}", "{repo}/species/species.csv", "{species}"]
-params = { species = "wrenti", thetas = "0.25,0.5,1,2,4", ds = "2.625,5.5,11.25,22.5,45", coarsen = "1" }
+# solver = torch (PyTorch MPS) or cli (ecoflux solve; needed at 300 m); tag = output suffix; reuse = suffix of
+# a bbs_cov<reuse>.csv whose candidates are not solved again (see the script's docstring).
+params = { species = "wrenti", thetas = "0.25,0.5,1,2,4", ds = "2.625,5.5,11.25,22.5,45", coarsen = "1", solver = "torch", tag = "", reuse = "" }
 foreach = ["species"]
-env = { THETAS = "{thetas}", DS = "{ds}", COARSEN = "{coarsen}" }
+env = { THETAS = "{thetas}", DS = "{ds}", COARSEN = "{coarsen}", SOLVER = "{solver}", TAG = "{tag}", REUSE = "{reuse}", RAYON_NUM_THREADS = "4" }
 timeout = "3h"
 cooldown = "2m"
 keep_going = true

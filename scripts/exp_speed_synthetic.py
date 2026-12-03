@@ -25,10 +25,9 @@ def main() -> None:
     print(f"# {subprocess.run(['ecoflux', '--version'], capture_output=True, text=True).stdout.strip()}, "
           f"median of {REPEATS} runs")
     print("backend\tsize\tpixels\td\titerations\tseconds\tns_per_pixel_iteration")
-    # Skip the points that would take longest (each is about pixels x d of work): the GPU up to
-    # 12288^2 at every d, the CPU up to 8192^2 at d = 64 (about an hour in all).
-    budget = {"metal": 12288**2 * 128, "cpu": 8192**2 * 64}
-    pts = [(b, n, d) for b in BACKENDS for n in SIZES for d in DS if n * n * d <= budget.get(b, 0)]
+    # The full grid on both backends: iterations level off near 55 on these open landscapes, so the
+    # largest CPU point (12288^2, d = 128) takes about 15 s, and the whole table a few minutes.
+    pts = [(b, n, d) for b in BACKENDS for n in SIZES for d in DS]
     for i, (b, n, d) in enumerate(pts):
         out = subprocess.run(["ecoflux", "bench", "--size", str(n), "-d", str(d), "--backend", b,
                               "--repeats", REPEATS], capture_output=True, text=True)
