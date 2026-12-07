@@ -32,8 +32,8 @@ launches:
 
 ```sh
 brew install gdal juliaup && juliaup add 1.11 && juliaup default 1.11
-envs/ecoscape/setup.sh                                   # EcoScape 0.2.3 venv + requirements.lock
-julia --project=envs/omniscape -e 'using Pkg; Pkg.instantiate()'   # Omniscape 0.6.2, Manifest.toml
+efx env setup --all          # EcoScape 0.2.3 venv (envs/ecoscape) and Omniscape 0.6.2 (envs/omniscape)
+efx env list                 # each environment and when it was last set up
 efx exp run speed-ecoscape --set device=mps,cpu         # 6 cases x 2 devices
 efx exp run speed-omniscape --set threads=14            # 6 cases; the largest took ~1 h on 16 threads
 efx exp run speed-omniscape --set cases=pilwoo:US-NC:21 # one case, as a smoke test

@@ -1,10 +1,10 @@
 """Time EcoScape or Omniscape on this machine, on the rasters of ``speed-published``.
 
 One case per call (``efx exp`` runs one step per case). The baselines run in their own
-environments, set up once:
+environments, set up once with ``efx env setup ecoscape omniscape``:
 
 * EcoScape: ``envs/ecoscape/setup.sh`` (Python venv with the archive's packages);
-* Omniscape: ``julia --project=envs/omniscape -e 'using Pkg; Pkg.instantiate()'``.
+* Omniscape: ``envs/omniscape/setup.sh`` (Julia project pinned by ``Manifest.toml``).
 
 Each call appends one tab-separated line to ``results_speed_<method>.tsv`` in the run's ``out/``:
 method, species, state, d, setting (device or threads), seconds, extra. The first line of the file
