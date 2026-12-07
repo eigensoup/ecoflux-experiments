@@ -4,6 +4,9 @@ name = "ecoflux-experiments"
 version = "0.1.0"
 description = "Numerical experiments for ecoflux: the killed electrical network against EcoScape, Omniscape, eBird and the BBS"
 readme = "README.md"
+# Noncommercial use only (research, teaching, personal); see LICENSE.md.
+license = "PolyForm-Noncommercial-1.0.0"
+license-files = ["LICENSE.md"]
 requires-python = ">=3.12"
 keywords = ["ecology", "connectivity", "circuit", "random walk"]
 classifiers = [
@@ -32,7 +35,7 @@ packages = ["ecoqs"]
 
 [tool.hatch.build.targets.sdist]
 # The sdist carries the package and its tests, not the scripts, registry or legacy results.
-include = ["ecoqs", "tests", "README.md"]
+include = ["ecoqs", "tests", "README.md", "LICENSE.md"]
 
 [dependency-groups]
 dev = ["pytest"]

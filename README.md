@@ -141,3 +141,9 @@ parity, not superiority):
 Not queued: acowoo nonlinear (d = 180, q ~ 5e-5: CG did not finish the first state in 14 min; it
 needs a looser tail tolerance or a different solver), and the absolute metrics in
 `exp_bbs_periods.py` and the continental experiments.
+
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md): free for research, teaching and other noncommercial
+use; commercial use needs separate permission. Some input datasets (IUCN Red List, BirdLife) carry
+their own noncommercial terms.
