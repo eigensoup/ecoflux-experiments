@@ -1,0 +1,24 @@
+name: Publish to PyPI
+
+# Push a tag vX.Y.Z (matching `version` in pyproject.toml) to build and upload.
+# Uses PyPI trusted publishing: no token, but the project must list this repo,
+# workflow `publish.yml` and environment `pypi` as a trusted publisher.
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Tag matches the package version
+        run: |
+          v=$(uv version --short)
+          [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME != version $v"; exit 1; }
+      - run: uv build
+      - run: uv publish

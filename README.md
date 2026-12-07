@@ -11,7 +11,11 @@ Experiments are run and inspected with the `efx` CLI (from ecoflux). Inputs come
 
 ## Setup
 
+The `ecoqs` library alone is on PyPI as `ecoflux-experiments` (`uv add ecoflux-experiments`, then
+`import ecoqs`). To run the experiments, clone this repository and install the solver CLI:
+
 ```sh
+uv tool install ecoflux-cli               # the `ecoflux` / `efx` binaries
 uv sync                                   # Python environment (the ecoqs package + scripts)
 efx config init                           # if you have no ~/.config/ecoflux/config.toml yet
 # then set experiments_dir = "<this checkout>" in it (or export ECOFLUX_EXPERIMENTS)
