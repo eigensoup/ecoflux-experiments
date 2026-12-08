@@ -11,7 +11,11 @@ Experiments are run and inspected with the `efx` CLI (from ecoflux). Inputs come
 
 ## Setup
 
+The `ecoqs` library alone is on PyPI as `ecoflux-experiments` (`uv add ecoflux-experiments`, then
+`import ecoqs`). To run the experiments, clone this repository and install the solver CLI:
+
 ```sh
+uv tool install ecoflux-cli               # the `ecoflux` / `efx` binaries
 uv sync                                   # Python environment (the ecoqs package + scripts)
 efx config init                           # if you have no ~/.config/ecoflux/config.toml yet
 # then set experiments_dir = "<this checkout>" in it (or export ECOFLUX_EXPERIMENTS)
@@ -28,8 +32,8 @@ launches:
 
 ```sh
 brew install gdal juliaup && juliaup add 1.11 && juliaup default 1.11
-envs/ecoscape/setup.sh                                   # EcoScape 0.2.3 venv + requirements.lock
-julia --project=envs/omniscape -e 'using Pkg; Pkg.instantiate()'   # Omniscape 0.6.2, Manifest.toml
+efx env setup --all          # EcoScape 0.2.3 venv (envs/ecoscape) and Omniscape 0.6.2 (envs/omniscape)
+efx env list                 # each environment and when it was last set up
 efx exp run speed-ecoscape --set device=mps,cpu         # 6 cases x 2 devices
 efx exp run speed-omniscape --set threads=14            # 6 cases; the largest took ~1 h on 16 threads
 efx exp run speed-omniscape --set cases=pilwoo:US-NC:21 # one case, as a smoke test
@@ -137,3 +141,9 @@ parity, not superiority):
 Not queued: acowoo nonlinear (d = 180, q ~ 5e-5: CG did not finish the first state in 14 min; it
 needs a looser tail tolerance or a different solver), and the absolute metrics in
 `exp_bbs_periods.py` and the continental experiments.
+
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md): free for research, teaching and other noncommercial
+use; commercial use needs separate permission. Some input datasets (IUCN Red List, BirdLife) carry
+their own noncommercial terms.
