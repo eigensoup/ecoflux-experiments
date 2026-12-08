@@ -100,7 +100,7 @@ def report(emit, title: str, y, effort, arms: dict[str, np.ndarray], schemes: di
 def main() -> None:
     root, derived, bbs, tiger = (Path(a).expanduser() for a in sys.argv[1:5])
     species = sys.argv[5]
-    out_path = out_path(f"results_nl_{species}{SUFFIX}.txt")
+    result_file = out_path(f"results_nl_{species}{SUFFIX}.txt")
     lines: list[str] = []
 
     def emit(s: str) -> None:
@@ -229,7 +229,7 @@ def main() -> None:
     report(emit, "eBird cells (optimistic: picks made here)", cells.counts, cells.effort, e_arms,
            {"spatial blocks": block_folds(cells), "states": np.array(cells.state)})
     emit(f"\nTotal time {time.time() - t0:.0f} s.")
-    out_path.write_text("\n".join(lines) + "\n")
+    result_file.write_text("\n".join(lines) + "\n")
 
 
 if __name__ == "__main__":

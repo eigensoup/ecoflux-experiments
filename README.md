@@ -11,13 +11,38 @@ Experiments are run and inspected with the `efx` CLI (from ecoflux). Inputs come
 
 ## Setup
 
+The `ecoqs` library alone is on PyPI as `ecoflux-experiments` (`uv add ecoflux-experiments`, then
+`import ecoqs`). To run the experiments, clone this repository and install the solver CLI:
+
 ```sh
+uv tool install ecoflux-cli               # the `ecoflux` / `efx` binaries
 uv sync                                   # Python environment (the ecoqs package + scripts)
 efx config init                           # if you have no ~/.config/ecoflux/config.toml yet
 # then set experiments_dir = "<this checkout>" in it (or export ECOFLUX_EXPERIMENTS)
 efx data fetch --all                      # inputs; some datasets need manual steps (efx data list)
 uv run pytest -q tests
 ```
+
+## Baselines on this machine (EcoScape and Omniscape)
+
+`speed-ecoscape` and `speed-omniscape` time the two published methods here, on the rasters and
+settings of the EcoScape reproduction archive's own speed tests, for comparison with
+`speed-published` (ecoflux). Each runs in its own environment, which `scripts/exp_speed_baselines.py`
+launches:
+
+```sh
+brew install gdal juliaup && juliaup add 1.11 && juliaup default 1.11
+efx env setup --all          # EcoScape 0.2.3 venv (envs/ecoscape) and Omniscape 0.6.2 (envs/omniscape)
+efx env list                 # each environment and when it was last set up
+efx exp run speed-ecoscape --set device=mps,cpu         # 6 cases x 2 devices
+efx exp run speed-omniscape --set threads=14            # 6 cases; the largest took ~1 h on 16 threads
+efx exp run speed-omniscape --set cases=pilwoo:US-NC:21 # one case, as a smoke test
+```
+
+EcoScape follows `Notebooks/Analysis/Speed_test.ipynb` (n = (2d+1)^2/36 simulations, tiles of 500,
+batches of 20); Omniscape follows `Notebooks/Omniscape/PrepareRuns.ipynb` (conductance =
+`transmission.tif`, block size 3) and is timed after a warm-up on a crop, so Julia compilation is
+excluded. Results go to `results_speed_<method>.tsv`, headed by the versions used.
 
 ## Running
 
@@ -73,22 +98,52 @@ themselves). `legacy/runners/` holds the old queue scripts; their jobs are now r
 
 ## Pending runs
 
-The follow-up queue deferred on 2026-11-10 (`legacy/runners/run_followup.sh`), as `efx exp` runs.
-Each run writes into its own `out/`, so the old "skip species that already have metrics" logic no
-longer applies: name the species explicitly.
+Done (2026-11-17/18, `queues/accuracy.sh`): `layers/20261117-203044` (50 species; stejay rebuilt in
+`layers/20261118-034639` after a stale empty land cover), `bbs-newspecies` metrics backfill and
+extended grid, `nl-species/20261118-021801` (low s: nonlinear = linear). `bbs-compare/20261117-161408`
+re-records the legacy `results_compare_*` (identical summary).
 
-```sh
-# 1. Metrics backfill (D2, rho, AUC) for species whose legacy results lack them (~40 min).
-efx exp run bbs-newspecies --set species=carchi,pilwoo,rebwoo,reevir,scatan,tuftit,wewwar,whbnut,woothr \
-    --note "metrics backfill"
-# 2. Extended grid for species whose frozen pick was on the grid edge (~1-2 h); pick the species
-#    from the legacy results (grep -lE "frozen: network net (t2 d|t[0-9.]+ d22\.5)|habitat amount ha d22\.5" legacy/results/results_new_*.txt).
-efx exp run bbs-newspecies --set species=<edge species> --set thetas=0.25,0.5,1,2,4 \
-    --set ds=2.625,5.5,11.25,22.5,45 --note "extended grid"
-# 3. Nonlinear settlement at low s (up to 2.5 h).
-efx exp run nl-species --set species=pilwoo,stejay --set s_values=0.005,0.01,0.02,0.05 --timeout 75m
-```
+Done: `bbs-layers/20261118-045443`, experiment C on all 50 species at 600 m (`--set coarsen=2`).
+`ecoscape-paper-check/20261118-132811`: the paper's Cv4 configuration rerun on stejay WY, acowoo OR
+and pilwoo VT matches the published rasters on habitat (Pearson 0.988-0.990, rel L1 0.016-0.049;
+compared on the grid intersection, since the published rasters are trimmed 100 px, not 4d).
 
-Not queued: acowoo nonlinear (d = 180, q ≈ 5e-5: CG did not finish the first state in 14 min; it
+Running: `ecoscape-new`, EcoScape (paper configuration, rerun) vs the killed network on 10 species
+x 3 states chosen by the fixed rule in `select_ecoscape_cases.py` (P0 detections only).
+
+Done: `ecoscape-new/20261118-134206` (network >= EcoScape in 17/20 species-periods, never
+significantly below) and `ecoscape-trunc/20261118-182745` (CG stopped at k = 80 is indistinguishable
+on BBS; k = 40 keeps the comparison; k = 20 gives negative iterates).
+
+Overnight 2026-11-18 (`queues/overnight.sh`, log `runs/overnight-20261118.log`):
+
+* speed with fixed compute resources (quiet machine, normal priority, ecoflux Metal and EcoScape mps
+  on the GPU, CPU methods at 10 threads = the P-cores): `speed-published` with an rtol sweep,
+  `speed-tiles` (EcoScape paper configuration vs ecoflux on ecoscape-new tiles), `speed-ecoscape`,
+  `speed-omniscape`, `speed-synthetic`;
+* accuracy at nice 19: `pooled-layers`, `ecoscape-new` rerun with per-route tables then
+  `pooled-ecoscape`, `ecoscape-rtol` (BBS at rtol 1e-3 to 1e-1), `ecoscape-seed` (EcoScape seed 2),
+  each pooled; `bbs-layers` at 300 m for reevir, ovenbi, haiwoo, hoowar, bawwar.
+
+To add for experiment C (framing: the paper's claim is speed at matched accuracy, so these test
+parity, not superiority):
+
+1. Cluster bootstrap intervals (1-degree cells, as in `bbs-compare`) for each species' gains, plus a
+   pooled estimate across species, in a summary script that reads `bbs_cov_600m.csv` (no re-solves).
+2. EcoScape as an arm on a subset of small-range species, giving a direct non-inferiority comparison
+   of the network against EcoScape with the same inputs, with time to solution recorded as an outcome
+   (accuracy runs stay at nice 19; speed is measured separately when the machine is quiet).
+3. 300 m confirmation for the species with clear effects (reevir, ovenbi, haiwoo, hoowar, bawwar).
+4. A wider grid (theta > 4, d > 45) where picks land on the edge.
+5. Investigate why scatan differs between `bbs-newspecies` (forest land cover, eastern region) and
+   `bbs-layers` (own range and habitat).
+
+Not queued: acowoo nonlinear (d = 180, q ~ 5e-5: CG did not finish the first state in 14 min; it
 needs a looser tail tolerance or a different solver), and the absolute metrics in
 `exp_bbs_periods.py` and the continental experiments.
+
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md): free for research, teaching and other noncommercial
+use; commercial use needs separate permission. Some input datasets (IUCN Red List, BirdLife) carry
+their own noncommercial terms.

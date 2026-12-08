@@ -219,6 +219,203 @@ args = ["{CONFORM}"]
 # Solvers, walkers and theory checks
 
 [[experiment]]
+name = "speed-published"
+description = "Wall-clock solve time on EcoScape's timed rasters vs its published EcoScape and Omniscape times"
+script = "scripts/exp_speed_published.py"
+args = ["{CONFORM}"]
+params = { rtols = "1e-6", threads = "10", repeats = "3" }
+env = { RTOLS = "{rtols}", RAYON_NUM_THREADS = "{threads}", REPEATS = "{repeats}" }
+stdout = "results_speed_published.txt"
+
+[[experiment]]
+name = "speed-tiles"
+description = "Time to solution on ecoscape-new tiles: EcoScape paper configuration (1000 sims) vs ecoflux at several CG tolerances"
+script = "scripts/exp_speed_tiles.py"
+args = ["{data:ecoscape-qs-derived}/ecoscape-new", "{cases}"]
+params = { cases = "reevir:PA:49,herthr:ME:44,wesmea:CO:46,westan:OR:47,westan:CA:47", rtols = "1e-6,1e-4,1e-3,1e-2", threads = "10", repeats = "5" }
+env = { RTOLS = "{rtols}", RAYON_NUM_THREADS = "{threads}", REPEATS = "{repeats}" }
+timeout = "4h"
+
+[[experiment]]
+name = "speed-ecoscape"
+description = "EcoScape 0.2.3 timed on this machine on the speed-published rasters (env: envs/ecoscape/setup.sh)"
+script = "scripts/exp_speed_baselines.py"
+args = ["{CONFORM}", "ecoscape", "{cases}", "{device}"]
+params = { cases = "acowoo:US-CA:22,acowoo:US-CA:45,acowoo:US-CA:90,pilwoo:US-NC:21,pilwoo:US-NC:42,pilwoo:US-NC:84", device = "mps" }
+foreach = ["cases", "device"]
+timeout = "2h"
+cooldown = "1m"
+keep_going = true
+
+[[experiment]]
+name = "speed-omniscape"
+description = "Omniscape.jl timed on this machine on the speed-published rasters (env: envs/omniscape)"
+script = "scripts/exp_speed_baselines.py"
+args = ["{CONFORM}", "omniscape", "{cases}", "{threads}"]
+# solver: Circuitscape's cg+amg (as published) or cholmod (direct; for the windows where cg+amg fails).
+params = { cases = "acowoo:US-CA:22,acowoo:US-CA:45,acowoo:US-CA:90,pilwoo:US-NC:21,pilwoo:US-NC:42,pilwoo:US-NC:84", threads = "14", solver = "cg+amg" }
+env = { OMNISCAPE_SOLVER = "{solver}" }
+foreach = ["cases", "threads"]
+timeout = "3h"
+cooldown = "2m"
+keep_going = true
+
+[[experiment]]
+name = "omniscape-check"
+description = "Omniscape here vs the archive's published map and time (default: acowoo US-OR, published 40.5 s)"
+script = "scripts/exp_speed_baselines.py"
+args = ["{CONFORM}", "omniscape", "{species}:{state}:{radius}", "{threads}"]
+params = { species = "acowoo", state = "US-OR", radius = "45", threads = "10" }
+timeout = "1h"
+
+[[experiment.then]]
+script = "scripts/check_omniscape_published.py"
+args = ["{CONFORM}", "{species}", "{state}", "{radius}", "{threads}"]
+stdout = "results_omniscape_check.txt"
+
+[[experiment]]
+name = "omniscape-all"
+description = "Omniscape on all 51 archive rasters at the published radius, each checked against the published map and time"
+script = "scripts/exp_speed_baselines.py"
+args = ["{CONFORM}", "omniscape", "{cases}", "{threads}"]
+params = { cases = "stejay:US-AZ:22,pilwoo:US-ND:42,acowoo:US-OR:45,stejay:US-NV:22,acowoo:US-NM:45,stejay:US-UT:22,acowoo:US-NV:45,stejay:US-WY:22,stejay:US-NM:22,stejay:US-CO:22,acowoo:US-AZ:45,stejay:US-CA:22,pilwoo:US-KS:42,stejay:US-MT:22,stejay:US-OR:22,stejay:US-WA:22,stejay:US-ID:22,pilwoo:US-MA:42,pilwoo:US-IA:42,pilwoo:US-VT:42,pilwoo:US-NH:42,acowoo:US-CA:45,pilwoo:US-OK:42,pilwoo:US-CA:42,pilwoo:US-IN:42,pilwoo:US-MT:42,pilwoo:US-FL:42,pilwoo:US-OR:42,pilwoo:US-OH:42,pilwoo:US-WA:42,pilwoo:US-SC:42,pilwoo:US-WI:42,pilwoo:US-PA:42,pilwoo:US-IL:42,pilwoo:US-ME:42,pilwoo:US-MS:42,pilwoo:US-AR:42,pilwoo:US-ID:42,pilwoo:US-AL:42,pilwoo:US-LA:42,pilwoo:US-MO:42,pilwoo:US-TN:42,pilwoo:US-WV:42,pilwoo:US-KY:42,pilwoo:US-TX:42,pilwoo:US-MN:42,pilwoo:US-NC:42,pilwoo:US-VA:42,pilwoo:US-GA:42,pilwoo:US-MI:42,pilwoo:US-NY:42", threads = "10" }
+foreach = ["cases"]
+timeout = "2h"
+cooldown = "30s"
+keep_going = true
+
+[[experiment.then]]
+script = "scripts/check_omniscape_published.py"
+args = ["{CONFORM}", "{cases}", "{threads}"]
+stdout = "results_omniscape_check.txt"
+
+[[experiment]]
+name = "speed-synthetic"
+description = "ecoflux time and iterations on synthetic landscapes over size and dispersal distance (scaling figure)"
+script = "scripts/exp_speed_synthetic.py"
+params = { threads = "10" }
+env = { RAYON_NUM_THREADS = "{threads}" }
+stdout = "results_speed_synthetic.tsv"
+
+[[experiment]]
+name = "layers"
+description = "EcoScape-style layers (range, land cover, habitat, IUCN resistance, refined transmission) for species/species.csv"
+script = "scripts/exp_layers.py"
+args = ["{repo}/species/species.csv", "{species}", "{data:iucn-habitat}/iucn_habitatclassification_composite_lvl2_ver004.tif", "{data:ecoscape-qs-derived}/layers"]
+params = { species = "acowoo,pilwoo,stejay,acafly,bawwar,blujay,btnwar,carchi,cerwar,dowwoo,eawpew,grcfly,haiwoo,hoowar,kenwar,louwat,ovenbi,rebwoo,reevir,scatan,tuftit,veery,wewwar,whbnut,woothr,yetvir,boboli,dickci,easmea,graspa,horlar,larbun,savspa,wesmea,brespa,brnthr,fiespa,prawar,sagthr,spotow,wrenti,yebcha,hamfly,herthr,mouchi,pygnut,towwar,westan,comyel,swaspa" }
+foreach = ["species"]
+timeout = "1h"
+cooldown = "10s"
+keep_going = true
+
+[[experiment.then]]
+script = "scripts/summarize_layers.py"
+args = ["{data:ecoscape-qs-derived}/layers", "{species}"]
+
+[[experiment]]
+name = "ecoscape-paper-check"
+description = "Rerun EcoScape's paper configuration (Cv4: half-Cauchy, 1000 simulations, border 4d) on archive states; compare with the published repopulation and time it"
+script = "scripts/check_ecoscape_paper.py"
+args = ["{CONFORM}", "{case}", "mps"]
+params = { case = "stejay:US-WY:22,acowoo:US-OR:45,pilwoo:US-VT:42" }
+foreach = ["case"]
+timeout = "4h"
+cooldown = "2m"
+keep_going = true
+nice = 19
+
+[[experiment]]
+name = "ecoscape-new"
+description = "EcoScape (paper configuration, rerun) vs killed network on new species, state tiles from the 50-species layers, scored on BBS with bootstrap CIs"
+script = "scripts/exp_ecoscape_newspecies.py"
+args = ["{data:ecoscape-qs-derived}/layers", "{data:ecoscape-qs-derived}/ecoscape-new", "{BBS}", "{TIGER}", "{repo}/species/species.csv", "{c_run}", "{case}"]
+params = { case = "reevir:VT+NH", c_run = "/Users/eigensoup/Data/ecoflux-data/runs/bbs-layers/20261118-045443/out" }
+foreach = ["case"]
+timeout = "24h"
+cooldown = "2m"
+keep_going = true
+nice = 19
+inputs = ["bbs-routes", "tiger-states"]
+
+[[experiment]]
+name = "ecoscape-trunc"
+description = "ecoscape-new cases with the network solved by CG stopped at k iterations (accuracy vs cost in iterations; EcoScape rasters and tiles reused)"
+script = "scripts/exp_ecoscape_newspecies.py"
+args = ["{data:ecoscape-qs-derived}/layers", "{data:ecoscape-qs-derived}/ecoscape-new", "{BBS}", "{TIGER}", "{repo}/species/species.csv", "{c_run}", "{case}"]
+params = { case = "blujay:PA+NY+WI,reevir:PA+NY+WI,westan:CA+OR+WA,herthr:NY+ME+CA,easmea:TX+IL+PA,wesmea:CO+CA+WY,spotow:CA+OR+WA,fiespa:PA+IL+NY,pilwoo:PA+NY+AL,stejay:CA+OR+WA", c_run = "/Users/eigensoup/Data/ecoflux-data/runs/bbs-layers/20261118-045443/out", k = "20,40,80" }
+env = { TRUNC_K = "{k}" }
+foreach = ["case"]
+timeout = "6h"
+cooldown = "1m"
+keep_going = true
+nice = 19
+inputs = ["bbs-routes", "tiger-states"]
+
+[[experiment]]
+name = "ecoscape-rtol"
+description = "ecoscape-new cases with the network solved at looser CG tolerances (BBS accuracy and iterations per tolerance; EcoScape rasters reused)"
+script = "scripts/exp_ecoscape_newspecies.py"
+args = ["{data:ecoscape-qs-derived}/layers", "{data:ecoscape-qs-derived}/ecoscape-new", "{BBS}", "{TIGER}", "{repo}/species/species.csv", "{c_run}", "{case}"]
+params = { case = "blujay:PA+NY+WI,reevir:PA+NY+WI,westan:CA+OR+WA,herthr:NY+ME+CA,easmea:TX+IL+PA,wesmea:CO+CA+WY,spotow:CA+OR+WA,fiespa:PA+IL+NY,pilwoo:PA+NY+AL,stejay:CA+OR+WA", c_run = "/Users/eigensoup/Data/ecoflux-data/runs/bbs-layers/20261118-045443/out", rtols = "1e-3,1e-2,3e-2,1e-1" }
+env = { TRUNC_RTOL = "{rtols}" }
+foreach = ["case"]
+timeout = "6h"
+cooldown = "1m"
+keep_going = true
+nice = 19
+inputs = ["bbs-routes", "tiger-states"]
+
+[[experiment]]
+name = "ecoscape-seed"
+description = "ecoscape-new with EcoScape rerun at another seed (Monte Carlo noise of the EcoScape arm), species with significant network leads"
+script = "scripts/exp_ecoscape_newspecies.py"
+args = ["{data:ecoscape-qs-derived}/layers", "{data:ecoscape-qs-derived}/ecoscape-new", "{BBS}", "{TIGER}", "{repo}/species/species.csv", "{c_run}", "{case}"]
+params = { case = "reevir:PA+NY+WI,westan:CA+OR+WA,wesmea:CO+CA+WY,fiespa:PA+IL+NY,stejay:CA+OR+WA", c_run = "/Users/eigensoup/Data/ecoflux-data/runs/bbs-layers/20261118-045443/out", seed = "2" }
+env = { ECOSCAPE_SEED = "{seed}" }
+foreach = ["case"]
+timeout = "8h"
+cooldown = "1m"
+keep_going = true
+nice = 19
+inputs = ["bbs-routes", "tiger-states"]
+
+[[experiment]]
+name = "pooled-ecoscape"
+description = "Pooled BBS accuracy across species for an ecoscape-new/-rtol/-seed run (cluster bootstrap over 1-degree cells)"
+script = "scripts/pool_bbs.py"
+args = ["ecoscape", "{run_out}"]
+params = { run_out = "" }
+timeout = "2h"
+nice = 19
+
+[[experiment]]
+name = "pooled-layers"
+description = "Pooled BBS accuracy across the 50 species of experiment C, overall and per habitat group"
+script = "scripts/pool_bbs.py"
+args = ["layers", "{data:ecoscape-qs-derived}/layers", "{c_run}", "{repo}/species/species.csv"]
+params = { c_run = "/Users/eigensoup/Data/ecoflux-data/runs/bbs-layers/20261118-045443/out", suffix = "_600m" }
+env = { COV_SUFFIX = "{suffix}" }
+timeout = "2h"
+nice = 19
+
+[[experiment]]
+name = "bbs-layers"
+description = "C: BBS accuracy on the 50-species layers (network on both transmission tables vs habitat amount vs habitat fraction; select 2000-2011, test 2012-2018, 2019-2025)"
+script = "scripts/exp_bbs_layers.py"
+args = ["{data:ecoscape-qs-derived}/layers", "{BBS}", "{repo}/species/species.csv", "{species}"]
+# solver = torch (PyTorch MPS) or cli (ecoflux solve; needed at 300 m); tag = output suffix; reuse = suffix of
+# a bbs_cov<reuse>.csv whose candidates are not solved again (see the script's docstring).
+params = { species = "wrenti", thetas = "0.25,0.5,1,2,4", ds = "2.625,5.5,11.25,22.5,45", coarsen = "1", solver = "torch", tag = "", reuse = "" }
+foreach = ["species"]
+env = { THETAS = "{thetas}", DS = "{ds}", COARSEN = "{coarsen}", SOLVER = "{solver}", TAG = "{tag}", REUSE = "{reuse}", RAYON_NUM_THREADS = "4" }
+timeout = "3h"
+cooldown = "2m"
+keep_going = true
+nice = 19
+inputs = ["bbs-routes"]
+stdout = "results_layers.txt"
+
+[[experiment]]
 name = "e1"
 description = "E1: unbiasedness and variance of the split schemes"
 script = "scripts/exp_e1_variance.py"
@@ -351,3 +548,71 @@ name = "moments"
 description = "Moments: moments"
 script = "scripts/exp_moments.py"
 stdout = "results_moments.txt"
+
+
+# ----------------------------------------------------------------------------------------------
+# Distinct visitors and step weighting: the draft "Dispersal by random walk: two approaches"
+# (26 Nov 2026) against exact solves, on small synthetic rasters (ecoqs/dispersal.py).
+
+[[experiment]]
+name = "draft-check"
+description = "E3: draft Approach 1 extrapolation and Approach 2 kernel table vs exact; power-law mixture quadrature; ecoflux --distinct vs exact"
+script = "scripts/exp_draft_check.py"
+args = ["{parts}"]
+params = { parts = "extrap,kernel,quad,cli" }
+timeout = "6h"
+
+[[experiment]]
+name = "patches"
+description = "E1: isolated n x n habitat patches; visits, self-visits, distinct visitors, draft S1, Approach 2 and power-law mixtures"
+script = "scripts/exp_patches.py"
+args = ["{sizes}", "{ds}", "{m}"]
+params = { sizes = "1,2,4,8,16,32,64", ds = "10,20,50", m = "20", matrix_r = "10,100,10000", matrix_p = "0.5,0.1,0.01", j = "24" }
+env = { MATRIX_R = "{matrix_r}", MATRIX_P = "{matrix_p}", J = "{j}" }
+timeout = "8h"
+
+[[experiment]]
+name = "two-patches"
+description = "E2: two patches across a gap; distinct visitors from the other patch (S_ext) and the arrival probability"
+script = "scripts/exp_two_patches.py"
+args = ["{sizes}", "{gaps}", "{ds}"]
+params = { sizes = "8,16", gaps = "1,2,4,8,16,32,64", ds = "10,20,50", matrix_r = "10,100,10000", matrix_p = "0.5,0.1,0.01" }
+env = { MATRIX_R = "{matrix_r}", MATRIX_P = "{matrix_p}" }
+timeout = "4h"
+
+[[experiment]]
+name = "bbs-distinct"
+description = "Distinct visitors S and power-law visits (beta 0.5, 1) at each species' frozen network pick from the C run (600 m), scored on BBS against psi and habitat fraction"
+script = "scripts/exp_bbs_distinct.py"
+args = ["{data:ecoscape-qs-derived}/layers", "{repo}/species/species.csv", "{c_run}", "{species}"]
+params = { species = "acowoo,pilwoo,stejay,acafly,bawwar,blujay,btnwar,carchi,cerwar,dowwoo,eawpew,grcfly,haiwoo,hoowar,kenwar,louwat,ovenbi,rebwoo,reevir,scatan,tuftit,veery,wewwar,whbnut,woothr,yetvir,boboli,dickci,easmea,graspa,horlar,larbun,savspa,wesmea,brespa,brnthr,fiespa,prawar,sagthr,spotow,wrenti,yebcha,hamfly,herthr,mouchi,pygnut,towwar,westan,comyel,swaspa", c_run = "/Users/eigensoup/Data/ecoflux-data/runs/bbs-layers/20261118-045443/out", parts = "distinct,power", betas = "0.5,1", j = "16", gap_tol = "1e-2" }
+foreach = ["species"]
+env = { PARTS = "{parts}", BETAS = "{betas}", J = "{j}", GAP_TOL = "{gap_tol}", COARSEN = "2", RAYON_NUM_THREADS = "4", OMP_NUM_THREADS = "4", VECLIB_MAXIMUM_THREADS = "4", PYTORCH_MPS_HIGH_WATERMARK_RATIO = "0.4", PYTORCH_MPS_LOW_WATERMARK_RATIO = "0.3" }
+timeout = "1h"
+cooldown = "1m"
+keep_going = true
+nice = 19
+
+[[experiment]]
+name = "ecoscape-theta"
+description = "ecoscape-new cases with the default network (EcoScape's table and d) at theta 0.25..32: does accuracy move towards EcoScape's as theta grows (best-path limit), and Spearman correlation with EcoScape's map at the stops (EcoScape rasters reused)"
+script = "scripts/exp_ecoscape_newspecies.py"
+args = ["{data:ecoscape-qs-derived}/layers", "{data:ecoscape-qs-derived}/ecoscape-new", "{BBS}", "{TIGER}", "{repo}/species/species.csv", "{c_run}", "{case}"]
+params = { case = "blujay:PA+NY+WI,reevir:PA+NY+WI,westan:CA+OR+WA,herthr:NY+ME+CA,easmea:TX+IL+PA,wesmea:CO+CA+WY,spotow:CA+OR+WA,fiespa:PA+IL+NY,pilwoo:PA+NY+AL,stejay:CA+OR+WA", c_run = "/Users/eigensoup/Data/ecoflux-data/runs/bbs-layers/20261118-045443/out", thetas = "0.25,0.5,1,2,4,8,16,32" }
+env = { THETA_SWEEP = "{thetas}", OMP_NUM_THREADS = "4", VECLIB_MAXIMUM_THREADS = "4", PYTORCH_MPS_HIGH_WATERMARK_RATIO = "0.4", PYTORCH_MPS_LOW_WATERMARK_RATIO = "0.3" }
+foreach = ["case"]
+timeout = "2h"
+cooldown = "1m"
+keep_going = true
+nice = 19
+inputs = ["bbs-routes", "tiger-states"]
+
+[[experiment]]
+name = "iterations-geometry"
+description = "CG iterations (ecoflux solve, rtol 1e-6) on the 50 species' 600 m grids at the default and frozen picks, against the bound and the geometry of fully permeable terrain"
+script = "scripts/exp_iterations_geometry.py"
+args = ["{data:ecoscape-qs-derived}/layers", "{repo}/species/species.csv", "{c_run}", "{species}"]
+params = { species = "acowoo,pilwoo,stejay,acafly,bawwar,blujay,btnwar,carchi,cerwar,dowwoo,eawpew,grcfly,haiwoo,hoowar,kenwar,louwat,ovenbi,rebwoo,reevir,scatan,tuftit,veery,wewwar,whbnut,woothr,yetvir,boboli,dickci,easmea,graspa,horlar,larbun,savspa,wesmea,brespa,brnthr,fiespa,prawar,sagthr,spotow,wrenti,yebcha,hamfly,herthr,mouchi,pygnut,towwar,westan,comyel,swaspa", c_run = "/Users/eigensoup/Data/ecoflux-data/runs/bbs-layers/20261118-045443/out", rtol = "1e-6" }
+env = { RTOL = "{rtol}", RAYON_NUM_THREADS = "4", COARSEN = "2" }
+timeout = "3h"
+nice = 19

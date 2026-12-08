@@ -54,6 +54,7 @@ SINGLE = ("habitat fraction", "habitat amount", "network default", "network eBir
 PAIRS = {"network pick + ha": ("network eBird pick", "habitat amount"),
          "EcoScape + ha": ("EcoScape", "habitat amount"),
          "Omniscape + ha": ("Omniscape", "habitat amount")}
+SUMMARY = ("habitat fraction", "network eBird pick", "network pick + ha", "EcoScape", "Omniscape", "Omniscape + ha")
 
 
 def read(path: Path):
@@ -180,7 +181,7 @@ def evaluate(rows, period, emit, summary, species):
             line += (f"   || vs {REF2}: {d[0]:+7.1f} [{lo[0]:+6.1f},{hi[0]:+6.1f}]{star(lo[0], hi[0])} | "
                      f"{d[1]:+.3f} [{lo[1]:+.3f},{hi[1]:+.3f}]{star(lo[1], hi[1])}")
         emit(line)
-    for n in ("habitat fraction", "network eBird pick", "network pick + ha", "EcoScape", "Omniscape", "Omniscape + ha"):
+    for n in (x for x in SUMMARY if x in met):
         summary.append((species, period, len(y), n, met[n]["LL"] - base_ll, met[n]["D2"], met[n]["rho"], met[n]["AUC"],
                         None if n == REF else ci[n][:, 0], None if n == REF2 else ci2[n][:, 1]))
 

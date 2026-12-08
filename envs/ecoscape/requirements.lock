@@ -1,0 +1,44 @@
+affine==3.0.1
+attrs==26.1.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+click-plugins==1.1.1.2
+cligj==0.7.2
+contourpy==1.4.0
+cycler==0.12.1
+ebird-api==3.4.2
+ecoscape-connectivity @ file:///Users/eigensoup/Data/ecoflux-data/sources/ecoscape-reproduction/packages/ecoscape_connectivity-0.2.3.tar.gz
+ecoscape-layers @ file:///Users/eigensoup/Data/ecoflux-data/sources/ecoscape-reproduction/packages/ecoscape_layers-0.0.7.tar.gz
+ecoscape-utilities @ file:///Users/eigensoup/Data/ecoflux-data/sources/ecoscape-reproduction/packages/ecoscape_utilities-0.0.45.tar.gz
+filelock==4.3.2
+fiona==1.10.1
+fonttools==4.69.1
+fsspec==2026.9.0
+gdal==3.13.3
+idna==3.20
+jinja2==3.1.6
+kiwisolver==1.5.1
+markupsafe==3.0.4
+matplotlib==3.11.2
+mpmath==1.3.0
+networkx==3.7
+numpy==2.5.5
+packaging==26.4
+pandas==3.1.2
+pillow==13.0.0
+pyparsing==3.3.3
+pyproj==3.8.0
+python-dateutil==4.0.0
+rasterio==1.5.2
+requests==2.34.2
+scgt @ file:///Users/eigensoup/Data/ecoflux-data/sources/ecoscape-reproduction/packages/scgt-0.0.32.tar.gz
+scipy==1.18.1
+setuptools==84.2.1
+shapely==2.2.0
+sympy==1.14.0
+torch==2.15.0
+typing-extensions==4.16.0
+tzdata==2026.6
+urllib3==2.8.0
+wheel==0.48.0

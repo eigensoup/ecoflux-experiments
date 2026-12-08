@@ -127,7 +127,7 @@ nvtx = [
 ]
 
 [[package]]
-name = "ecoqs"
+name = "ecoflux-experiments"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

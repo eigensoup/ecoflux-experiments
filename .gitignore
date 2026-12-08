@@ -5,3 +5,4 @@ __pycache__/
 # Run outputs live in the data root (efx exp path), not here.
 results_*.txt
 !legacy/results/*
+.efx-ready

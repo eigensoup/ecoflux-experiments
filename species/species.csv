@@ -1,0 +1,51 @@
+key,ebird,group,common,sci,aou,iucn_year,iucn_habitats,st_2023,avonet_name,hwi,dispersal_km,dispersal_px
+acowoo,acowoo,archive,Acorn Woodpecker,Melanerpes formicivorus,4070,2024,6,True,Melanerpes formicivorus,28.0,14.00,46.67
+pilwoo,pilwoo,archive,Pileated Woodpecker,Dryocopus pileatus,4050,2025,6,True,Dryocopus pileatus,25.3,12.65,42.17
+stejay,stejay,archive,Steller's Jay,Cyanocitta stelleri,4780,2025,5,True,Cyanocitta stelleri,13.7,6.85,22.83
+acafly,acafly,eastern forest,Acadian Flycatcher,Empidonax virescens,4650,2021,7,True,Empidonax virescens,27.5,13.75,45.83
+bawwar,bawwar,eastern forest,Black-and-white Warbler,Mniotilta varia,6360,2021,8,True,Mniotilta varia,25.5,12.75,42.50
+blujay,blujay,eastern forest,Blue Jay,Cyanocitta cristata,4770,2025,11,True,Cyanocitta cristata,17.4,8.70,29.00
+btnwar,btnwar,eastern forest,Black-throated Green Warbler,Setophaga virens,6670,2021,4,True,Setophaga virens,26.5,13.25,44.17
+carchi,carchi,eastern forest,Carolina Chickadee,Poecile carolinensis,7360,2025,6,True,Poecile carolinensis,19.5,9.75,32.50
+cerwar,cerwar,eastern forest,Cerulean Warbler,Setophaga cerulea,6580,2021,3,True,Setophaga cerulea,33.2,16.60,55.33
+dowwoo,dowwoo,eastern forest,Downy Woodpecker,Dryobates pubescens,3940,2025,4,True,Dryobates pubescens,27.0,13.50,45.00
+eawpew,eawpew,eastern forest,Eastern Wood-Pewee,Contopus virens,4610,2021,4,True,Contopus virens,31.0,15.50,51.67
+grcfly,grcfly,eastern forest,Great Crested Flycatcher,Myiarchus crinitus,4520,2021,9,True,Myiarchus crinitus,21.4,10.70,35.67
+haiwoo,haiwoo,eastern forest,Hairy Woodpecker,Leuconotopicus villosus,3930,2020,2,True,Dryobates villosus,25.3,12.65,42.17
+hoowar,hoowar,eastern forest,Hooded Warbler,Setophaga citrina,6840,2021,2,True,Setophaga citrina,21.5,10.75,35.83
+kenwar,kenwar,eastern forest,Kentucky Warbler,Geothlypis formosa,6770,2021,2,True,Geothlypis formosa,24.9,12.45,41.50
+louwat,louwat,eastern forest,Louisiana Waterthrush,Parkesia motacilla,6760,2021,4,True,Parkesia motacilla,29.7,14.85,49.50
+ovenbi,ovenbi1,eastern forest,Ovenbird,Seiurus aurocapilla,6740,2021,4,True,Seiurus aurocapilla,24.9,12.45,41.50
+rebwoo,rebwoo,eastern forest,Red-bellied Woodpecker,Melanerpes carolinus,4090,2024,8,True,Melanerpes carolinus,28.2,14.10,47.00
+reevir,reevir1,eastern forest,Red-eyed Vireo,Vireo olivaceus,6240,2019,8,True,Vireo olivaceus,29.8,14.90,49.67
+scatan,scatan,eastern forest,Scarlet Tanager,Piranga olivacea,6080,2025,7,True,Piranga olivacea,30.9,15.45,51.50
+tuftit,tuftit,eastern forest,Tufted Titmouse,Baeolophus bicolor,7310,2025,6,True,Baeolophus bicolor,16.1,8.05,26.83
+veery,veery,eastern forest,Veery,Catharus fuscescens,7560,2018,3,True,Catharus fuscescens,28.5,14.25,47.50
+wewwar,woewar1,eastern forest,Worm-eating Warbler,Helmitheros vermivorum,6390,2021,2,True,Helmitheros vermivorum,26.2,13.10,43.67
+whbnut,whbnut,eastern forest,White-breasted Nuthatch,Sitta carolinensis,7270,2025,5,True,Sitta carolinensis,31.2,15.60,52.00
+woothr,woothr,eastern forest,Wood Thrush,Hylocichla mustelina,7550,2020,3,True,Hylocichla mustelina,26.9,13.45,44.83
+yetvir,yetvir,eastern forest,Yellow-throated Vireo,Vireo flavifrons,6280,2021,6,True,Vireo flavifrons,33.8,16.90,56.33
+boboli,boboli,grassland,Bobolink,Dolichonyx oryzivorus,4940,2025,9,True,Dolichonyx oryzivorus,35.4,17.70,59.00
+dickci,dickci,grassland,Dickcissel,Spiza americana,6040,2025,6,True,Spiza americana,26.4,13.20,44.00
+easmea,easmea,grassland,Eastern Meadowlark,Sturnella magna,5010,2020,12,True,Sturnella magna,24.8,12.40,41.33
+graspa,graspa,grassland,Grasshopper Sparrow,Ammodramus savannarum,5460,2021,5,True,Ammodramus savannarum,21.1,10.55,35.17
+horlar,horlar,grassland,Horned Lark,Eremophila alpestris,4740,2019,14,True,Eremophila alpestris,38.6,19.30,64.33
+larbun,larbun,grassland,Lark Bunting,Calamospiza melanocorys,6050,2021,5,True,Calamospiza melanocorys,24.3,12.15,40.50
+savspa,savspa,grassland,Savannah Sparrow,Passerculus sandwichensis,5420,2021,25,True,Passerculus sandwichensis,24.1,12.05,40.17
+wesmea,wesmea,grassland,Western Meadowlark,Sturnella neglecta,5011,2018,9,True,Sturnella neglecta,27.8,13.90,46.33
+brespa,brespa,shrubland,Brewer's Sparrow,Spizella breweri,5620,2021,2,True,Spizella breweri,20.5,10.25,34.17
+brnthr,brnthr,shrubland,Brown Thrasher,Toxostoma rufum,7050,2025,2,True,Toxostoma rufum,13.9,6.95,23.17
+fiespa,fiespa,shrubland,Field Sparrow,Spizella pusilla,5630,2021,8,True,Spizella pusilla,16.7,8.35,27.83
+prawar,prawar,shrubland,Prairie Warbler,Setophaga discolor,6730,2021,6,True,Setophaga discolor,20.0,10.00,33.33
+sagthr,sagthr,shrubland,Sage Thrasher,Oreoscoptes montanus,7020,2025,3,True,Oreoscoptes montanus,26.0,13.00,43.33
+spotow,spotow,shrubland,Spotted Towhee,Pipilo maculatus,5880,2021,12,True,Pipilo maculatus,13.7,6.85,22.83
+wrenti,wrenti,shrubland,Wrentit,Chamaea fasciata,7420,2021,2,True,Chamaea fasciata,11.8,5.90,19.67
+yebcha,yebcha,shrubland,Yellow-breasted Chat,Icteria virens,6830,2021,8,True,Icteria virens,21.3,10.65,35.50
+hamfly,hamfly,western forest,Hammond's Flycatcher,Empidonax hammondii,4680,2021,4,True,Empidonax hammondii,23.1,11.55,38.50
+herthr,herthr,western forest,Hermit Thrush,Catharus guttatus,7590,2021,4,True,Catharus guttatus,26.9,13.45,44.83
+mouchi,mouchi,western forest,Mountain Chickadee,Poecile gambeli,7380,2025,4,True,Poecile gambeli,19.2,9.60,32.00
+pygnut,pygnut,western forest,Pygmy Nuthatch,Sitta pygmaea,7300,2025,2,True,Sitta pygmaea,18.0,9.00,30.00
+towwar,towwar,western forest,Townsend's Warbler,Setophaga townsendi,6680,2021,2,True,Setophaga townsendi,27.8,13.90,46.33
+westan,westan,western forest,Western Tanager,Piranga ludoviciana,6070,2025,6,True,Piranga ludoviciana,28.6,14.30,47.67
+comyel,comyel,wetland,Common Yellowthroat,Geothlypis trichas,6810,2021,5,True,Geothlypis trichas,16.1,8.05,26.83
+swaspa,swaspa,wetland,Swamp Sparrow,Melospiza georgiana,5840,2021,8,True,Melospiza georgiana,19.1,9.55,31.83
