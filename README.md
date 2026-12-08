@@ -11,17 +11,21 @@ Experiments are run and inspected with the `efx` CLI (from ecoflux). Inputs come
 
 ## Setup
 
-The `ecoqs` library alone is on PyPI as `ecoflux-experiments` (`uv add ecoflux-experiments`, then
-`import ecoqs`). To run the experiments, clone this repository and install the solver CLI:
+This repository is the reproducibility package: a tagged commit, its locked Python environment
+(`uv.lock`) and the experiment registry (`experiments.toml`) together pin what a result was computed
+with. `efx` (from ecoflux) sets it up:
 
 ```sh
-uv tool install ecoflux-cli               # the `ecoflux` / `efx` binaries
-uv sync                                   # Python environment (the ecoqs package + scripts)
-efx config init                           # if you have no ~/.config/ecoflux/config.toml yet
-# then set experiments_dir = "<this checkout>" in it (or export ECOFLUX_EXPERIMENTS)
+uv tool install 'ecoflux-cli>=0.3,<0.4'   # the `ecoflux` / `efx` binaries
+efx exp init --tag <tag>                  # clone at <tag>, uv sync --locked, set experiments_dir
 efx data fetch --all                      # inputs; some datasets need manual steps (efx data list)
-uv run pytest -q tests
+efx env setup --all                       # EcoScape and Omniscape, for the baseline comparisons
+efx exp run <experiment>                  # see efx exp list
 ```
+
+Leave out `--tag` for the latest version. `efx exp init <dir>` adopts an existing checkout instead
+of cloning. `requires_efx` in `experiments.toml` names the efx versions a tag was run with. Tests:
+`uv run pytest -q tests`.
 
 ## Baselines on this machine (EcoScape and Omniscape)
 

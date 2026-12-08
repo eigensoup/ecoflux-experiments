@@ -9,6 +9,10 @@
 # step's stdout to this file in out/), timeout and cooldown per step, then (steps after the rest
 # succeed), inputs (datasets used without a placeholder), keep_going.
 
+# efx versions these experiments are run with; efx refuses to run them otherwise. Use the
+# ">=X, <Y" form: it is also how the install hint spells it for uv.
+requires_efx = ">=0.3, <0.4"
+
 [defaults]
 python = ["uv", "run", "--frozen", "--project", "{repo}", "python", "-u"]
 nice = 15
