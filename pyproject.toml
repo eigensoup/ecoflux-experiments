@@ -12,6 +12,9 @@ dependencies = [
     "torch>=2.14.1",
 ]
 
+[project.scripts]
+efx-view = "ecoqs.view:main"
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
@@ -21,3 +24,8 @@ packages = ["ecoqs"]
 
 [dependency-groups]
 dev = ["pytest"]
+# Map viewer (efx-view): uv run --group viz efx-view ...
+viz = ["geolibre>=3.11"]
+
+[tool.uv]
+default-groups = ["dev", "viz"]

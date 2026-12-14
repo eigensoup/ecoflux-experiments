@@ -21,6 +21,8 @@ CONFORM = "{DATA}/US-Conform"
 DERIVED = "{data:ecoscape-qs-derived}/ecoscape-qs"     # caches shared between runs
 BBS = "{data:bbs}"                                     # bbs-routes is read from beside it
 TIGER = "{data:tiger-states}/tl_2023_us_state/tl_2023_us_state.shp"
+c_run = "/Users/eigensoup/Data/ecoflux-data/runs/bbs-layers/20261118-045443/out"   # experiment C (600 m), frozen picks and BBS gains
+compare_dirs = "/Users/eigensoup/Data/ecoflux-data/runs/bbs-compare/20261117-161408/out,/Users/eigensoup/Data/ecoflux-data/runs/ecoscape-new/20261118-223236/out"
 
 
 # ----------------------------------------------------------------------------------------------
@@ -615,4 +617,52 @@ args = ["{data:ecoscape-qs-derived}/layers", "{repo}/species/species.csv", "{c_r
 params = { species = "acowoo,pilwoo,stejay,acafly,bawwar,blujay,btnwar,carchi,cerwar,dowwoo,eawpew,grcfly,haiwoo,hoowar,kenwar,louwat,ovenbi,rebwoo,reevir,scatan,tuftit,veery,wewwar,whbnut,woothr,yetvir,boboli,dickci,easmea,graspa,horlar,larbun,savspa,wesmea,brespa,brnthr,fiespa,prawar,sagthr,spotow,wrenti,yebcha,hamfly,herthr,mouchi,pygnut,towwar,westan,comyel,swaspa", c_run = "/Users/eigensoup/Data/ecoflux-data/runs/bbs-layers/20261118-045443/out", rtol = "1e-6" }
 env = { RTOL = "{rtol}", RAYON_NUM_THREADS = "4", COARSEN = "2" }
 timeout = "3h"
+nice = 19
+
+[[experiment]]
+name = "viz-export"
+description = "Maps for the ecoflux-viz app: ecoflux, EcoScape (paper configuration; flow optional via methods=...,ecoscape-flow) and Omniscape on identical whole-range 600 m inputs per species, then browser layers (percentiles on shared pixels) and summaries"
+script = "scripts/exp_viz_export.py"
+args = ["{data:ecoscape-qs-derived}/layers", "{c_run}", "{data:ecoscape-qs-derived}/viz", "{repo}/species/species.csv", "{species}"]
+# smallest 600 m grid first, so the app fills in from the cheap species
+params = { species = "wrenti,towwar,larbun,cerwar,kenwar,sagthr,wewwar,brespa,carchi,hamfly,mouchi,acafly,louwat,westan,prawar,woothr,scatan,tuftit,hoowar,pygnut,yetvir,dickci,fiespa,swaspa,eawpew,boboli,veery,spotow,btnwar,easmea,grcfly,ovenbi,brnthr,wesmea,bawwar,rebwoo,stejay,blujay,yebcha,herthr,pilwoo,acowoo,whbnut,graspa,reevir,dowwoo,comyel,haiwoo,horlar,savspa", c_run = "/Users/eigensoup/Data/ecoflux-data/runs/bbs-layers/20261118-045443/out", methods = "inputs,ecoflux,ecoscape,omniscape", threads = "4", seed = "1" }
+env = { METHODS = "{methods}", OMNISCAPE_THREADS = "{threads}", ECOSCAPE_SEED = "{seed}", COARSEN = "2", RAYON_NUM_THREADS = "4", OMP_NUM_THREADS = "4", VECLIB_MAXIMUM_THREADS = "4", PYTORCH_MPS_HIGH_WATERMARK_RATIO = "0.4", PYTORCH_MPS_LOW_WATERMARK_RATIO = "0.3" }
+foreach = ["species"]
+timeout = "16h"
+cooldown = "1m"
+keep_going = true
+nice = 19
+
+[[experiment.then]]
+script = "scripts/viz_web.py"
+args = ["{data:ecoscape-qs-derived}/viz", "{data:ecoscape-qs-derived}/layers", "{c_run}", "{data:ecoscape-qs-derived}/viz-web"]
+
+[[experiment]]
+name = "viz-archive"
+description = "ecoflux-viz state tiles from the EcoScape archive: published EcoScape (repopulation, flow) and Omniscape rasters linked as-is, ecoflux (default + eBird pick) solved on the same inputs; then the browser layers"
+script = "scripts/viz_tiles.py"
+args = ["archive", "{CONFORM}", "{data:ecoscape-qs-derived}/viz", "{repo}/species/species.csv", "{species}"]
+params = { species = "acowoo,stejay,pilwoo" }
+nice = 19
+
+[[experiment.then]]
+script = "scripts/viz_web.py"
+args = ["{data:ecoscape-qs-derived}/viz", "{data:ecoscape-qs-derived}/layers", "{c_run}", "{data:ecoscape-qs-derived}/viz-web", "--compare={compare_dirs}"]
+
+[[experiment]]
+name = "viz-ecoscape-new"
+description = "ecoflux-viz state tiles from ecoscape-new: EcoScape (paper configuration, seeds 1 and 2) linked as-is, ecoflux (default + experiment C pick) solved on the same inputs; no Omniscape; then the browser layers"
+script = "scripts/viz_tiles.py"
+args = ["ecoscape-new", "{data:ecoscape-qs-derived}/ecoscape-new", "{data:ecoscape-qs-derived}/viz", "{repo}/species/species.csv", "{c_run}"]
+nice = 19
+
+[[experiment.then]]
+script = "scripts/viz_web.py"
+args = ["{data:ecoscape-qs-derived}/viz", "{data:ecoscape-qs-derived}/layers", "{c_run}", "{data:ecoscape-qs-derived}/viz-web", "--compare={compare_dirs}"]
+
+[[experiment]]
+name = "viz-web"
+description = "Rebuild the ecoflux-viz browser layers and summaries from existing maps in derived/viz (no solves)"
+script = "scripts/viz_web.py"
+args = ["{data:ecoscape-qs-derived}/viz", "{data:ecoscape-qs-derived}/layers", "{c_run}", "{data:ecoscape-qs-derived}/viz-web", "--compare={compare_dirs}"]
 nice = 19

@@ -74,6 +74,25 @@ Runs are detached into their own session (on macOS under `caffeinate -i`), so th
 terminal closing. Steps run with `nice 15`, 4 BLAS threads and capped MPS memory (see
 `[defaults]` in `experiments.toml`).
 
+## Viewing maps
+
+`efx-view` opens rasters from runs, the maps directory or anywhere in [GeoLibre](https://geolibre.app),
+served from localhost (no Jupyter, no account):
+
+```sh
+uv run efx-view bbs-layers                        # latest run of an experiment: its out/ rasters
+uv run efx-view speed-tiles --match 'metal_1e-6' --log
+uv run efx-view m50.tif m50.distinct.tif          # files or directories
+uv run efx-view --maps --match distinct           # the efx maps directory
+```
+
+Each raster is converted once (by `gdalwarp`) to a web-mercator COG in
+`<data_root>/cache/view/`, keyed on path, modification time and options. Zeros are transparent
+(`--keep-zeros` shows them), colours span the 2nd–98th percentile (`--range MIN MAX` to fix
+them; on `--log` at most four decades), and one layer per raster is added with the first
+visible. The command serves the files until Ctrl-C. GeoLibre comes from the `viz` dependency
+group, installed by default; GDAL from Homebrew.
+
 ## Writing experiments
 
 - Scripts live in `scripts/`, the shared code in `ecoqs/`.
@@ -120,6 +139,24 @@ Overnight 2026-11-18 (`queues/overnight.sh`, log `runs/overnight-20261118.log`):
 * accuracy at nice 19: `pooled-layers`, `ecoscape-new` rerun with per-route tables then
   `pooled-ecoscape`, `ecoscape-rtol` (BBS at rtol 1e-3 to 1e-1), `ecoscape-seed` (EcoScape seed 2),
   each pooled; `bbs-layers` at 300 m for reevir, ovenbi, haiwoo, hoowar, bawwar.
+
+### Needs fixing (found in the overnight runs, 2026-11-19)
+
+* [ ] `exp_speed_baselines.py` `versions()`: `os.nice(0)` raises `PermissionError` (EPERM) under the
+  runner, after each timing has finished, so `speed-ecoscape/20261118-211234` and
+  `speed-omniscape/20261118-213535` are marked failed and wrote no table. The timings are in their
+  `log.txt` (`ecoscape n=... seconds=...`, `omniscape threads=10 seconds=...`). Fix: use
+  `os.getpriority(os.PRIO_PROCESS, 0)`, then rerun or parse the logs.
+* [ ] Omniscape at the largest distance (acowoo d 90, pilwoo d 84, 10 threads) fails genuinely:
+  Circuitscape's AMG-preconditioned CG leaves a relative residual above 1e-4 on some moving windows.
+  Decide whether to report it as a failure of the baseline or retry with another Circuitscape solver.
+* [ ] `bbs-layers` at 300 m (`coarsen=1`, grids of ~150M px): reevir, ovenbi, haiwoo and bawwar fail
+  with MPS out of memory (10.66 GiB cap); only hoowar finished. Needs a CPU path, a tiled solve, or
+  a raised watermark before the 300 m confirmation can be rerun.
+* [ ] The runner reports a species that raised an exception inside `bbs-layers` as `succeeded`
+  (`=== species=reevir succeeded` after `reevir: FAILED ...`). A failed species should fail its step.
+* [ ] `speed-synthetic`: the CPU table stops after d 64 at 8192^2 and d 16 at 12288^2; check
+  whether a cap or a crash cut it short.
 
 To add for experiment C (framing: the paper's claim is speed at matched accuracy, so these test
 parity, not superiority):
